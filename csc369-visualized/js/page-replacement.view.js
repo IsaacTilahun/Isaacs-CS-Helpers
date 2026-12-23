@@ -22,7 +22,7 @@ PageReplacement.view = (s) => {
       return g;
     };
     const g =
-      Draw.text({ x: 0, y: 12, t: "In memory, newest first", cls: "big" }) + Draw.text({ x: 74 + s.size * (B + 6), y: 12, t: "Just evicted", cls: "big" }) +
+      Draw.text({ x: 0, y: 8, t: "In memory, newest first", cls: "big" }) + Draw.text({ x: 74 + s.size * (B + 6), y: 8, t: "Just evicted", cls: "big" }) +
       row(52, "Seen once", "t1", "b1", "a") + row(142, "Seen again", "t2", "b2", "b");
     memory = Draw.panel("", Draw.svg(W + 20, 198, g, { label: "ARC lists" }), { k: "mem", w: W + 20 }) + Draw.panel("", Draw.facts([["Target size of the top row", `${Math.round(s.target * 10) / 10} of ${s.size}`], ["Faults", s.faults]]), { k: "facts", w: 2000 });
   } else if (s.policy === "clock") {
