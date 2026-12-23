@@ -33,7 +33,6 @@ RecursionTree.view = (s) => {
     Draw.panel("", Draw.facts([
       ["Total so far", { t: f(s.sum), tone: s.phase === "sum" ? "active" : "" }],
       ["Ratio between levels", { t: `${s.a}/${s.b ** s.k}`, tone: s.phase === "ratio" ? "active" : "" }],
-      ["Case", s.verdict ? { t: `${s.verdict.rule}, ${s.verdict.name.toLowerCase()}`, tone: "active" } : "\u2013"],
       ["T(n)", s.verdict ? { t: s.verdict.theta, tone: "active" } : "\u2013"],
     ]), { k: "facts", w: 2000 })
   );

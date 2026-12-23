@@ -3,7 +3,6 @@
  * from a visualization's generateSteps, pictures from its view.
  */
 const Player = (() => {
-  const SPEEDS = [0.5, 1, 2, 4];
 
   /* Update `host` to match `html`, keeping elements that share a key so CSS
      transitions run only on what is different. */
@@ -55,59 +54,30 @@ const Player = (() => {
     el.append(...kids.filter((x) => x !== null));
     return el;
   };
-  const ICONS = {
-    reset: "M5 4h2.4v12H5zM16 4v12L8.4 10z",
-    back: "M14 4v12L5.5 10z",
-    play: "M5.5 3.5v13L16.5 10z",
-    pause: "M5 4h3.6v12H5zM11.4 4H15v12h-3.6z",
-    next: "M6 4v12l8.5-6z",
-  };
-  const icon = (name) => `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
-  const iconButton = (name, label, fn) => {
-    const b = h("button", { type: "button", class: "tb", "aria-label": label, title: label, on: { click: fn } });
-    b.innerHTML = icon(name);
-    return b;
-  };
+  const button = (label, hint, fn, cls) => h("button", { type: "button", title: hint, class: cls, on: { click: fn } }, label);
 
-  const legendOf = (viz) => {
-    const items = Object.entries(viz.legend || {});
-    if (!items.length) return null;
-    return h(
-      "ul",
-      { class: "legend" },
-      ...items.map(([tone, label]) => h("li", {}, h("span", { class: `swatch t-${tone}`, "aria-hidden": "true" }), label))
-    );
-  };
+  const mount = (host, viz) => {
+    let steps = [], i = 0, timer = null;
 
-  const mount = (host, viz, { compact = false } = {}) => {
-    let steps = [], i = 0, timer = null, speed = 1, code = [];
-
-    const presetRow = h("div", { class: "presets", role: "group", "aria-label": "Examples" });
+    const tabs = h("div", { class: "tabs", role: "group", "aria-label": "Examples" });
     const presetButtons = viz.presets.map((p) => {
       const b = h("button", { type: "button", "aria-pressed": "false", on: { click: () => usePreset(p) } }, p.label);
-      presetRow.append(b);
+      tabs.append(b);
       return b;
     });
 
-    const playBtn = iconButton("play", "Play (space)", () => toggle());
-    const backBtn = iconButton("back", "Step back (left arrow)", () => { stop(); show(i - 1); });
-    const nextBtn = iconButton("next", "Step forward (right arrow)", () => { stop(); show(i + 1); });
-    const resetBtn = iconButton("reset", "Back to the start", () => { stop(); show(0); });
+    const backBtn = button("Back", "Left arrow", () => { stop(); show(i - 1); });
+    const nextBtn = button("Next", "Right arrow", () => { stop(); show(i + 1); }, "next");
+    const playBtn = button("Play", "Space", () => toggle());
     const scrub = h("input", { type: "range", min: 0, max: 0, value: 0, "aria-label": "Step", on: { input: () => { stop(); show(+scrub.value); } } });
     const count = h("output", { class: "count" });
-    const speedSel = h(
-      "select",
-      { "aria-label": "Speed", on: { change: () => { speed = +speedSel.value; if (timer) schedule(); } } },
-      ...SPEEDS.map((s) => h("option", { value: s, selected: s === 1 }, `${s}×`))
-    );
     const caption = h("p", { class: "caption", "aria-live": "polite" });
     const stage = h("div", { class: "stage" });
     const codeList = h("ol", { class: "code" });
-    const codeBox = h("section", { class: "codebox" }, h("h2", {}, viz.codeTitle || "Pseudocode"), codeList);
 
     const fields = {}, rows = [];
     const error = h("p", { class: "form-error", role: "alert", hidden: true });
-    const form = h("form", { class: "try", novalidate: true, on: { submit: (e) => { e.preventDefault(); runForm(); } } }, h("h2", {}, "Try your own"));
+    const form = h("form", { class: "try", novalidate: true, on: { submit: (e) => { e.preventDefault(); runForm(); } } });
     for (const f of viz.fields || []) {
       const id = `${viz.id}-${f.name}`;
       const input =
@@ -127,16 +97,12 @@ const Player = (() => {
     form.addEventListener("change", showRows);
     form.append(error, h("button", { type: "submit", class: "run" }, "Run"));
 
-    const transport = h("div", { class: "transport" }, resetBtn, backBtn, playBtn, nextBtn, scrub, count, speedSel);
-    const main = h("div", { class: "viz-main" }, presetRow, h("div", { class: "screen" }, transport, caption, stage, legendOf(viz) || ""));
-    host.replaceChildren(main);
-    if (!compact) {
-      const side = h("div", { class: "viz-side" });
-      if (viz.pseudocode) side.append(codeBox);
-      if (viz.fields && viz.fields.length) side.append(form);
-      if (side.children.length) host.append(side);
-      else host.classList.add("wide");
-    } else host.classList.add("wide");
+    host.replaceChildren(tabs, h("div", { class: "controls" }, backBtn, nextBtn, playBtn, scrub, count), caption, stage);
+    // Everything that is not the diagram folds away, above the notes.
+    const extras = document.querySelector(".extras");
+    const fold = (label, body) => h("details", {}, h("summary", {}, label), body);
+    if (viz.pseudocode) extras.prepend(fold(viz.codeTitle || "Code", codeList));
+    if (viz.fields && viz.fields.length) extras.prepend(fold("Try your own", form));
 
     /* On a phone a wide diagram scrolls inside its panel. Keep whatever is
        active in sight. */
@@ -160,8 +126,8 @@ const Player = (() => {
       caption.textContent = s.caption;
       scrub.value = i;
       scrub.setAttribute("aria-valuetext", `Step ${i + 1} of ${steps.length}`);
-      count.textContent = `${i + 1} / ${steps.length}`;
-      backBtn.disabled = resetBtn.disabled = i === 0;
+      count.textContent = `${i + 1} of ${steps.length}`;
+      backBtn.disabled = i === 0;
       nextBtn.disabled = i === steps.length - 1;
       [...codeList.children].forEach((li, j) => {
         const on = j + 1 === s.codeLine;
@@ -176,13 +142,8 @@ const Player = (() => {
     const load = (input) => {
       stop();
       steps = viz.generateSteps(input);
-      code = typeof viz.pseudocode === "function" ? viz.pseudocode(input) : viz.pseudocode || [];
-      codeList.replaceChildren(
-        ...code.map((l) => {
-          const pad = l.length - l.trimStart().length;
-          return h("li", { style: `padding-left:${pad + 3}ch` }, l.trimStart());
-        })
-      );
+      const code = typeof viz.pseudocode === "function" ? viz.pseudocode(input) : viz.pseudocode || [];
+      codeList.replaceChildren(...code.map((l) => h("li", {}, l || " ")));
       i = 0;
       scrub.max = steps.length - 1;
       stage.style.minHeight = "";
@@ -214,18 +175,14 @@ const Player = (() => {
     // Long captions stay up longer.
     const schedule = () => {
       clearTimeout(timer);
-      const ms = Math.max(1100, 600 + steps[i].caption.length * 26) / speed;
+      const ms = Math.max(1100, 600 + steps[i].caption.length * 26);
       timer = setTimeout(() => {
         show(i + 1);
         if (i >= steps.length - 1) stop();
         else schedule();
       }, ms);
     };
-    const setPlay = (on) => {
-      playBtn.innerHTML = icon(on ? "pause" : "play");
-      playBtn.setAttribute("aria-label", on ? "Pause (space)" : "Play (space)");
-      playBtn.title = playBtn.getAttribute("aria-label");
-    };
+    const setPlay = (on) => (playBtn.textContent = on ? "Pause" : "Play");
     const stop = () => {
       clearTimeout(timer);
       timer = null;
@@ -269,20 +226,9 @@ const Player = (() => {
     return { show, get steps() { return steps; }, get index() { return i; } };
   };
 
-  /** Draw one frozen step, for the course page. */
-  const still = (host, viz, { preset = 0, step = 0.5 } = {}) => {
-    const steps = viz.generateSteps(viz.parseInput(viz.presets[preset].raw).input);
-    host.classList.add("stage");
-    patch(host, viz.view(steps[Math.round((steps.length - 1) * step)].state), false);
-  };
-
-  return { mount, still };
+  return { mount };
 })();
 
 document.addEventListener("DOMContentLoaded", () => {
-  const find = (name) => VISUALIZATIONS[name];
-  for (const el of document.querySelectorAll("[data-viz]"))
-    Player.mount(el, find(el.dataset.viz), { compact: el.hasAttribute("data-compact") });
-  for (const el of document.querySelectorAll("[data-still]"))
-    Player.still(el, find(el.dataset.still), { preset: +(el.dataset.preset || 0), step: +(el.dataset.step || 0.5) });
+  for (const el of document.querySelectorAll("[data-viz]")) Player.mount(el, VISUALIZATIONS[el.dataset.viz]);
 });

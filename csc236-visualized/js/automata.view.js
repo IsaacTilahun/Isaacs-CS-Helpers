@@ -34,14 +34,12 @@ Automata.view = (s) => {
     const tone = !on ? "" : s.phase === "end" ? (ok ? "done" : s.verdict === "reject" ? "error" : "mute") : "active";
     g += Draw.node({ k: "q" + q, x, y, r: R, t: q, ring: ok, tone });
   }
-  const left = [...s.text].slice(s.pos).join("");
   return (
-    Draw.panel("Input", Draw.svg(Math.max(120, n * CW + 6), 42, tape, { label: `Input ${s.text || "empty"}`, min: 0.7 }), { w: Math.max(200, n * CW + 6), k: "tape" }) +
+    Draw.panel("", Draw.svg(Math.max(120, n * CW + 6), 42, tape, { label: `Input ${s.text || "empty"}`, min: 0.7 }), { w: Math.max(200, n * CW + 6), k: "tape" }) +
     `<div class="row" data-k="machine">` +
-    Draw.panel(m.name, Draw.svg(480, 250, g, { label: m.name }), { w: 480, k: "diagram" }) +
+    Draw.panel("", Draw.svg(480, 250, g, { label: m.name }), { w: 480, k: "diagram" }) +
     Draw.panel("", Draw.facts([
       ["Active states", s.active.length ? `{${s.active.join(", ")}}` : "none"],
-      ["Still to read", left || "nothing"],
       ["Result", s.verdict ? { t: s.verdict, tone: s.verdict === "accept" ? "done" : "error" } : "\u2013"],
     ]), { k: "facts" }) +
     `</div>`
