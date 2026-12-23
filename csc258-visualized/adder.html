@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gates to adder, CSC258</title>
-<meta name="description" content="Flip the inputs of a full adder, watch signals move through the gates, then chain four into a ripple-carry adder.">
+<meta name="description" content="Gates to adder: How do logic gates add numbers? A step-by-step diagram for CSC258.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%239a4a1c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&amp;family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,29 +17,19 @@
 <body data-page="adder">
 <header class="masthead"></header>
 <main>
-<h1>How do logic gates add numbers?</h1>
-<div class="viz" data-viz="Adder"></div>
-<article class="notes">
-<section class="explain">
-<h2>How it works</h2>
-<p>Adding one column of a binary sum means adding three bits: one from each number and the carry from the column to the right. The answer is between 0 and 3, so it takes two bits to write down: the sum bit and the carry out.</p>
-<p>The sum bit is 1 when an odd number of the inputs are 1, which is exactly what two XOR gates in a row compute. The carry out is 1 when at least two inputs are 1. That happens if A and B are both 1, or if exactly one of them is and a carry comes in. Two AND gates check those two situations and an OR combines them.</p>
-<p>To add longer numbers, chain full adders so that each carry out feeds the next carry in. It is simple but slow, because the last column cannot settle until the carry has rippled through every column before it.</p>
-</section>
-<aside class="mistake">
-<h2>Common mistake</h2>
-<p>The gates do not run one after another like lines of code. They are all working all the time. The steps here follow the order in which their outputs settle, because a gate's output means nothing until its inputs are right.</p>
-</aside>
-<section class="conventions">
-<h2>Conventions on this page</h2>
-<ul>
+<h1>Gates to adder</h1>
+<p class="lead">How do logic gates add numbers?</p>
+<div data-viz="Adder"></div>
+<p class="remember"><b>Remember:</b> Gates do not take turns. They all work all the time, and an output means nothing until its inputs have settled.</p>
+<div class="extras">
+<details><summary>Assumptions</summary><ul class="notes">
 <li>Bit 0 is the rightmost, least significant bit.</li>
 <li>Numbers are unsigned, so four bits hold 0 to 15. The last carry out becomes a fifth bit.</li>
 <li>Every gate is assumed to take the same time. Real carry chains have more detail.</li>
 <li>Dashed wires have not settled yet. Thick blue wires carry a 1, thin grey ones a 0.</li>
-</ul>
-</section>
-</article>
+</ul></details>
+</div>
+<nav class="pager" aria-label="Topics"></nav>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>

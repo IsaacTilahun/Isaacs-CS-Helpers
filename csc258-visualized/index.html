@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CSC258 Computer Organization</title>
-<meta name="description" content="Interactive, step-by-step pictures of adders built from gates and a single-cycle datapath.">
+<meta name="description" content="CSC258 in diagrams you can step through, one topic at a time.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%239a4a1c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&amp;family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,25 +17,44 @@
 <body data-page="index">
 <header class="masthead"></header>
 <main>
-<section class="topic">
-<h1>How do logic gates add numbers?</h1>
-<p>Click an input bit to flip it and watch the change work its way through five gates. Then chain four of these together and add real numbers.</p>
-<div class="viz" data-viz="Adder" data-compact></div>
-<p class="more"><a href="adder.html">Gates to adder: pseudocode, notes and your own input</a></p>
+<div class="course">
+<h1>CSC258</h1>
+<p class="lead">Computer Organization</p>
+<section class="unit">
+<h2>Numbers</h2>
+<ul>
+<li><a href="twos-complement.html">Two's complement</a><br>How do you store a negative number?</li>
+</ul>
 </section>
-<section class="topic">
-<h2>What lights up when a processor runs one instruction?</h2>
-<p>Every instruction uses the same hardware. A few control signals decide which paths matter, so an add, a load and a branch each light up a different route.</p>
-<div data-still="Datapath" data-preset="1" data-step="0.72"></div>
-<p class="more"><a href="datapath.html">Single-cycle datapath: play it step by step</a></p>
+<section class="unit">
+<h2>Combinational circuits</h2>
+<ul>
+<li><a href="k-map.html">Karnaugh maps</a><br>How do you find the smallest circuit?</li>
+<li><a href="adder.html">Gates to adder</a><br>How do logic gates add numbers?</li>
+</ul>
 </section>
+<section class="unit">
+<h2>Sequential circuits</h2>
+<ul>
+<li><a href="flip-flop.html">Latches and flip-flops</a><br>When does a flip-flop look at its input?</li>
+<li><a href="fsm.html">Finite state machines</a><br>How does a circuit remember what it has seen?</li>
+</ul>
+</section>
+<section class="unit">
+<h2>The processor</h2>
+<ul>
+<li><a href="datapath.html">Single-cycle datapath</a><br>What lights up when a processor runs one instruction?</li>
+</ul>
+</section>
+<section class="unit">
+<h2>Assembly</h2>
+<ul>
+<li><a href="call-stack.html">Functions and the stack</a><br>How does a function call itself without losing its place?</li>
+</ul>
+</section>
+</div>
 </main>
 <footer class="foot"></footer>
-<script src="kit/draw.js"></script>
-<script src="kit/player.js"></script>
-<script src="js/adder.steps.js"></script>
-<script src="js/adder.view.js"></script>
-<script src="js/datapath.steps.js"></script>
-<script src="js/datapath.view.js"></script>
+
 </body>
 </html>

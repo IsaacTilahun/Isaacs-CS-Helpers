@@ -57,13 +57,15 @@ Datapath.view = (s) => {
 
   const code = s.program.map((p, i) => ({ k: "i" + i, tone: s.ins && i === s.pc / 4 ? "active" : "", cells: [i * 4, p.text] }));
   const signals = ["RegDst", "ALUSrc", "MemtoReg", "RegWrite", "MemRead", "MemWrite", "Branch", "ALU"];
-  const regs = Datapath.REGS.map((r) => ({ k: r, tone: s.wrote === r ? "active" : "", cells: [r, s.regs[r]] }));
-  const mem = s.mem.map((w, i) => ({ k: "m" + i, tone: s.touched === i ? "active" : "", cells: [i * 4, w] }));
+  const regs = Datapath.REGS.filter((r) => s.regs[r] || s.wrote === r).map((r) => ({ k: r, tone: s.wrote === r ? "active" : "", t: `${r} = ${s.regs[r]}` }));
+  const mem = s.mem.map((w, i) => ({ k: "m" + i, tone: s.touched === i ? "active" : "", t: `${i * 4}: ${w}`, w })).filter((m) => m.w || m.tone);
   return (
-    Draw.panel("Datapath", Draw.svg(752, 418, g, { label: "Single-cycle datapath" }), { w: 752, note: s.ins ? s.ins.text : "" }) +
+    Draw.panel(s.ins ? s.ins.text : "", Draw.svg(752, 418, g, { label: "Single-cycle datapath" }), { w: 752, k: "datapath" }) +
     Draw.panel("Program", Draw.table({ cols: ["Address", "Instruction"], rows: code }), { k: "program" }) +
-    Draw.panel("Control signals", Draw.table({ cols: ["Signal", "Value"], rows: signals.map((n) => ({ k: n, cells: [n, s.control ? c[n] ?? "\u2013" : ""] })) }), { k: "control" }) +
-    Draw.panel("Registers", Draw.table({ cols: ["Name", "Value"], rows: regs }), { k: "regs" }) +
-    Draw.panel("Data memory", Draw.table({ cols: ["Address", "Word"], rows: mem }), { k: "mem" })
+    `<div class="side" data-k="side">` +
+    Draw.panel("Signals that are on", Draw.chips(signals.filter((n) => c[n]).map((n) => ({ k: n, t: n === "ALU" ? `ALU ${c[n]}` : n })), "none yet"), { k: "control" }) +
+    Draw.panel("Registers", Draw.chips(regs, "all 0"), { k: "regs" }) +
+    Draw.panel("Memory", Draw.chips(mem, "all 0"), { k: "mem" }) +
+    `</div>`
   );
 };

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions and the stack, CSC258</title>
+<meta name="description" content="Functions and the stack: How does a function call itself without losing its place? A step-by-step diagram for CSC258.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%239a4a1c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="kit/site.css">
+<link rel="stylesheet" href="course.css">
+<script src="js/course.js"></script>
+<script src="kit/site.js"></script>
+</head>
+<body data-page="call-stack">
+<header class="masthead"></header>
+<main>
+<h1>Functions and the stack</h1>
+<p class="lead">How does a function call itself without losing its place?</p>
+<div data-viz="CallStack"></div>
+<p class="remember"><b>Remember:</b> <code>jal</code> overwrites <code>$ra</code>. A function that calls another one must save <code>$ra</code> on the stack first and restore it before returning.</p>
+<div class="extras">
+<details><summary>Assumptions</summary><ul class="notes">
+<li>Addresses are shortened, and each word takes 4 bytes. The stack grows towards smaller addresses.</li>
+</ul></details>
+</div>
+<nav class="pager" aria-label="Topics"></nav>
+</main>
+<footer class="foot"></footer>
+<script src="kit/draw.js"></script>
+<script src="kit/player.js"></script>
+<script src="js/call-stack.steps.js"></script>
+<script src="js/call-stack.view.js"></script>
+</body>
+</html>

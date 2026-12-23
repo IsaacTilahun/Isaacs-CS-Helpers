@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Single-cycle datapath, CSC258</title>
-<meta name="description" content="Follow add, lw, sw and beq through a simplified single-cycle MIPS datapath with its control signals.">
+<meta name="description" content="Single-cycle datapath: What lights up when a processor runs one instruction? A step-by-step diagram for CSC258.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%239a4a1c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&amp;family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,30 +17,20 @@
 <body data-page="datapath">
 <header class="masthead"></header>
 <main>
-<h1>What lights up when a processor runs one instruction?</h1>
-<div class="viz" data-viz="Datapath"></div>
-<article class="notes">
-<section class="explain">
-<h2>How it works</h2>
-<p>A single-cycle processor does everything for one instruction in one clock tick. The program counter picks the instruction, the instruction picks the registers, the ALU computes, memory is read or written if needed, and the result goes back to a register.</p>
-<p>The four instructions here differ mostly in two choices. What is the ALU's second input: another register, or the constant inside the instruction? And what is written back: the ALU's answer, a word from memory, or nothing at all? Multiplexers make those choices, and the control signals set the multiplexers.</p>
-<p>Loads and stores both use the ALU to add an offset to a base address. A branch uses it to subtract, just to find out whether the two registers are equal. Meanwhile a separate adder has the branch target ready in case it is needed.</p>
-</section>
-<aside class="mistake">
-<h2>Common mistake</h2>
-<p>For lw, the register being written is the second one in the machine code, rt, not rd. That is why there is a multiplexer in front of the write register. It is easy to miss, because in assembly the destination always comes first.</p>
-</aside>
-<section class="conventions">
-<h2>Conventions on this page</h2>
-<ul>
+<h1>Single-cycle datapath</h1>
+<p class="lead">What lights up when a processor runs one instruction?</p>
+<div data-viz="Datapath"></div>
+<p class="remember"><b>Remember:</b> For <code>lw</code>, the register being written is rt, not rd. That is why there is a multiplexer in front of the write register.</p>
+<div class="extras">
+<details><summary>Assumptions</summary><ul class="notes">
 <li>This is a simplified 32-bit MIPS datapath with only add, lw, sw and beq. Jumps and the control unit's own wiring are left out.</li>
 <li>All of this happens in one clock cycle. The steps show the order in which values become ready, not separate cycles.</li>
 <li>The program starts at address 0. A branch offset counts instructions from the one after the branch.</li>
 <li>A dash means the signal does not matter for that instruction. Real control units still have to output something.</li>
 <li>Data memory holds eight words, at addresses 0 to 28. There is no branch delay slot.</li>
-</ul>
-</section>
-</article>
+</ul></details>
+</div>
+<nav class="pager" aria-label="Topics"></nav>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>
