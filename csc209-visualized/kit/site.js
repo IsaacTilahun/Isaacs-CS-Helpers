@@ -3,6 +3,7 @@
  * SITE_NAME is the only place the site's name is written.
  */
 const SITE_NAME = "CS Visualized";
+const SITE_HOME = "https://isaactilahun.github.io/cs-visualized/";
 
 const COURSES = [
   ["csc148", "Introduction to Computer Science"],
@@ -52,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelector(".foot").innerHTML = `
     <div class="wrap">
       <nav aria-label="Other courses">
-        <h2>${SITE_NAME}, by course</h2>
+        <h2><a href="${SITE_HOME}">${SITE_NAME}</a>, by course</h2>
         <ul>${COURSES.map(([c, name]) => `<li>${link(c === COURSE.code ? "index.html" : courseHref(c), `<b>${c.toUpperCase()}</b> ${name}`, false)}</li>`).join("")}</ul>
       </nav>
       <p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
