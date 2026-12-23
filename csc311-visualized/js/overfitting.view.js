@@ -1,0 +1,25 @@
+/* The fitted curve on the left, the two error curves on the right. */
+Overfitting.view = (s) => {
+  const n = (v) => Math.round(v * 10) / 10, W = 430, H = 300, X = (x) => 10 + ((x + 1) / 2) * (W - 20), Y = (y) => H / 2 - y * 84;
+  let g = `<clipPath id="fit-box"><rect x="1" y="1" width="${W - 2}" height="${H - 2}"/></clipPath><rect x="1" y="1" width="${W - 2}" height="${H - 2}" fill="none" stroke="var(--line)"/>`;
+  if (s.w) {
+    let d = "";
+    for (let i = 0; i <= 160; i++) { const x = -1 + i / 80, y = Math.max(-9, Math.min(9, Overfitting.at(s.w, x))); d += `${i ? "L" : "M"}${n(X(x))} ${n(Y(y))}`; }
+    g += `<path data-k="fit" clip-path="url(#fit-box)" d="${d}" fill="none" stroke="var(--strong)" stroke-width="3"/>`;
+  }
+  for (const [x, y] of s.train) g += `<circle cx="${n(X(x))}" cy="${n(Y(y))}" r="5.5" fill="var(--ink)"/>`;
+  for (const [x, y] of s.val) g += `<circle cx="${n(X(x))}" cy="${n(Y(y))}" r="5" fill="var(--page)" stroke="var(--ink-2)" stroke-width="2"/>`;
+  const EW = 366, L = 14, U = (EW - 126) / 8, ex = (i) => L + 10 + i * U, top = 0.5, ey = (v) => H - 40 - (Math.min(v, top) / top) * (H - 76);
+  let e = `<path d="M${L} 20V${H - 40}H${EW - 100}" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/>`;
+  for (let i = 0; i < 9; i++) e += Draw.text({ x: ex(i), y: H - 27, t: i + 1, anchor: "middle", cls: s.w && s.w.length - 2 === i ? "big" : "dim" });
+  e += Draw.text({ x: ex(4), y: H - 11, t: "degree", anchor: "middle", cls: "dim" });
+  [["validation", 1, "active"], ["training", 0, ""]].forEach(([name, j, tone]) => {
+    if (!s.errors.length) return;
+    const pts = s.errors.map((v, i) => [ex(i), ey(v[j])]);
+    if (pts.length > 1) e += Draw.wire({ k: name, pts, tone, cls: "thick" });
+    pts.forEach(([x, y], i) => (e += `<circle data-k="${name}${i}" cx="${n(x)}" cy="${n(y)}" r="${s.best === i + 1 && j ? 8 : 4}" fill="${j ? "var(--strong)" : "var(--page)"}" stroke="${j ? "var(--strong)" : "var(--ink)"}" stroke-width="2"/>`));
+    const [lx, ly] = pts[pts.length - 1], other = ey(s.errors[s.errors.length - 1][1 - j]), push = Math.abs(ly - other) < 18 ? (ly < other || (ly === other && j) ? -10 : 10) : 0;
+    e += Draw.text({ k: name + "t", x: lx + 12, y: ly + push, t: name, tone });
+  });
+  return Draw.pic(W, H, g, "Points and fitted curve", 0.76) + Draw.panel("Error", Draw.svg(EW, H, e, { label: "Training and validation error by degree", min: 0.8 }), { k: "err", w: EW, note: "lower is better" });
+};

@@ -60,6 +60,6 @@ GradientDescent.view = (s) => {
   return (
     Draw.panel("Loss for each (w, b)", Draw.svg(S, S, c, { label: "Loss contours" }), { w: S, k: "loss" }) +
     Draw.panel("The line so far", Draw.svg(S, S, d, { label: "Data and fitted line" }), { w: S, k: "fit" }) +
-    Draw.panel("", Draw.facts([["Steps taken", s.path.length - 1], ["w", f(fresh.w)], ["b", f(fresh.b)], ["Loss", { t: f(loss), tone: s.phase === "up" || s.phase === "diverged" ? "error" : "" }], ["Lowest possible loss", f(best.floor)]]), { k: "facts", w: 2000 })
+    Draw.panel("", Draw.facts([["Loss", { t: f(loss), tone: s.phase === "up" || s.phase === "diverged" ? "error" : "" }], ["Lowest possible loss", f(best.floor)]]), { k: "facts", w: 2000 })
   );
 };

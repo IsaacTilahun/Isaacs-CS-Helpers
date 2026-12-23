@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gradient descent, CSC311</title>
-<meta name="description" content="Fit a line with gradient descent, with the loss contours beside the fitted line, including a rate that diverges.">
+<meta name="description" content="Gradient descent: Why does the learning rate make or break training? A step-by-step diagram for CSC311.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%233f48a3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&amp;family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,29 +17,19 @@
 <body data-page="gradient-descent">
 <header class="masthead"></header>
 <main>
-<h1>Why does the learning rate make or break training?</h1>
-<div class="viz" data-viz="GradientDescent"></div>
-<article class="notes">
-<section class="explain">
-<h2>How it works</h2>
-<p>Fitting a line y = wx + b means choosing two numbers. Every choice has a loss, which says how badly that line misses the data. Picture the loss as a valley over the (w, b) plane. The rings are its contour lines, and every point on one ring is equally bad.</p>
-<p>The gradient points straight uphill, so gradient descent repeatedly takes a step the other way. The step's length is the gradient's size times the learning rate. That makes steps shrink naturally near the bottom, where the slope flattens out.</p>
-<p>A small learning rate is safe but slow. A larger one jumps across the narrow direction of the valley and back again, zigzagging. Beyond a certain point, each jump lands higher up the opposite side than where it started, so the loss grows every step and training diverges.</p>
-</section>
-<aside class="mistake">
-<h2>Common mistake</h2>
-<p>Update w and b together, using gradients computed from the same old values. If you change w first and then compute the gradient for b with the new w, you are no longer following the gradient.</p>
-</aside>
-<section class="conventions">
-<h2>Conventions on this page</h2>
-<ul>
+<h1>Gradient descent</h1>
+<p class="lead">Why does the learning rate make or break training?</p>
+<div data-viz="GradientDescent"></div>
+<p class="remember"><b>Remember:</b> Update w and b together, using gradients from the same old values. If the steps are too big, each one overshoots further than the last.</p>
+<div class="extras">
+<details><summary>Assumptions</summary><ul class="notes">
 <li>The loss is the squared error averaged over the points, divided by 2. The 2 cancels when you differentiate. Without it, the same behaviour happens at half the learning rate.</li>
 <li>Every step uses all the points, which is called full-batch gradient descent.</li>
 <li>The run stops when the gradient is shorter than 0.02, after 40 steps, or when the loss has clearly blown up.</li>
 <li>Rings are not evenly spaced in loss. Each one is about 3 times higher than the one inside it.</li>
-</ul>
-</section>
-</article>
+</ul></details>
+</div>
+<nav class="pager" aria-label="Topics"></nav>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>

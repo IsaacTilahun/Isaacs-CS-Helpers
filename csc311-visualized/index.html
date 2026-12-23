@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CSC311 Introduction to Machine Learning</title>
-<meta name="description" content="Interactive, step-by-step pictures of gradient descent and k-means.">
+<meta name="description" content="CSC311 in diagrams you can step through, one topic at a time.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%233f48a3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&amp;family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,25 +17,39 @@
 <body data-page="index">
 <header class="masthead"></header>
 <main>
-<section class="topic">
-<h1>Why does the learning rate make or break training?</h1>
-<p>Each point on the left is one possible line. Each step moves downhill to a better one, unless the steps are too big and overshoot.</p>
-<div class="viz" data-viz="GradientDescent" data-compact></div>
-<p class="more"><a href="gradient-descent.html">Gradient descent: pseudocode, notes and your own input</a></p>
+<div class="course">
+<h1>CSC311</h1>
+<p class="lead">Introduction to Machine Learning</p>
+<section class="unit">
+<h2>Classification</h2>
+<ul>
+<li><a href="knn.html">k-nearest neighbours</a><br>How many neighbours should you ask?</li>
+<li><a href="decision-tree.html">Decision trees</a><br>Which question should the tree ask first?</li>
+</ul>
 </section>
-<section class="topic">
-<h2>Can k-means finish with the wrong clusters?</h2>
-<p>Assign every point to its nearest centre, move each centre to the middle of its points, repeat. It always stops, but not always somewhere good.</p>
-<div data-still="KMeans" data-preset="1" data-step="1"></div>
-<p class="more"><a href="k-means.html">k-means: play it step by step</a></p>
+<section class="unit">
+<h2>Training</h2>
+<ul>
+<li><a href="gradient-descent.html">Gradient descent</a><br>Why does the learning rate make or break training?</li>
+<li><a href="overfitting.html">Overfitting</a><br>Why can a perfect fit be a bad model?</li>
+</ul>
 </section>
+<section class="unit">
+<h2>Neural networks</h2>
+<ul>
+<li><a href="backprop.html">Backpropagation</a><br>How does each weight find out how much it was to blame?</li>
+</ul>
+</section>
+<section class="unit">
+<h2>Unsupervised learning</h2>
+<ul>
+<li><a href="k-means.html">k-means</a><br>Can k-means finish with the wrong clusters?</li>
+<li><a href="pca.html">Principal component analysis</a><br>Which direction keeps the most information?</li>
+</ul>
+</section>
+</div>
 </main>
 <footer class="foot"></footer>
-<script src="kit/draw.js"></script>
-<script src="kit/player.js"></script>
-<script src="js/gradient-descent.steps.js"></script>
-<script src="js/gradient-descent.view.js"></script>
-<script src="js/k-means.steps.js"></script>
-<script src="js/k-means.view.js"></script>
+
 </body>
 </html>
