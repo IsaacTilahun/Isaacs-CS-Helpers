@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CSC148 Introduction to Computer Science</title>
-<meta name="description" content="Interactive, step-by-step pictures of recursion and binary search trees.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231f5f96'/%3E%3C/svg%3E">
+<meta name="description" content="CSC148 in diagrams you can step through, one topic at a time.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231d62a8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&amp;family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,26 +17,44 @@
 <body data-page="index">
 <header class="masthead"></header>
 <main>
-<section class="topic">
-<h1>What is Python keeping track of while a function calls itself?</h1>
-<p>Each call gets its own frame with its own variables, and waits there until the call it made returns. Watch the frames stack up beside the tree of calls they came from.</p>
-<div class="viz" data-viz="Recursion" data-compact></div>
-<p class="more"><a href="recursion.html">Recursion: pseudocode, notes and your own input</a></p>
+<div class="course">
+<h1>CSC148</h1>
+<p class="lead">Introduction to Computer Science</p>
+<section class="unit">
+<h2>Objects</h2>
+<ul>
+<li><a href="memory-model.html">Variables and objects</a><br>When does changing one list change another?</li>
+</ul>
 </section>
-<section class="topic">
-<h2>How does a search tree stay in order when you delete from it?</h2>
-<p>Everything smaller goes left, everything larger goes right. That one rule guides searching and inserting, and it has to survive deleting too.</p>
-<div data-still="Bst" data-preset="3" data-step="0.6"></div>
-<p class="more"><a href="bst.html">Binary search trees: play it step by step</a></p>
+<section class="unit">
+<h2>Data types</h2>
+<ul>
+<li><a href="stacks-queues.html">Stacks and queues</a><br>Which end does the next item come from?</li>
+<li><a href="linked-list.html">Linked lists</a><br>How do you insert without shifting everything?</li>
+</ul>
 </section>
+<section class="unit">
+<h2>Recursion</h2>
+<ul>
+<li><a href="recursion.html">Recursion</a><br>What happens to a function while it waits for its own answer?</li>
+</ul>
+</section>
+<section class="unit">
+<h2>Trees</h2>
+<ul>
+<li><a href="tree-traversal.html">Tree traversals</a><br>In what order do you visit a tree?</li>
+<li><a href="bst.html">Binary search trees</a><br>How does a search tree stay in order when you delete?</li>
+</ul>
+</section>
+<section class="unit">
+<h2>Sorting</h2>
+<ul>
+<li><a href="recursive-sorting.html">Mergesort and quicksort</a><br>Where does the sorting actually happen?</li>
+</ul>
+</section>
+</div>
 </main>
 <footer class="foot"></footer>
-<script src="kit/draw.js"></script>
-<script src="kit/binary-tree.js"></script>
-<script src="kit/player.js"></script>
-<script src="js/recursion.steps.js"></script>
-<script src="js/recursion.view.js"></script>
-<script src="js/bst.steps.js"></script>
-<script src="js/bst.view.js"></script>
+
 </body>
 </html>

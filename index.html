@@ -4,112 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CS Visualized</title>
-<meta name="description" content="Step-by-step pictures of the hard parts of ten computer science courses.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232b3440'/%3E%3C/svg%3E">
+<meta name="description" content="One small site per computer science course, made of step-by-step diagrams.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23444444'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&amp;family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="csc148-visualized/kit/site.css">
 <style>
-.masthead { background: #2b3440; }
-.masthead .wrap { padding-block: 28px 24px; }
-.masthead p { flex: 1 1 100%; }
-.list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 32px 40px; }
-.list li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 18px; align-items: start; }
-.num { background: var(--accent); color: #fff; font-size: 2.75rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; text-decoration: none; text-align: center; padding: 18px 0 16px; }
-.num:hover { text-decoration: underline; }
-.list p { margin-top: 6px; line-height: 1.4; }
-.list p a { font-weight: 600; display: block; --link: light-dark(var(--accent), color-mix(in oklab, var(--accent) 45%, white)); }
+main { padding-top: 72px; }
+.list { list-style: none; display: grid; gap: 14px; margin-top: 40px; font-size: 1.375rem; }
+.list a { color: light-dark(var(--accent), oklch(from var(--accent) 0.78 c h)); font-weight: 700; display: inline-block; min-width: 5.2em; }
 </style>
 <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
 </head>
 <body>
-<header class="masthead"><div class="wrap">
-<h1>CS Visualized</h1>
-<p>Step-by-step pictures of the hard parts of ten computer science courses. Pick a course, or go straight to a question.</p>
-</div></header>
 <main>
+<h1>Pick your course</h1>
 <ul class="list">
-<li style="--accent: #1f5f96">
-<a class="num" href="csc148-visualized/index.html" aria-label="CSC148">148</a>
-<div>
-<h2>Introduction to Computer Science</h2>
-<p><a href="csc148-visualized/recursion.html">Recursion</a> What is Python keeping track of while a function calls itself?</p>
-<p><a href="csc148-visualized/bst.html">Binary search trees</a> How does a search tree stay in order when you delete from it?</p>
-</div>
-</li>
-<li style="--accent: #74479b">
-<a class="num" href="csc207-visualized/index.html" aria-label="CSC207">207</a>
-<div>
-<h2>Software Design</h2>
-<p><a href="csc207-visualized/observer.html">Observer pattern</a> How does one object tell many others without knowing who they are?</p>
-<p><a href="csc207-visualized/clean-architecture.html">Clean Architecture</a> Why does a request travel out while the dependencies point in?</p>
-</div>
-</li>
-<li style="--accent: #5a5f1f">
-<a class="num" href="csc209-visualized/index.html" aria-label="CSC209">209</a>
-<div>
-<h2>Software Tools and Systems Programming</h2>
-<p><a href="csc209-visualized/pointers.html">Pointers and memory</a> Where does a pointer actually point?</p>
-<p><a href="csc209-visualized/fork-pipe.html">fork and pipe</a> Why is my reader still waiting for the pipe to end?</p>
-</div>
-</li>
-<li style="--accent: #8d3463">
-<a class="num" href="csc236-visualized/index.html" aria-label="CSC236">236</a>
-<div>
-<h2>Introduction to the Theory of Computation</h2>
-<p><a href="csc236-visualized/automata.html">Finite automata</a> What does it mean for a machine to be in several states at once?</p>
-<p><a href="csc236-visualized/recursion-tree.html">Recursion trees</a> Where does a divide-and-conquer algorithm spend its time?</p>
-</div>
-</li>
-<li style="--accent: #9a4a1c">
-<a class="num" href="csc258-visualized/index.html" aria-label="CSC258">258</a>
-<div>
-<h2>Computer Organization</h2>
-<p><a href="csc258-visualized/adder.html">Gates to adder</a> How do logic gates add numbers?</p>
-<p><a href="csc258-visualized/datapath.html">Single-cycle datapath</a> What lights up when a processor runs one instruction?</p>
-</div>
-</li>
-<li style="--accent: #1e6b52">
-<a class="num" href="csc263-visualized/index.html" aria-label="CSC263">263</a>
-<div>
-<h2>Data Structures and Analysis</h2>
-<p><a href="csc263-visualized/avl-tree.html">AVL trees</a> How does an AVL tree fix itself after an insertion?</p>
-<p><a href="csc263-visualized/graph-search.html">BFS and DFS</a> What changes when a queue becomes a stack?</p>
-</div>
-</li>
-<li style="--accent: #3f48a3">
-<a class="num" href="csc311-visualized/index.html" aria-label="CSC311">311</a>
-<div>
-<h2>Introduction to Machine Learning</h2>
-<p><a href="csc311-visualized/gradient-descent.html">Gradient descent</a> Why does the learning rate make or break training?</p>
-<p><a href="csc311-visualized/k-means.html">k-means</a> Can k-means finish with the wrong clusters?</p>
-</div>
-</li>
-<li style="--accent: #0f6b78">
-<a class="num" href="csc343-visualized/index.html" aria-label="CSC343">343</a>
-<div>
-<h2>Introduction to Databases</h2>
-<p><a href="csc343-visualized/joins.html">Joins</a> Which rows survive a join?</p>
-<p><a href="csc343-visualized/bcnf.html">BCNF decomposition</a> How do you split a table so facts are stored only once?</p>
-</div>
-</li>
-<li style="--accent: #9a2e35">
-<a class="num" href="csc369-visualized/index.html" aria-label="CSC369">369</a>
-<div>
-<h2>Operating Systems</h2>
-<p><a href="csc369-visualized/page-table.html">Page table walk</a> How does a virtual address become a physical one?</p>
-<p><a href="csc369-visualized/cpu-scheduling.html">CPU scheduling</a> Which job should the CPU run next?</p>
-</div>
-</li>
-<li style="--accent: #4a4f5c">
-<a class="num" href="csc373-visualized/index.html" aria-label="CSC373">373</a>
-<div>
-<h2>Algorithm Design, Analysis and Complexity</h2>
-<p><a href="csc373-visualized/dynamic-programming.html">Dynamic programming</a> How does a table of small answers build a big one?</p>
-<p><a href="csc373-visualized/max-flow.html">Max flow</a> How much can a network carry from one end to the other?</p>
-</div>
-</li>
+<li style="--accent: #1d62a8"><a href="csc148-visualized/index.html">CSC148</a> Introduction to Computer Science</li>
+<li style="--accent: #74479b"><a href="csc207-visualized/index.html">CSC207</a> Software Design</li>
+<li style="--accent: #5a5f1f"><a href="csc209-visualized/index.html">CSC209</a> Software Tools and Systems Programming</li>
+<li style="--accent: #8d3463"><a href="csc236-visualized/index.html">CSC236</a> Introduction to the Theory of Computation</li>
+<li style="--accent: #9a4a1c"><a href="csc258-visualized/index.html">CSC258</a> Computer Organization</li>
+<li style="--accent: #1e6b52"><a href="csc263-visualized/index.html">CSC263</a> Data Structures and Analysis</li>
+<li style="--accent: #3f48a3"><a href="csc311-visualized/index.html">CSC311</a> Introduction to Machine Learning</li>
+<li style="--accent: #0f6b78"><a href="csc343-visualized/index.html">CSC343</a> Introduction to Databases</li>
+<li style="--accent: #274c77"><a href="csc369-visualized/index.html">CSC369</a> Operating Systems</li>
+<li style="--accent: #6b4a2b"><a href="csc373-visualized/index.html">CSC373</a> Algorithm Design, Analysis and Complexity</li>
 </ul>
 </main>
 <footer class="foot"><div class="wrap"><p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p></div></footer>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mergesort and quicksort, CSC148</title>
+<meta name="description" content="Mergesort and quicksort: Where does the sorting actually happen? A step-by-step diagram for CSC148.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231d62a8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="kit/site.css">
+<link rel="stylesheet" href="course.css">
+<script src="js/course.js"></script>
+<script src="kit/site.js"></script>
+</head>
+<body data-page="recursive-sorting">
+<header class="masthead"></header>
+<main>
+<h1>Mergesort and quicksort</h1>
+<p class="lead">Where does the sorting actually happen?</p>
+<div data-viz="RecursiveSorting"></div>
+<p class="remember"><b>Remember:</b> Mergesort splits without looking and does its work while merging. Quicksort does its work while splitting, then has nothing left to combine.</p>
+<div class="extras">
+<details><summary>Assumptions</summary><ul class="notes">
+<li>Quicksort uses the first item as the pivot, so a list that is already sorted is its worst case.</li>
+<li>Both versions build new lists instead of sorting in place.</li>
+</ul></details>
+</div>
+<nav class="pager" aria-label="Topics"></nav>
+</main>
+<footer class="foot"></footer>
+<script src="kit/draw.js"></script>
+<script src="kit/binary-tree.js"></script>
+<script src="kit/player.js"></script>
+<script src="js/recursive-sorting.steps.js"></script>
+<script src="js/recursive-sorting.view.js"></script>
+</body>
+</html>
