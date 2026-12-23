@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>exit, wait and zombies, CSC209</title>
+<meta name="description" content="exit, wait and zombies: What is left of a process after it exits? A step-by-step diagram for CSC209.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%235a5f1f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="kit/site.css">
+<link rel="stylesheet" href="course.css">
+<script src="js/course.js"></script>
+<script src="kit/site.js"></script>
+</head>
+<body data-page="wait-zombie">
+<header class="masthead"></header>
+<main>
+<h1>exit, wait and zombies</h1>
+<p class="lead">What is left of a process after it exits?</p>
+<div data-viz="WaitZombie"></div>
+<p class="remember"><b>Remember:</b> A finished child stays behind as a zombie until its parent calls <code>wait</code>. If the parent ends first, the child is adopted and cleaned up.</p>
+<div class="extras">
+<details><summary>Assumptions</summary><ul class="notes">
+<li>The scheduler chooses who runs next. Each example shows one possible order.</li>
+</ul></details>
+</div>
+<nav class="pager" aria-label="Topics"></nav>
+</main>
+<footer class="foot"></footer>
+<script src="kit/draw.js"></script>
+<script src="kit/player.js"></script>
+<script src="js/wait-zombie.steps.js"></script>
+<script src="js/wait-zombie.view.js"></script>
+</body>
+</html>

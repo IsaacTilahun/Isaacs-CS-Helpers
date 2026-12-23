@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pointers and memory, CSC209</title>
-<meta name="description" content="Step through short C programs and watch the stack, the heap, a memory leak and a dangling pointer.">
+<meta name="description" content="Pointers and memory: Where does a pointer actually point? A step-by-step diagram for CSC209.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%235a5f1f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&amp;family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,29 +17,19 @@
 <body data-page="pointers">
 <header class="masthead"></header>
 <main>
-<h1>Where does a pointer actually point?</h1>
-<div class="viz" data-viz="Pointers"></div>
-<article class="notes">
-<section class="explain">
-<h2>How it works</h2>
-<p>Every variable lives at an address. A pointer stores one of those addresses, and <code>*p</code> means "go to the address in p". Adding 1 to a pointer moves it by one whole element, so an <code>int *</code> moves by 4 bytes here.</p>
-<p>Local variables live on the stack. Their space appears when a function is called and is gone when it returns. Heap memory works differently: <code>malloc</code> reserves a block that stays reserved until someone calls <code>free</code>, no matter which functions return in the meantime.</p>
-<p>That difference causes the two classic bugs. If the last pointer to a block disappears first, the block can never be freed, which is a leak. If the block goes first, any pointer still holding its address is dangling. The address looks fine. What it refers to is not yours any more.</p>
-</section>
-<aside class="mistake">
-<h2>Common mistake</h2>
-<p><code>free(p)</code> does not change <code>p</code>. The variable still holds the old address, and so does every copy of it. Setting <code>p = NULL</code> afterwards protects <code>p</code>, but not the copies.</p>
-</aside>
-<section class="conventions">
-<h2>Conventions on this page</h2>
-<ul>
+<h1>Pointers and memory</h1>
+<p class="lead">Where does a pointer actually point?</p>
+<div data-viz="Pointers"></div>
+<p class="remember"><b>Remember:</b> <code>free(p)</code> does not change <code>p</code>. It still holds the old address, and so does every copy of it.</p>
+<div class="extras">
+<details><summary>Assumptions</summary><ul class="notes">
 <li>An int takes 4 bytes and a pointer takes 8, as on most 64-bit machines. The addresses are shortened and made up.</li>
 <li>Within a frame, addresses go up as you read down. A called function's frame is drawn below its caller, although its addresses are lower.</li>
 <li>A question mark is an uninitialized value. Reading it, or using a dangling pointer, is undefined behaviour: the outcome shown is only one thing that could happen.</li>
 <li>These are fixed programs. The page does not run C.</li>
-</ul>
-</section>
-</article>
+</ul></details>
+</div>
+<nav class="pager" aria-label="Topics"></nav>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>
