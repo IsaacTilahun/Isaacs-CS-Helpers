@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finite automata, CSC236</title>
+<meta name="description" content="Run strings through DFAs and NFAs, with epsilon transitions, and see every active state.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%238d3463'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&amp;family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="kit/site.css">
+<link rel="stylesheet" href="course.css">
+<script src="js/course.js"></script>
+<script src="kit/site.js"></script>
+</head>
+<body data-page="automata">
+<header class="masthead"></header>
+<main>
+<h1>What does it mean for a machine to be in several states at once?</h1>
+<div class="viz" data-viz="Automata"></div>
+<article class="notes">
+<section class="explain">
+<h2>How it works</h2>
+<p>A finite automaton reads its input once, one symbol at a time, and remembers nothing except which state it is in. In a DFA, each state has exactly one arrow for each symbol, so there is never any choice.</p>
+<p>An NFA may have several arrows for the same symbol, or none, and it may have ε arrows that can be followed without reading anything. Rather than guessing which one to take, track the whole set of states the machine could be in. After each symbol, follow every matching arrow from every active state, then add whatever ε arrows can reach.</p>
+<p>Tracking sets also shows why NFAs are no more powerful than DFAs. A machine with n states has at most 2ⁿ sets of states. Treat each set as one state of a new machine, and you have a DFA that accepts the same strings.</p>
+</section>
+<aside class="mistake">
+<h2>Common mistake</h2>
+<p>An NFA accepts if at least one active state is accepting when the input ends. The others do not matter. And passing through an accepting state halfway through the string does not count, only where you are at the end.</p>
+</aside>
+<section class="conventions">
+<h2>Conventions on this page</h2>
+<ul>
+<li>A double ring marks an accepting state. The arrow from nowhere marks the start state.</li>
+<li>ε stands for the empty string. Some courses write λ instead.</li>
+<li>In the divisible-by-3 machine, the empty string counts as 0 and is accepted.</li>
+<li>An NFA with no active states left stays that way, so the run ends early and the string is rejected.</li>
+</ul>
+</section>
+</article>
+</main>
+<footer class="foot"></footer>
+<script src="kit/draw.js"></script>
+<script src="kit/player.js"></script>
+<script src="js/automata.steps.js"></script>
+<script src="js/automata.view.js"></script>
+</body>
+</html>

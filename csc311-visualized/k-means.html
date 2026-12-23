@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>k-means, CSC311</title>
+<meta name="description" content="Alternate the assignment and update steps of k-means, and see a bad start reach a poor local optimum.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%233f48a3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&amp;family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="kit/site.css">
+<link rel="stylesheet" href="course.css">
+<script src="js/course.js"></script>
+<script src="kit/site.js"></script>
+</head>
+<body data-page="k-means">
+<header class="masthead"></header>
+<main>
+<h1>Can k-means finish with the wrong clusters?</h1>
+<div class="viz" data-viz="KMeans"></div>
+<article class="notes">
+<section class="explain">
+<h2>How it works</h2>
+<p>k-means tries to place k centres so that points are close to the centre of their own cluster. It alternates two steps, each of which is easy on its own. With the centres fixed, the best assignment sends every point to its nearest centre. With the assignment fixed, the best place for a centre is the mean of its points.</p>
+<p>Neither step can increase the total cost, which is the sum of squared distances from each point to its centre. There are only so many ways to divide up the points, so the process must stop.</p>
+<p>Stopping only means that no single step can improve things. A different starting position might have led to a far lower cost. That is why people run k-means several times from different starts and keep the cheapest result.</p>
+</section>
+<aside class="mistake">
+<h2>Common mistake</h2>
+<p>Convergence is not correctness. When the centres stop moving, you have a local optimum, and nothing in the algorithm tells you whether a better one exists. Compare the final cost across several runs.</p>
+</aside>
+<section class="conventions">
+<h2>Conventions on this page</h2>
+<ul>
+<li>Distance is ordinary straight-line distance. The cost adds up squared distances and is not divided by the number of points.</li>
+<li>A point that is equally close to two centres goes to the lower-numbered one.</li>
+<li>A centre with no points stays where it is. Libraries often move it somewhere random instead.</li>
+<li>The best known cost comes from trying every possible set of k points as the starting centres.</li>
+</ul>
+</section>
+</article>
+</main>
+<footer class="foot"></footer>
+<script src="kit/draw.js"></script>
+<script src="kit/player.js"></script>
+<script src="js/k-means.steps.js"></script>
+<script src="js/k-means.view.js"></script>
+</body>
+</html>

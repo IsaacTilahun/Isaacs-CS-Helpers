@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Max flow, CSC373</title>
+<meta name="description" content="Run Ford-Fulkerson with shortest augmenting paths, with the flow and residual graphs side by side.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%234a4f5c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&amp;family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="kit/site.css">
+<link rel="stylesheet" href="course.css">
+<script src="js/course.js"></script>
+<script src="kit/site.js"></script>
+</head>
+<body data-page="max-flow">
+<header class="masthead"></header>
+<main>
+<h1>How much can a network carry from one end to the other?</h1>
+<div class="viz" data-viz="MaxFlow"></div>
+<article class="notes">
+<section class="explain">
+<h2>How it works</h2>
+<p>The residual graph records what could still change. If an edge carries 3 of its 5 units, there is room for 2 more going forwards, and up to 3 could be taken back, which appears as an edge pointing the other way.</p>
+<p>Each round looks for a path from s to t in the residual graph. The smallest number on that path is the bottleneck, and that much more flow is pushed along it. Forward edges gain flow. Backward edges lose it, which reroutes an earlier decision that turned out to be in the way.</p>
+<p>When no path is left, look at which vertices s can still reach. Every edge leaving that group is full, so their total capacity equals the flow. No flow can ever beat the capacity of a cut, so the flow must be the largest possible and the cut the smallest.</p>
+</section>
+<aside class="mistake">
+<h2>Common mistake</h2>
+<p>Backward edges are not pipes in the network. Pushing 2 units along a backward edge does not send anything from right to left. It cancels 2 units that were already flowing left to right.</p>
+</aside>
+<section class="conventions">
+<h2>Conventions on this page</h2>
+<ul>
+<li>Paths are found with breadth-first search, so each one uses as few edges as possible. This version is usually called Edmonds-Karp.</li>
+<li>Neighbours are tried in alphabetical order, with t before everything else.</li>
+<li>Two edges in opposite directions between the same pair of vertices are not allowed, to keep the residual graph readable.</li>
+<li>The cut shown is the one closest to s. Other cuts may have the same capacity.</li>
+</ul>
+</section>
+</article>
+</main>
+<footer class="foot"></footer>
+<script src="kit/draw.js"></script>
+<script src="kit/player.js"></script>
+<script src="js/max-flow.steps.js"></script>
+<script src="js/max-flow.view.js"></script>
+</body>
+</html>

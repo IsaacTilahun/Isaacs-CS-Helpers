@@ -1,0 +1,157 @@
+/* Attribute closure and BCNF decomposition. No DOM in this file. */
+const Bcnf = (VISUALIZATIONS.Bcnf = (() => {
+  const set = (s) => [...new Set(s)].sort().join("");
+  const has = (big, small) => [...small].every((c) => big.includes(c));
+  const both = (a, b) => [...a].filter((c) => b.includes(c)).join("");
+  const minus = (a, b) => [...a].filter((c) => !b.includes(c)).join("");
+  const arrow = (f) => `${f.from} \u2192 ${f.to}`;
+
+  const closure = (x, fds) => {
+    let got = set(x);
+    for (let grew = true; grew; ) {
+      grew = false;
+      for (const f of fds) if (has(got, f.from) && !has(got, f.to)) (got = set(got + f.to)), (grew = true);
+    }
+    return got;
+  };
+
+  const parseInput = (raw) => {
+    const attrs = String(raw.attrs ?? "").toUpperCase().replace(/[\s,]/g, "");
+    if (!/^[A-Z]+$/.test(attrs)) return { ok: false, error: "Write the attributes as letters, for example ABCDE." };
+    if (set(attrs).length !== attrs.length) return { ok: false, error: `${attrs} repeats a letter. Each attribute should appear once.` };
+    if (attrs.length < 2 || attrs.length > 6) return { ok: false, error: `That is ${attrs.length} attribute${attrs.length === 1 ? "" : "s"}. Use 2 to 6.` };
+    const parts = String(raw.fds ?? "").toUpperCase().split(/[\n;,]+/).map((p) => p.replace(/\s/g, "")).filter(Boolean);
+    if (parts.length > 6) return { ok: false, error: `That is ${parts.length} dependencies. The limit is 6.` };
+    const fds = [];
+    for (const p of parts) {
+      const m = p.match(/^([A-Z]+)(?:->|\u2192)([A-Z]+)$/);
+      if (!m) return { ok: false, error: `"${p}" should look like AB -> C.` };
+      const stray = [...(m[1] + m[2])].find((c) => !attrs.includes(c));
+      if (stray) return { ok: false, error: `${p} uses ${stray}, which is not in the relation.` };
+      fds.push({ from: set(m[1]), to: set(m[2]) });
+    }
+    const start = String(raw.start ?? "").toUpperCase().replace(/[\s,]/g, "");
+    if (!start || !has(attrs, start)) return { ok: false, error: `The closure needs a starting set made of letters from ${attrs}.` };
+    return { ok: true, input: { attrs: set(attrs), fds, start: set(start) } };
+  };
+
+  const subsets = (r) => {
+    const out = [];
+    for (let m = 1; m < 1 << r.length; m++) out.push([...r].filter((_, i) => m & (1 << i)).join(""));
+    return out.sort((a, b) => a.length - b.length || (a < b ? -1 : 1));
+  };
+
+  /** The first X in r that determines something new in r without determining all of it. */
+  const violation = (r, fds) => {
+    const bad = (x) => {
+      const inside = both(closure(x, fds), r);
+      return inside !== x && inside !== r;
+    };
+    const given = fds.find((f) => has(r, f.from) && bad(f.from));
+    if (given) return { x: given.from, fd: given };
+    const x = subsets(r).find(bad);
+    return x ? { x, fd: null } : null;
+  };
+
+  /** Dependencies that can no longer be checked inside a single relation. */
+  const lost = (relations, fds) =>
+    fds.filter((f) => {
+      let z = f.from;
+      for (let grew = true; grew; ) {
+        grew = false;
+        for (const r of relations) {
+          const more = both(closure(both(z, r), fds), r);
+          if (!has(z, more)) (z = set(z + more)), (grew = true);
+        }
+      }
+      return !has(z, f.to);
+    });
+
+  const generateSteps = ({ attrs, fds, start }) => {
+    const steps = [];
+    const relations = [{ id: 0, attrs, parent: null, status: "waiting", via: "" }];
+    let shown = null;
+    const push = (codeLine, caption, more = {}) =>
+      steps.push({ caption, codeLine, state: { phase: "closure", attrs, fds, relations: relations.map((r) => ({ ...r })), closure: shown && { ...shown }, fd: null, added: "", current: null, ...more } });
+
+    push(undefined, `The relation has attributes ${attrs}${fds.length ? ` and ${fds.length} dependenc${fds.length === 1 ? "y" : "ies"}` : " and no dependencies"}. First, find everything that ${start} determines.`);
+    let got = start;
+    shown = { of: start, set: got };
+    push(1, `Start with ${start} itself, since a set always determines its own attributes.`, { added: got });
+    const used = new Set();
+    for (;;) {
+      const i = fds.findIndex((f, k) => !used.has(k) && has(got, f.from) && !has(got, f.to));
+      if (i < 0) break;
+      used.add(i);
+      const add = minus(fds[i].to, got);
+      got = set(got + add);
+      shown = { of: start, set: got };
+      push(3, `${fds[i].from} is already in the set, so ${arrow(fds[i])} applies. Add ${add}.`, { fd: i, added: add });
+    }
+    push(4, got === attrs ? `Nothing more can be added. ${start}\u207a is every attribute, so ${start} is a superkey.` : `Nothing more can be added. ${start}\u207a is ${got}, which is missing ${minus(attrs, got)}, so ${start} is not a superkey.`);
+
+    const queue = [relations[0]];
+    while (queue.length) {
+      const r = queue.shift();
+      const look = { phase: "decompose", current: r.id };
+      const v = r.attrs.length > 2 ? violation(r.attrs, fds) : null;
+      if (!v) {
+        r.status = "bcnf";
+        shown = null;
+        push(6, r.attrs.length <= 2 ? `${r.attrs} has ${r.attrs.length === 1 ? "one attribute" : "two attributes"}. A relation that small is always in BCNF.` : `In ${r.attrs}, every set of attributes determines either nothing new or everything. It is in BCNF.`, look);
+        continue;
+      }
+      r.status = "violates";
+      const all = closure(v.x, fds), inside = both(all, r.attrs);
+      shown = { of: v.x, set: all };
+      push(7, `In ${r.attrs}, ${v.fd ? `${arrow(v.fd)} is a violation` : `${v.x} \u2192 ${minus(inside, v.x)} follows from the given dependencies and is a violation`}: ${v.x} determines ${minus(inside, v.x)} but not ${minus(r.attrs, inside)}, so it is not a superkey.`, { ...look, fd: v.fd ? fds.indexOf(v.fd) : null });
+      const one = { id: relations.length, attrs: inside, parent: r.id, status: "waiting", via: `${v.x}\u207a` };
+      const two = { id: relations.length + 1, attrs: set(v.x + minus(r.attrs, inside)), parent: r.id, status: "waiting", via: "rest" };
+      r.status = "split";
+      relations.push(one, two);
+      queue.push(one, two);
+      push(8, `Split ${r.attrs} into ${one.attrs}, which is ${v.x}\u207a, and ${two.attrs}, which is ${v.x} with everything else. They share ${v.x}, so a join rebuilds the original.`, { ...look, added: v.x });
+    }
+    shown = null;
+    const final = relations.filter((r) => r.status === "bcnf").map((r) => r.attrs);
+    const gone = lost(final, fds);
+    push(
+      undefined,
+      `${final.length === 1 ? `${final[0]} was already in BCNF, so there is nothing to split` : `Every piece is in BCNF: ${final.join(", ")}`}. ${gone.length ? `The cost: ${gone.map(arrow).join(" and ")} can no longer be checked inside one table.` : "Every dependency can still be checked inside one table."}`,
+      { phase: "end", lost: gone.map((f) => fds.indexOf(f)) }
+    );
+    return steps;
+  };
+
+  return {
+    id: "bcnf",
+    legend: { active: "Being used or checked", done: "In BCNF", error: "Violates BCNF, or a dependency that was lost" },
+    pseudocode: [
+      "closure = X",
+      "while some U \u2192 V has U in closure:",
+      "  add V to closure",
+      "X is a superkey if closure = all of R",
+      "to decompose R:",
+      "  if no X in R breaks BCNF: keep R",
+      "  else take X \u2192 Y where X is no superkey",
+      "    split into X\u207a and X with the rest",
+      "    decompose both pieces",
+    ],
+    fields: [
+      { name: "attrs", label: "Attributes", type: "text", hint: "2 to 6 letters, like ABCDE." },
+      { name: "fds", label: "Dependencies", type: "lines", rows: 4, hint: "One per line, like AB -> C. Up to 6." },
+      { name: "start", label: "Find the closure of", type: "text" },
+    ],
+    presets: [
+      { label: "Two splits", raw: { attrs: "ABCDE", fds: "A -> BC\nC -> D", start: "A" } },
+      { label: "A dependency is lost", raw: { attrs: "ABC", fds: "AB -> C\nC -> B", start: "AB" } },
+      { label: "Hidden violation", raw: { attrs: "ABCDE", fds: "A -> B\nBC -> D", start: "AC" } },
+      { label: "Already in BCNF", raw: { attrs: "ABCD", fds: "A -> BCD\nBC -> A", start: "BC" } },
+    ],
+    parseInput,
+    generateSteps,
+    closure,
+    subsets,
+    lost,
+  };
+})());

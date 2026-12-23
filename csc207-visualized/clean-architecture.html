@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean Architecture, CSC207</title>
+<meta name="description" content="Follow one sign-up through controller, use case, entity, presenter and view, beside the source dependencies.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2374479b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&amp;family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="kit/site.css">
+<link rel="stylesheet" href="course.css">
+<script src="js/course.js"></script>
+<script src="kit/site.js"></script>
+</head>
+<body data-page="clean-architecture">
+<header class="masthead"></header>
+<main>
+<h1>Why does a request travel out while the dependencies point in?</h1>
+<div class="viz" data-viz="CleanArchitecture"></div>
+<article class="notes">
+<section class="explain">
+<h2>How it works</h2>
+<p>A sign-up request starts at the view, passes through the controller to the use case, and comes back through the presenter to the screen. That is the flow of control, and it goes inward and then outward again.</p>
+<p>Source dependencies are a different question: which class has to mention which other class in order to compile? The rule in Clean Architecture is that these only ever point inward. The use case must not mention the presenter or the database class, although it has to call both while running.</p>
+<p>Interfaces make that possible. The use case layer declares what it needs, such as "something I can save a user with". The outer class implements that interface, so its arrow points inward. At run time the call still goes outward. This is dependency inversion, and it lets you swap the database or the screen without touching the use case.</p>
+</section>
+<aside class="mistake">
+<h2>Common mistake</h2>
+<p>An arrow in the class diagram is not a call. The interactor calls the presenter, but it never names it. If you find an import of a presenter, view or database class inside the interactor, the dependency rule is broken.</p>
+</aside>
+<section class="conventions">
+<h2>Conventions on this page</h2>
+<ul>
+<li>Four layers, from the outside in: frameworks and drivers, interface adapters, use cases, entities.</li>
+<li>The view watches the view model and redraws when it changes, as in the Observer pattern.</li>
+<li>Where the data access class lives varies. Here it is in the outermost layer, because it deals with a file.</li>
+<li>The small input and output data classes that carry values between layers are left out of the picture.</li>
+<li>Passwords appear as plain text here to keep the example short. Real programs store a salted hash.</li>
+</ul>
+</section>
+</article>
+</main>
+<footer class="foot"></footer>
+<script src="kit/draw.js"></script>
+<script src="kit/player.js"></script>
+<script src="js/clean-architecture.steps.js"></script>
+<script src="js/clean-architecture.view.js"></script>
+</body>
+</html>

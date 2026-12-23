@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page table walk, CSC369</title>
+<meta name="description" content="Step through a two-level page table walk with a four-entry TLB, including misses and page faults.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%239a2e35'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&amp;family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="kit/site.css">
+<link rel="stylesheet" href="course.css">
+<script src="js/course.js"></script>
+<script src="kit/site.js"></script>
+</head>
+<body data-page="page-table">
+<header class="masthead"></header>
+<main>
+<h1>How does a virtual address become a physical one?</h1>
+<div class="viz" data-viz="PageTable"></div>
+<article class="notes">
+<section class="explain">
+<h2>How it works</h2>
+<p>Memory is translated a page at a time. Here a page is 64 bytes, so the low 6 bits of an address, the offset, say where you are inside the page and never change. Only the top 6 bits, the virtual page number, need translating.</p>
+<p>One flat table would need an entry for every possible page, even the ones a process never uses. Splitting it into two levels fixes that: 3 bits pick an entry in the page directory, which points to a small page table, and 3 more bits pick the entry holding the frame number. A directory entry that is not valid costs nothing more, because its page table does not have to exist.</p>
+<p>The price is two extra memory reads per access. The TLB earns that back by remembering recent translations. A hit skips the walk completely, and since programs tend to stay on the same few pages, most accesses hit.</p>
+</section>
+<aside class="mistake">
+<h2>Common mistake</h2>
+<p>A TLB miss is not a page fault. A miss only means the translation was not cached, so the hardware walks the tables and carries on. A page fault means the walk itself reached an entry that is not valid, and the operating system has to step in.</p>
+</aside>
+<section class="conventions">
+<h2>Conventions on this page</h2>
+<ul>
+<li>Virtual addresses are 12 bits: 3 for the directory, 3 for the table, 6 for the offset. Physical addresses are 11 bits: a 5-bit frame number and the same offset.</li>
+<li>The hardware walks the tables. On some machines the operating system does it instead.</li>
+<li>Every page belongs to the process, so a page fault always ends with the page being loaded. A real system would kill a process that touched an address it does not own.</li>
+<li>After a fault the access restarts. The page tables are read again, but the access is counted as one TLB miss.</li>
+<li>The TLB evicts the least recently used entry. Free frames are handed out lowest number first and never run out.</li>
+</ul>
+</section>
+</article>
+</main>
+<footer class="foot"></footer>
+<script src="kit/draw.js"></script>
+<script src="kit/player.js"></script>
+<script src="js/page-table.steps.js"></script>
+<script src="js/page-table.view.js"></script>
+</body>
+</html>

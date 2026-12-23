@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSC236 Introduction to the Theory of Computation</title>
+<meta name="description" content="Interactive, step-by-step pictures of finite automata and recursion trees.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%238d3463'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&amp;family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="kit/site.css">
+<link rel="stylesheet" href="course.css">
+<script src="js/course.js"></script>
+<script src="kit/site.js"></script>
+</head>
+<body data-page="index">
+<header class="masthead"></header>
+<main>
+<section class="topic">
+<h1>What does it mean for a machine to be in several states at once?</h1>
+<p>A DFA is always in one state. An NFA keeps every possibility alive at the same time, and accepts if any one of them works out.</p>
+<div class="viz" data-viz="Automata" data-compact></div>
+<p class="more"><a href="automata.html">Finite automata: pseudocode, notes and your own input</a></p>
+</section>
+<section class="topic">
+<h2>Where does a divide-and-conquer algorithm spend its time?</h2>
+<p>Expand a recurrence one level at a time and add up the work on each level. Whether that work grows, shrinks or stays level going down decides the answer.</p>
+<div data-still="RecursionTree" data-preset="0" data-step="1"></div>
+<p class="more"><a href="recursion-tree.html">Recursion trees: play it step by step</a></p>
+</section>
+</main>
+<footer class="foot"></footer>
+<script src="kit/draw.js"></script>
+<script src="kit/player.js"></script>
+<script src="js/automata.steps.js"></script>
+<script src="js/automata.view.js"></script>
+<script src="js/recursion-tree.steps.js"></script>
+<script src="js/recursion-tree.view.js"></script>
+</body>
+</html>
