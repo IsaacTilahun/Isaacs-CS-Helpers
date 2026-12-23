@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dynamic programming, CSC373</title>
-<meta name="description" content="Fill in edit distance and 0/1 knapsack tables cell by cell, then trace the solution back.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%234a4f5c'/%3E%3C/svg%3E">
+<meta name="description" content="Dynamic programming: How does a table of small answers build a big one? A step-by-step diagram for CSC373.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%236b4a2b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&amp;family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,29 +17,19 @@
 <body data-page="dynamic-programming">
 <header class="masthead"></header>
 <main>
-<h1>How does a table of small answers build a big one?</h1>
-<div class="viz" data-viz="DynamicProgramming"></div>
-<article class="notes">
-<section class="explain">
-<h2>How it works</h2>
-<p>Dynamic programming works when a problem's best answer can be put together from best answers to smaller versions of the same problem, and those smaller versions keep coming up again. Instead of solving them repeatedly, you solve each one once and write it down.</p>
-<p>Every cell in the table is one subproblem. For edit distance, a cell answers "how many edits turn this prefix into that prefix?" For knapsack, it answers "what is the most value I can carry using only these items and this much room?" The arrows show the handful of finished cells that the current one looks at.</p>
-<p>The last cell holds the best number, but not how to reach it. To recover the actual edits or items, start there and walk backwards, asking at each cell which choice could have produced its value.</p>
-</section>
-<aside class="mistake">
-<h2>Common mistake</h2>
-<p>In 0/1 knapsack, both options look at the row above, never the current row. Reading the current row by accident lets the same item be packed twice, which solves a different problem.</p>
-</aside>
-<section class="conventions">
-<h2>Conventions on this page</h2>
-<ul>
+<h1>Dynamic programming</h1>
+<p class="lead">How does a table of small answers build a big one?</p>
+<div data-viz="DynamicProgramming"></div>
+<p class="remember"><b>Remember:</b> In 0/1 knapsack, both options read the row above. Reading the current row by accident lets the same item be packed twice.</p>
+<div class="extras">
+<details><summary>Assumptions</summary><ul class="notes">
 <li>Edit distance counts insertions, deletions and replacements as one edit each. Keeping a matching letter is free.</li>
 <li>When several edits tie, the table prefers keep or replace, then delete, then insert. Other orders give a different list of edits with the same total.</li>
 <li>In knapsack, when packing and skipping an item tie, the item is skipped.</li>
 <li>Row 0 and column 0 stand for the empty prefix, or for no items and no room.</li>
-</ul>
-</section>
-</article>
+</ul></details>
+</div>
+<nav class="pager" aria-label="Topics"></nav>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>

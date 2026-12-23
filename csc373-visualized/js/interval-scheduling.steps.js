@@ -1,0 +1,45 @@
+/* Greedy choices of activities, by three different rules. */
+const IntervalScheduling = (VISUALIZATIONS.IntervalScheduling = (() => {
+  const RULES = { finish: ["Finishes first", (a) => a.f, "finishes at"], start: ["Starts first", (a) => a.s, "starts at"], short: ["Shortest", (a) => a.f - a.s, "has length"] };
+  const most = (list) => { let n = 0, end = -Infinity; for (const a of [...list].sort((p, q) => p.f - q.f)) if (a.s >= end) (n++, (end = a.f)); return n; };
+  return {
+    id: "interval-scheduling",
+    fields: [
+      { name: "list", label: "Activities", type: "text", hint: "Start and end, such as 1-4 3-5. Up to 9, between 0 and 20." },
+      { name: "rule", label: "Pick the one that", type: "select", options: [["finish", "finishes first"], ["start", "starts first"], ["short", "is shortest"]] },
+    ],
+    presets: [
+      { label: "Finishes first", raw: { list: "1-4 3-5 0-6 5-7 3-9 6-10 8-11 8-12 12-14", rule: "finish" } },
+      { label: "Starts first", raw: { list: "0-12 1-3 4-6 7-9", rule: "start" } },
+      { label: "Shortest", raw: { list: "0-6 5-8 7-13", rule: "short" } },
+    ],
+    parseInput(raw) {
+      const list = [];
+      for (const p of String(raw.list ?? "").trim().split(/[\s,]+/).filter(Boolean)) {
+        const m = p.match(/^(\d{1,2})-(\d{1,2})$/);
+        if (!m || +m[2] > 20) return { ok: false, error: `Cannot read "${p.slice(0, 10)}". Write a start and an end up to 20, such as 3-5.` };
+        if (+m[1] >= +m[2]) return { ok: false, error: `${p} ends before it starts.` };
+        list.push({ s: +m[1], f: +m[2] });
+      }
+      return list.length && list.length <= 9 ? { ok: true, input: { list, rule: raw.rule } } : { ok: false, error: "Enter 1 to 9 activities." };
+    },
+    generateSteps({ list, rule }) {
+      const [name, key, verb] = RULES[rule];
+      const acts = list.map((a, i) => ({ ...a, id: i })).sort((a, b) => key(a) - key(b) || a.f - b.f || a.id - b.id).map((a, i) => ({ ...a, name: String.fromCharCode(65 + i), st: "" }));
+      let now = null, clash = null;
+      const { steps, say } = Track(() => ({ acts, now, clash, rule }));
+      say(`Do as many activities as you can, one at a time. They are sorted by this rule: ${name.toLowerCase()}.`);
+      for (const a of acts) {
+        now = a.name;
+        const hit = acts.find((b) => b.st === "in" && a.s < b.f && b.s < a.f);
+        clash = hit ? hit.name : null;
+        a.st = hit ? "out" : "in";
+        say(hit ? `${a.name} overlaps ${hit.name}, which is already chosen. Skip it.` : `${a.name} ${verb} ${key(a)}, and it fits. Take it.`);
+      }
+      now = clash = null;
+      const got = acts.filter((a) => a.st === "in").length, best = most(list);
+      say(got === best ? `${got} chosen. ${rule === "finish" ? "No other choice can do better." : `That is the best possible here, but this rule does not always manage it.`}` : `Only ${got} chosen, but ${best} are possible. This rule does not work.`, { bad: got < best });
+      return steps;
+    },
+  };
+})());
