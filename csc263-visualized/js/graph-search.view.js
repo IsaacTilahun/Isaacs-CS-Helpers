@@ -24,7 +24,7 @@ GraphSearch.view = (s) => {
     return { k: v, tone: v === s.current ? "active" : i.status === "finished" ? "done" : "", cells: bfs ? [v, i.dist ?? inf, i.parent ?? ""] : [v, i.d ?? "", i.f ?? "", i.parent ?? ""] };
   });
   return (
-    Draw.panel("Graph", Draw.svg(W, H, g, { label: "Graph being searched" }), { w: W, note: `double ring: in the ${bfs ? "queue" : "stack"}` }) +
+    Draw.panel("", Draw.svg(W, H, g, { label: "Graph being searched" }), { w: W, k: "graph" }) +
     `<div class="side" data-k="side">` +
     Draw.panel(bfs ? "Queue" : "Stack", Draw.chips(s.line.map((v) => ({ k: v, t: v, tone: !bfs && v === s.current ? "active" : "" }))), { k: "line", note: bfs ? "front first" : "top is last" }) +
     Draw.panel(bfs ? "Distances" : "Times", Draw.table({ cols: bfs ? ["Vertex", "Distance", "Found from"] : ["Vertex", "Discovered", "Finished", "Found from"], rows }), { k: "results" }) +

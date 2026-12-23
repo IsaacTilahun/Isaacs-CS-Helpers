@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AVL trees, CSC263</title>
-<meta name="description" content="Insert keys into an AVL tree and watch balance factors and rotations, with a preset for each case.">
+<meta name="description" content="AVL trees: How does an AVL tree fix itself after an insertion? A step-by-step diagram for CSC263.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231e6b52'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&amp;family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,28 +17,18 @@
 <body data-page="avl-tree">
 <header class="masthead"></header>
 <main>
-<h1>How does an AVL tree fix itself after an insertion?</h1>
-<div class="viz" data-viz="AvlTree"></div>
-<article class="notes">
-<section class="explain">
-<h2>How it works</h2>
-<p>A binary search tree is only fast while it is short. An AVL tree keeps itself short with one rule: at every node, the heights of the two subtrees may differ by at most 1. That difference is the balance factor, shown above each node.</p>
-<p>An insertion can only disturb the nodes on the path from the new leaf back to the root. So you walk up that path, update heights, and stop at the first node whose balance factor reaches 2 or −2. The shape of the path just below it gives the case. If the path goes the same way twice, one rotation is enough. If it bends, a rotation at the child straightens it first, and then the second rotation finishes the job.</p>
-<p>A rotation changes only a few pointers and keeps the keys in order. It also returns the subtree to the height it had before the insertion, so nothing higher up needs fixing.</p>
-</section>
-<aside class="mistake">
-<h2>Common mistake</h2>
-<p>The case is decided at the lowest unbalanced node, not at the root and not at the new leaf. Look at the first two steps down from that node towards the inserted key: left-left, left-right, right-right or right-left.</p>
-</aside>
-<section class="conventions">
-<h2>Conventions on this page</h2>
-<ul>
+<h1>AVL trees</h1>
+<p class="lead">How does an AVL tree fix itself after an insertion?</p>
+<div data-viz="AvlTree"></div>
+<p class="remember"><b>Remember:</b> Look for the lowest unbalanced node, not the root. The first two steps from there towards the new key tell you which rotation to use.</p>
+<div class="extras">
+<details><summary>Assumptions</summary><ul class="notes">
 <li>Balance factor is the height of the left subtree minus the height of the right one. Some courses subtract the other way, which flips every sign.</li>
 <li>A single node has height 1 and an empty tree has height 0. Some books count edges instead and use 0 and −1. Balance factors come out the same either way.</li>
 <li>Inserting a key that is already there changes nothing.</li>
-</ul>
-</section>
-</article>
+</ul></details>
+</div>
+<nav class="pager" aria-label="Topics"></nav>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>

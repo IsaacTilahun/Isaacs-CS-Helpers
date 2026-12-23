@@ -16,10 +16,7 @@ AvlTree.view = (s) => {
     ...s.pending.map((k, i) => ({ k: "i" + (s.done.length + (s.key === null ? 0 : 1) + i), t: k })),
   ];
   return (
-    Draw.panel("Tree", tree.html, { w: tree.w, k: "tree" }) +
-    `<div class="side" data-k="side">` +
-    Draw.panel("Insertions", Draw.chips(chips), { k: "queue" }) +
-    Draw.panel("", Draw.facts([["Height", s.tree ? s.tree.height : 0], ["Case", s.kind ? { t: s.kind, tone: "error" } : "\u2013"]]), { k: "facts" }) +
-    `</div>`
+    Draw.panel("Insert", Draw.chips(chips), { k: "queue", w: 2000 }) +
+    Draw.panel("", tree.html, { w: tree.w, k: "tree" })
   );
 };

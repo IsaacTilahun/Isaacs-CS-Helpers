@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimum spanning trees, CSC263</title>
+<meta name="description" content="Minimum spanning trees: How do you connect everything as cheaply as possible? A step-by-step diagram for CSC263.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231e6b52'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="kit/site.css">
+<link rel="stylesheet" href="course.css">
+<script src="js/course.js"></script>
+<script src="kit/site.js"></script>
+</head>
+<body data-page="mst">
+<header class="masthead"></header>
+<main>
+<h1>Minimum spanning trees</h1>
+<p class="lead">How do you connect everything as cheaply as possible?</p>
+<div data-viz="Mst"></div>
+<p class="remember"><b>Remember:</b> Kruskal takes the cheapest edge anywhere that does not close a cycle. Prim takes the cheapest edge that leaves the tree so far.</p>
+<div class="extras">
+<details><summary>Assumptions</summary><ul class="notes">
+<li>Edges with equal weights are taken in alphabetical order.</li>
+<li>Prim starts from the first vertex.</li>
+</ul></details>
+</div>
+<nav class="pager" aria-label="Topics"></nav>
+</main>
+<footer class="foot"></footer>
+<script src="kit/draw.js"></script>
+<script src="kit/binary-tree.js"></script>
+<script src="kit/player.js"></script>
+<script src="js/mst.steps.js"></script>
+<script src="js/mst.view.js"></script>
+</body>
+</html>
