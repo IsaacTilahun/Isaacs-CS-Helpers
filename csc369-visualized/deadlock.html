@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadlock, CSC369</title>
+<meta name="description" content="Deadlock: How can every thread be waiting for another one? A step-by-step diagram for CSC369.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23274c77'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="kit/site.css">
+<link rel="stylesheet" href="course.css">
+<script src="js/course.js"></script>
+<script src="kit/site.js"></script>
+</head>
+<body data-page="deadlock">
+<header class="masthead"></header>
+<main>
+<h1>Deadlock</h1>
+<p class="lead">How can every thread be waiting for another one?</p>
+<div data-viz="Deadlock"></div>
+<p class="remember"><b>Remember:</b> Deadlock needs a cycle of threads, each holding what the next one wants. If everyone takes locks in the same order, there can be no cycle.</p>
+<div class="extras">
+<details><summary>Assumptions</summary><ul class="notes">
+<li>Each lock can be held by one thread at a time.</li>
+</ul></details>
+</div>
+<nav class="pager" aria-label="Topics"></nav>
+</main>
+<footer class="foot"></footer>
+<script src="kit/draw.js"></script>
+<script src="kit/player.js"></script>
+<script src="js/deadlock.steps.js"></script>
+<script src="js/deadlock.view.js"></script>
+</body>
+</html>

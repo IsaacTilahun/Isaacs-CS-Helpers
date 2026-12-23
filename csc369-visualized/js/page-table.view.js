@@ -105,12 +105,6 @@ PageTable.view = (s) => {
     Draw.panel(a && p !== "end" ? `Virtual address ${hex(a.value)}` : "Virtual address", Draw.svg(470, 402, g, { label: "Page table walk" }), { k: "walk", w: 470 }) +
     `<div class="side" data-k="side">` +
     Draw.panel("TLB", Draw.table({ cols: ["Page", "Frame", "Last used"], rows: tlb }), { note: p === "tlb-miss" ? "no match" : "" , k: "tlb" }) +
-    Draw.panel("Totals", Draw.facts([
-      ["TLB hits", { t: s.counts.hits, tone: p === "tlb-hit" ? "active" : "" }],
-      ["TLB misses", { t: s.counts.misses, tone: p === "tlb-miss" ? "active" : "" }],
-      ["Page faults", { t: s.counts.faults, tone: p === "load" ? "error" : "" }],
-      ["Table reads", { t: s.counts.tableReads, tone: /^(dir|table)/.test(p) ? "active" : "" }],
-    ])) +
     `</div>`
   );
 };

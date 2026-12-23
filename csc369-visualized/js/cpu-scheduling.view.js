@@ -37,17 +37,17 @@ CpuScheduling.view = (s) => {
   const rows = s.jobs.map((j) => ({
     k: j.name,
     tone: s.running === j.name ? "active" : "",
-    cells: [j.name, j.arrival, j.burst, j.first ?? "", j.finish ?? "", { t: j.finish === null ? "" : j.finish - j.arrival, tone: j.finish !== null ? "done" : "" }, { t: j.first === null ? "" : j.first - j.arrival, tone: j.first !== null ? "done" : "" }],
+    cells: [j.name, j.arrival, j.burst, { t: j.finish === null ? "" : j.finish - j.arrival, tone: j.finish !== null ? "done" : "" }, { t: j.first === null ? "" : j.first - j.arrival, tone: j.first !== null ? "done" : "" }],
   }));
   const f = (v) => v.toFixed(2);
 
   return (
-    Draw.panel("Timeline", Draw.svg(W, H, g, { label: `Gantt chart up to time ${s.time}` }), { w: W, note: "bar marks arrival, dots show time in the system" }) +
+    Draw.panel("", Draw.svg(W, H, g, { label: `Gantt chart up to time ${s.time}` }), { w: W, k: "timeline" }) +
     `<div class="row" data-k="queues">` +
     Draw.panel("On the CPU", Draw.chips(s.running ? [{ t: s.running, tone: "active" }] : [], "no one"), { k: "cpu" }) +
     queues +
     `</div>` +
-    Draw.panel("Jobs", Draw.table({ cols: ["Job", "Arrives", "Runs for", "First run", "Finish", "Turnaround", "Response"], rows }), { k: "jobs" }) +
+    Draw.panel("Jobs", Draw.table({ cols: ["Job", "Arrives", "Runs for", "Turnaround", "Response"], rows }), { k: "jobs" }) +
     (s.compare
       ? Draw.panel(
           "Average on these jobs",
