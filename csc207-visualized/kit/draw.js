@@ -28,6 +28,9 @@ const Draw = (() => {
       label ? `role="img" aria-label="${esc(label)}"` : `aria-hidden="true"`
     }>${body}</svg></div>`;
 
+  /** One picture on its own, with no title: the usual case. */
+  const pic = (w, h, body, label = "Diagram", min) => `<figure class="panel" data-k="pic" style="flex-basis:${n(w)}px">${svg(w, h, body, { label, min })}</figure>`;
+
   /** A titled region of the stage. */
   const panel = (title, body, { k = title, w, grow = false, note = "" } = {}) =>
     `<figure class="panel"${key("panel-" + k)} style="${w ? `flex-basis:${n(w)}px;` : ""}${grow ? "flex-grow:1;" : ""}">` +
@@ -158,5 +161,57 @@ const Draw = (() => {
     return { pos, width: next, depth: depthMax };
   };
 
-  return { esc, svg, panel, cell, node, edge, wire, text, table, facts, chips, layoutTree };
+  /** A state machine. states: {id: {x, y, t, accept, tone, down}}, where down puts a loop underneath, edges: [{u, v, t, bend, tone}]. */
+  const machine = ({ states, edges, start, r = 24, k = "" }) => {
+    const S = states[start];
+    let out = edge({ k: k + "start", x1: S.x - r - 34, y1: S.y, x2: S.x, y2: S.y, r2: r + 2, arrow: true });
+    for (const { u, v, t, bend = 0, tone } of edges) {
+      const a = states[u], b = states[v];
+      if (!a || !b) continue;
+      const id = `${k}${u}>${v}`;
+      if (u === v) {
+        const s = a.down ? -1 : 1, y = a.y - r * s;
+        out +=
+          `<g${key(id)} class="edge${tc(tone)}"><path class="wire" d="M${n(a.x - 12)} ${n(y + 3 * s)}C${n(a.x - 32)} ${n(y - 38 * s)} ${n(a.x + 32)} ${n(y - 38 * s)} ${n(a.x + 14)} ${n(y - 4 * s)}"/>` +
+          `<path class="head" d="M${n(a.x + 11)} ${n(y + 4 * s)}L${n(a.x + 11)} ${n(y - 7 * s)}L${n(a.x + 20)} ${n(y - 3 * s)}Z"/></g>` +
+          text({ k: id + "t", x: a.x, y: y - 40 * s, t, anchor: "middle", cls: "mono", tone });
+        continue;
+      }
+      // The label goes on the outside of the curve.
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy), gap = r * 0.7 - 3 + Math.abs(bend) * 0.06, off = bend / 2 + (bend > 0 ? gap : -gap);
+      out += edge({ k: id, x1: a.x, y1: a.y, x2: b.x, y2: b.y, r1: r, r2: r + 2, bend, arrow: true, tone });
+      out += text({ k: id + "t", x: (a.x + b.x) / 2 - (dy / len) * off, y: (a.y + b.y) / 2 + (dx / len) * off, t, anchor: "middle", cls: "mono", tone });
+    }
+    for (const [id, q] of Object.entries(states)) out += node({ k: `${k}q${id}`, x: q.x, y: q.y, r, t: q.t ?? id, tone: q.tone, ring: q.accept });
+    return out;
+  };
+
+  return { esc, svg, pic, panel, cell, node, edge, wire, text, table, facts, chips, layoutTree, machine };
 })();
+
+/* Reads what people type. Each returns { value } or { error } in plain words. */
+const Parse = {
+  numbers(text, { name = "numbers", min = 1, max = 12, lo = 0, hi = 99 } = {}) {
+    const parts = String(text ?? "").split(/[\s,]+/).filter(Boolean);
+    const odd = parts.find((p) => !/^-?\d+$/.test(p));
+    if (odd !== undefined) return { error: `"${odd}" is not a whole number.` };
+    const value = parts.map(Number), far = value.find((v) => v < lo || v > hi);
+    if (far !== undefined) return { error: `${far} is out of range. Use ${lo} to ${hi}.` };
+    if (value.length < min || value.length > max) return { error: min === max ? `Enter exactly ${min} ${name}.` : `Enter ${min} to ${max} ${name}.` };
+    return { value };
+  },
+  whole(text, { name = "This", lo = 0, hi = 99 } = {}) {
+    const t = String(text ?? "").trim();
+    return /^-?\d+$/.test(t) && +t >= lo && +t <= hi ? { value: +t } : { error: `${name} must be a whole number from ${lo} to ${hi}.` };
+  },
+  /** For visualizations with examples only. */
+  asIs: (raw) => ({ ok: true, input: raw }),
+};
+
+/* Collects steps. `snap` returns the current state; each say() stores a deep
+   copy of it, so later changes can never leak into an earlier step. */
+const Track = (snap) => {
+  const steps = [];
+  const say = (caption, extra = {}, codeLine) => steps.push({ state: structuredClone({ ...snap(), ...extra }), caption, codeLine });
+  return { steps, say };
+};

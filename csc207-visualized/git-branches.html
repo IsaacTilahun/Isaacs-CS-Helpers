@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git branches and merging, CSC207</title>
+<meta name="description" content="Git branches and merging: What does a merge actually do? A step-by-step diagram for CSC207.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2374479b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="kit/site.css">
+<link rel="stylesheet" href="course.css">
+<script src="js/course.js"></script>
+<script src="kit/site.js"></script>
+</head>
+<body data-page="git-branches">
+<header class="masthead"></header>
+<main>
+<h1>Git branches and merging</h1>
+<p class="lead">What does a merge actually do?</p>
+<div data-viz="GitBranches"></div>
+<p class="remember"><b>Remember:</b> A branch is only a name that points at one commit. Committing moves the name forward, and merging makes a commit with two parents.</p>
+<div class="extras">
+<details><summary>Assumptions</summary><ul class="notes">
+<li>Real commits have long hashes. Short names in order are used here.</li>
+<li>Each file is a single line, so two branches that change the same file always conflict.</li>
+</ul></details>
+</div>
+<nav class="pager" aria-label="Topics"></nav>
+</main>
+<footer class="foot"></footer>
+<script src="kit/draw.js"></script>
+<script src="kit/player.js"></script>
+<script src="js/git-branches.steps.js"></script>
+<script src="js/git-branches.view.js"></script>
+</body>
+</html>

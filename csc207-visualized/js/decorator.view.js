@@ -1,0 +1,17 @@
+/* Boxes inside boxes: the outermost wrapper is the one you talk to. */
+Decorator.view = (s) => {
+  const n = s.layers.length, P = 34, w0 = 150, h0 = 62, max = 5;
+  const W = w0 + (max - 1) * 2 * P + 150, H = h0 + (max - 1) * 2 * P + 6;
+  const cx = (W - 150) / 2, cy = H / 2;
+  let g = "";
+  for (let i = n - 1; i >= 0; i--) {
+    const w = w0 + i * 2 * P, h = h0 + i * 2 * P, x = cx - w / 2 + 2, y = cy - h / 2;
+    const on = i === s.at, tone = on ? "active" : s.totals[i] !== undefined ? "done" : "";
+    g += Draw.cell({ k: "l" + i, x, y, w, h, cls: "round", tone });
+    g += Draw.text({ k: "t" + i, x: x + w / 2, y: i ? y + 17 : y + h / 2, t: s.layers[i], anchor: "middle", cls: "big" + (on ? " lit" : "") });
+  }
+  const answer = s.at === null ? n - 1 : s.at;
+  if (s.totals[answer] !== undefined) g += Draw.text({ k: "price", x: cx + w0 / 2 + (n - 1) * P + 20, y: cy, t: Decorator.money(s.totals[answer]), cls: "big", tone: "active" });
+  else if (s.dir === "in") g += Draw.text({ k: "price", x: cx + w0 / 2 + (n - 1) * P + 20, y: cy, t: "cost()?", cls: "big", tone: "active" });
+  return Draw.pic(W, H, g, "Nested decorators");
+};

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CSC207 Software Design</title>
-<meta name="description" content="Interactive, step-by-step pictures of the Observer pattern and a Clean Architecture request.">
+<meta name="description" content="CSC207 in diagrams you can step through, one topic at a time.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2374479b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&amp;family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,25 +17,44 @@
 <body data-page="index">
 <header class="masthead"></header>
 <main>
-<section class="topic">
-<h1>How does one object tell many others without knowing who they are?</h1>
-<p>An auction keeps a list of observers. When a bid arrives it calls update on each one, and that is all it knows about them.</p>
-<div class="viz" data-viz="Observer" data-compact></div>
-<p class="more"><a href="observer.html">Observer pattern: pseudocode, notes and your own input</a></p>
+<div class="course">
+<h1>CSC207</h1>
+<p class="lead">Software Design</p>
+<section class="unit">
+<h2>Version control</h2>
+<ul>
+<li><a href="git-branches.html">Git branches and merging</a><br>What does a merge actually do?</li>
+</ul>
 </section>
-<section class="topic">
-<h2>Why does a request travel out while the dependencies point in?</h2>
-<p>The top picture shows which object is running. The bottom one shows which class mentions which. In two places the arrows disagree, and that is the point.</p>
-<div data-still="CleanArchitecture" data-preset="0" data-step="0.84"></div>
-<p class="more"><a href="clean-architecture.html">Clean Architecture: play it step by step</a></p>
+<section class="unit">
+<h2>Java</h2>
+<ul>
+<li><a href="dynamic-dispatch.html">Which method runs?</a><br>Does the variable's type or the object's type decide?</li>
+<li><a href="exceptions.html">Exceptions</a><br>Where does an exception go when nobody catches it?</li>
+</ul>
 </section>
+<section class="unit">
+<h2>Design patterns</h2>
+<ul>
+<li><a href="observer.html">Observer pattern</a><br>How can one object tell many others without knowing who they are?</li>
+<li><a href="decorator.html">Decorator pattern</a><br>How do you add features without a class for every combination?</li>
+</ul>
+</section>
+<section class="unit">
+<h2>Clean Architecture</h2>
+<ul>
+<li><a href="clean-architecture.html">Clean Architecture</a><br>Why does a request travel out while the dependencies point in?</li>
+</ul>
+</section>
+<section class="unit">
+<h2>Tools</h2>
+<ul>
+<li><a href="regex.html">Regular expressions</a><br>How does a pattern search through text?</li>
+</ul>
+</section>
+</div>
 </main>
 <footer class="foot"></footer>
-<script src="kit/draw.js"></script>
-<script src="kit/player.js"></script>
-<script src="js/observer.steps.js"></script>
-<script src="js/observer.view.js"></script>
-<script src="js/clean-architecture.steps.js"></script>
-<script src="js/clean-architecture.view.js"></script>
+
 </body>
 </html>
