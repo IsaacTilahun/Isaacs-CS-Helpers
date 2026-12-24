@@ -19,8 +19,17 @@
 <main>
 <h1>Observer pattern</h1>
 <p class="question">How can one object tell many others without knowing who they are?</p>
-<p class="idea">Instead of asking "anything new?" over and over, objects sign up once and get called when something changes.</p>
+<p class="idea">You do not check a channel for new videos every minute. You subscribe once, and it tells you. Objects in a program can do the same.</p>
+<details class="words">
+<summary>New words on this page: subject, observer, notify</summary>
+<dl>
+<dt>subject</dt><dd>The object that others want news from.</dd>
+<dt>observer</dt><dd>An object that signed up for the news.</dd>
+<dt>notify</dt><dd>Call every observer to say that something changed.</dd>
+</dl>
+</details>
 <div data-viz="Observer"></div>
+<p><a href="quiz.html?topic=observer">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>The subject only knows that observers have an <code>update</code> method. Someone who unsubscribes keeps the last value they heard, which slowly goes out of date.</p>
@@ -41,7 +50,10 @@
 <span>Next: <a href="decorator.html">Decorator pattern</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc207/observer">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

@@ -19,8 +19,19 @@
 <main>
 <h1>Git branches and merging</h1>
 <p class="question">What does a merge actually do?</p>
-<p class="idea">Every commit remembers the one before it. A branch is just a label stuck on one commit, and the label moves along when you commit.</p>
+<p class="idea">Think of save points in a game. Each commit is a save point that remembers the one before it. A branch is a sticky note on one save point, and it moves along when you save again.</p>
+<details class="words">
+<summary>New words on this page: commit, branch, HEAD, merge, conflict</summary>
+<dl>
+<dt>commit</dt><dd>A saved snapshot of your files.</dd>
+<dt>branch</dt><dd>A name stuck on one commit.</dd>
+<dt>HEAD</dt><dd>A marker for where you are now.</dd>
+<dt>merge</dt><dd>Bring the work of two branches together.</dd>
+<dt>conflict</dt><dd>Both branches changed the same thing, so you have to choose.</dd>
+</dl>
+</details>
 <div data-viz="GitBranches"></div>
+<p><a href="quiz.html?topic=git-branches">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>A branch is only a name that points at one commit. Committing moves the name forward, and merging makes a commit with two parents.</p>
@@ -39,7 +50,10 @@
 <span>Next: <a href="dynamic-dispatch.html">Which method runs?</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc207/git-branches">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

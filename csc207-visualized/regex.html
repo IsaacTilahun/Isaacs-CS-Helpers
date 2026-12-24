@@ -19,8 +19,17 @@
 <main>
 <h1>Regular expressions</h1>
 <p class="question">How does a pattern search through text?</p>
-<p class="idea">A pattern is matched one piece at a time against the text. If a later piece fails, the matcher backs up and tries again.</p>
+<p class="idea">You search a page with a pattern instead of a word, such as "some digits, then a dash". The computer tries it at the first letter, then the next, until it fits.</p>
+<details class="words">
+<summary>New words on this page: pattern, backtrack, greedy</summary>
+<dl>
+<dt>pattern</dt><dd>A description of the text you are looking for.</dd>
+<dt>backtrack</dt><dd>Give some letters back and try another way.</dd>
+<dt>greedy</dt><dd>Taking as much as possible first.</dd>
+</dl>
+</details>
 <div data-viz="Regex"></div>
+<p><a href="quiz.html?topic=regex">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p><code>*</code> and <code>+</code> take as much as they can, then give characters back one at a time until the rest of the pattern fits.</p>
@@ -39,7 +48,10 @@
 <span></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc207/regex">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

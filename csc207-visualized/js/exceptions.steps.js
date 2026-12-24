@@ -8,6 +8,7 @@ const Exceptions = (VISUALIZATIONS.Exceptions = (() => {
     Exception: null,
   };
   const isA = (t, c) => t !== null && (t === c || isA(PARENT[t], c));
+  const an = (name) => `${/^[AEIOU]/.test(name) ? "an" : "a"} ${name}`;
   const catches = ["none", "IOException", "RuntimeException", "Exception"].map((c) => [
     c,
     c === "none" ? "Nothing" : c,
@@ -92,7 +93,7 @@ const Exceptions = (VISUALIZATIONS.Exceptions = (() => {
       }
       flying = thrown;
       phase = "throw";
-      say(`parse throws a ${thrown}. It stops right there, and so does everything after it.`);
+      say(`parse throws ${an(thrown)}. It stops right there, and so does everything after it.`);
       frames.pop();
       for (const f of ["load", "main"]) {
         at = f;
@@ -103,7 +104,7 @@ const Exceptions = (VISUALIZATIONS.Exceptions = (() => {
           handled = f;
           say(
             `${f} catches ${c}. ${
-              thrown === c ? "That is an exact match" : `A ${thrown} is a kind of ${c}`
+              thrown === c ? "That is an exact match" : `${thrown} is a kind of ${c}`
             }, so the catch block runs.`
           );
           flying = null;
@@ -122,7 +123,7 @@ const Exceptions = (VISUALIZATIONS.Exceptions = (() => {
         say(
           c === "none"
             ? `${f} has no catch block, so the exception keeps going up.`
-            : `${f} catches ${c}, but a ${thrown} is not one of those. The exception keeps going up.`
+            : `${f} catches ${c}, but ${thrown} is not one of those. The exception keeps going up.`
         );
         if (f === "load") cleanup();
         frames.pop();

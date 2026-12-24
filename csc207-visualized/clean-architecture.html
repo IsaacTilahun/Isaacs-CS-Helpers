@@ -19,8 +19,19 @@
 <main>
 <h1>Clean Architecture</h1>
 <p class="question">Why does a request travel out while the dependencies point in?</p>
-<p class="idea">The rules of the app sit in the middle and know nothing about screens or files. Outer classes may mention inner ones, never the other way round.</p>
+<p class="idea">In a restaurant, the recipe does not care who the waiter is or what the menu looks like. Good programs keep their most important rules just as separate, so screens and files can change without breaking them.</p>
+<details class="words">
+<summary>New words on this page: entity, interactor, controller, presenter, interface</summary>
+<dl>
+<dt>entity</dt><dd>An object that holds the most basic rules, such as what a good password is.</dd>
+<dt>interactor</dt><dd>The class that does the job the user asked for.</dd>
+<dt>controller</dt><dd>Turns a click into a request the inside understands.</dd>
+<dt>presenter</dt><dd>Turns the answer into words for the screen.</dd>
+<dt>interface</dt><dd>A list of methods with no code, so others can depend on it safely.</dd>
+</dl>
+</details>
 <div data-viz="CleanArchitecture"></div>
+<p><a href="quiz.html?topic=clean-architecture">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>An arrow between classes means one of them names the other. The interactor calls the presenter without ever naming it.</p>
@@ -42,7 +53,10 @@
 <span>Next: <a href="regex.html">Regular expressions</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc207/clean-architecture">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

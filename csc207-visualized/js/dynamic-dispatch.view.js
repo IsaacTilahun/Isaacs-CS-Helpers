@@ -20,17 +20,19 @@ DynamicDispatch.view = (s) => {
     });
     const lit = here && !s.error && s.found && s.phase === "run" ? " lit" : "";
     g += Draw.text({ x: X + w / 2, y: y + 20, t: c.name, anchor: "middle", cls: "big" + lit });
-    Object.keys(c.methods).forEach(
-      (m, j) =>
-        (g += Draw.text({
-          x: X + (j + 0.5) * (w / Object.keys(c.methods).length),
-          y: y + 52,
-          t: m + "()",
-          anchor: "middle",
-          cls: "mono small" + lit,
-          tone: m === s.method && !lit ? "active" : "",
-        }))
-    );
+    DynamicDispatch.METHODS.forEach((m, j) => {
+      const isWritten = s.has.includes(`${c.name}.${m}`);
+      g += Draw.cell({
+        k: `${c.name}.${m}`,
+        x: X + 5 + j * 74,
+        y: y + 38,
+        w: 72,
+        h: 30,
+        t: isWritten ? `${m}()` : "\u2013",
+        cls: `mono small${isWritten ? "" : " loose"}`,
+        tone: Draw.tone({ mute: !isWritten, active: m === s.method && here && s.found === c.name }),
+      });
+    });
     if (c.name === s.type)
       g +=
         Draw.text({
@@ -67,6 +69,8 @@ DynamicDispatch.view = (s) => {
           tone: s.phase === "run" ? "active" : "",
         });
   });
+  // If the object fits the variable, a mistake must be in the call.
+  const fits = DynamicDispatch.chain(s.made).includes(s.type);
   const code = [`${s.type} a = new ${s.made}();`, `a.${s.method}();`];
   return (
     Draw.panel(
@@ -75,15 +79,10 @@ DynamicDispatch.view = (s) => {
         code.map((t, i) => ({
           k: "l" + i,
           t,
-          tone: s.error && s.at !== null && (i === 0) === !steps(s) ? "error" : "",
+          tone: s.error && (i === 0) === !fits ? "error" : "",
         }))
       ),
       { k: "code", w: 2000 }
     ) + Draw.pic(570, 316, e + g, "Class hierarchy", 0.62)
   );
-  /* Was the assignment fine? If so, a failure is about the call. */
-  function steps(st) {
-    const up = (n) => (n ? [n, ...up(DynamicDispatch.CLASSES.find((c) => c.name === n).parent)] : []);
-    return up(st.made).includes(st.type);
-  }
 };

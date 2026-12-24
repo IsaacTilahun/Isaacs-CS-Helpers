@@ -19,8 +19,18 @@
 <main>
 <h1>Exceptions</h1>
 <p class="question">Where does an exception go when nobody catches it?</p>
-<p class="idea">An exception stops normal running and jumps out of one method after another until something catches it.</p>
+<p class="idea">Something goes wrong and a hot potato is thrown. Each method that cannot deal with it passes it back to whoever called it, until somebody catches it.</p>
+<details class="words">
+<summary>New words on this page: throw, catch, finally, stack</summary>
+<dl>
+<dt>throw</dt><dd>Stop and report a problem.</dd>
+<dt>catch</dt><dd>Deal with the problem here.</dd>
+<dt>finally</dt><dd>Code that runs either way, such as cleaning up.</dd>
+<dt>stack</dt><dd>The pile of methods that are still running.</dd>
+</dl>
+</details>
 <div data-viz="Exceptions"></div>
+<p><a href="quiz.html?topic=exceptions">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>An exception leaves each method on the stack until a matching <code>catch</code> is found. Every <code>finally</code> on the way still runs.</p>
@@ -38,7 +48,10 @@
 <span>Next: <a href="observer.html">Observer pattern</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc207/exceptions">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>
