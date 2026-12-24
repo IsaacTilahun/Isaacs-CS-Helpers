@@ -45,10 +45,13 @@ HashTable.view = (s) => {
     const hop = s.tried;
     W = n * B + 4;
     H = 116;
+    const toneOf = (v, i) => {
+      if (s.lost && v === key) return "error";
+      if (i === s.at) return good;
+      return hop.includes(i) ? "done" : "";
+    };
     s.slots.forEach((v, i) => {
       const gone = v === HashTable.GONE;
-      const hit = i === s.at;
-      const lost = s.lost && v === key;
       g += Draw.cell({
         k: "s" + i,
         x: 2 + i * B,
@@ -57,7 +60,7 @@ HashTable.view = (s) => {
         h: 54,
         t: gone ? "deleted" : v ?? "",
         cls: gone ? "loose" : "huge",
-        tone: lost ? "error" : hit ? good : hop.includes(i) ? "done" : "",
+        tone: toneOf(v, i),
       });
       g += Draw.text({ x: 2 + (i + 0.5) * B, y: 100, t: i, anchor: "middle", cls: "dim" });
       const j = hop.indexOf(i);
