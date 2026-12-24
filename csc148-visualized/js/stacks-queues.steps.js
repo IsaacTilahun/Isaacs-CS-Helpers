@@ -1,7 +1,7 @@
 /* The same operations on a stack and on a queue, side by side. */
 const StacksQueues = (VISUALIZATIONS.StacksQueues = (() => ({
   id: "stacks-queues",
-  fields: [{ name: "ops", label: "Operations", type: "text", hint: "Letters or numbers to add, and - to remove. Up to 16." }],
+  fields: [{ name: "ops", label: "Operations", type: "text", hint: "Letters or numbers to add, and - to remove. Up to 24." }],
   presets: [
     { label: "Add three, remove three", raw: { ops: "A B C - - -" } },
     { label: "Mixed", raw: { ops: "A B - C D - - E" } },
@@ -11,7 +11,7 @@ const StacksQueues = (VISUALIZATIONS.StacksQueues = (() => ({
     const ops = String(raw.ops ?? "").replace(/\u2212/g, "-").trim().split(/[\s,]+/).filter(Boolean);
     const odd = ops.find((o) => !/^(-|[A-Za-z0-9]{1,3})$/.test(o));
     if (odd) return { ok: false, error: `Cannot read "${odd.slice(0, 12)}". Use up to 3 letters or digits, or - to remove.` };
-    return ops.length && ops.length <= 16 ? { ok: true, input: { ops } } : { ok: false, error: "Enter 1 to 16 operations." };
+    return ops.length && ops.length <= 24 ? { ok: true, input: { ops } } : { ok: false, error: "Enter 1 to 24 operations." };
   },
   generateSteps({ ops }) {
     const stack = [], queue = [], outS = [], outQ = [];

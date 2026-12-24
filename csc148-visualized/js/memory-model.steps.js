@@ -60,16 +60,36 @@ const MemoryModel = (VISUALIZATIONS.MemoryModel = (() => {
     };
     return m;
   };
+  /* One line of Python to [code, effect, caption]. Knows only what the buttons need. */
+  const read = (line, known) => {
+    const nums = (t) => t.split(",").map((x) => x.trim()).filter(Boolean).map(Number);
+    const need = (v) => (known.has(v) ? null : { error: `${v} has no value yet.` });
+    let m;
+    if ((m = line.match(/^([a-d]) = \[([\d, ]*)\]$/))) return known.add(m[1]), [line, (k) => k.bind(m[1], k.list(nums(m[2]))), `Make a new list and call it ${m[1]}.`];
+    if ((m = line.match(/^([a-d]) = ([a-d])$/))) return need(m[2]) || (known.add(m[1]), [line, (k) => k.bind(m[1], k.get(m[2])), `${m[1]} now refers to the same list as ${m[2]}. No list is copied.`]);
+    if ((m = line.match(/^([a-d]) = ([a-d])\[:\]$/))) return need(m[2]) || (known.add(m[1]), [line, (k) => k.bind(m[1], k.list(k.obj(m[2]).items)), `The slice makes a new list with the same items. ${m[1]} refers to the new one.`]);
+    if ((m = line.match(/^([a-d])\.append\((\d+)\)$/))) return need(m[1]) || [line, (k) => k.obj(m[1]).items.push(+m[2]), `Change the list that ${m[1]} refers to. Every name for that list sees the ${m[2]}.`];
+    if ((m = line.match(/^([a-d])\[0\] = (\d+)$/))) return need(m[1]) || [line, (k) => (k.obj(m[1]).items[0] = +m[2]), `Set the first item of the list that ${m[1]} refers to.`];
+    return { error: `Cannot read "${line.slice(0, 24)}". Try a = [1, 2], b = a, b = a[:], or b.append(3).` };
+  };
+  const own = (text) => {
+    const known = new Set(), lines = String(text ?? "").split("\n").map((l) => l.trim()).filter(Boolean).map((l) => read(l, known)), bad = lines.find((l) => l.error);
+    return bad || (lines.length && lines.length <= 12 ? { lines } : { error: "Use 1 to 12 lines. Pick an example to start again." });
+  };
   return {
     id: "memory-model",
     PROGRAMS,
     codeTitle: "Program",
-    pseudocode: ({ program }) => PROGRAMS[program].lines.map((l) => l[0]),
-    fields: [],
-    presets: Object.entries(PROGRAMS).map(([k, p]) => ({ label: p.label, raw: { program: k } })),
-    parseInput: (raw) => ({ ok: true, input: { program: raw.program } }),
-    generateSteps({ program }) {
-      const p = PROGRAMS[program], m = model();
+    pseudocode: ({ program, lines }) => (lines ? own(lines) : PROGRAMS[program]).lines.map((l) => l[0]),
+    fields: [{ name: "lines", label: "Your own program", type: "lines", rows: 6, hint: "a = [1, 2], b = a, b = a[:], b.append(3) or a[0] = 5. Up to 12 lines." }],
+    presets: Object.entries(PROGRAMS).map(([k, p]) => ({ label: p.label, raw: { program: k, lines: "" } })),
+    parseInput(raw) {
+      if (!String(raw.lines ?? "").trim()) return { ok: true, input: { program: raw.program } };
+      const r = own(raw.lines);
+      return r.error ? { ok: false, error: r.error } : { ok: true, input: { program: "own", lines: raw.lines } };
+    },
+    generateSteps({ program, lines }) {
+      const p = lines ? own(lines) : PROGRAMS[program], m = model();
       let code = "", hot = null;
       const { steps, say } = Track(() => ({ frames: m.frames, objs: Object.values(m.objs), out: m.out, code, hot }));
       say("Variables are on the left. The lists they refer to are on the right.");
