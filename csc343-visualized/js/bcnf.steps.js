@@ -16,12 +16,21 @@ const Bcnf = (VISUALIZATIONS.Bcnf = (() => {
   };
 
   const parseInput = (raw) => {
-    const attrs = String(raw.attrs ?? "").toUpperCase().replace(/[\s,]/g, "");
-    if (!/^[A-Z]+$/.test(attrs)) return { ok: false, error: "Write the attributes as letters, for example ABCDE." };
-    if (set(attrs).length !== attrs.length) return { ok: false, error: `${attrs} repeats a letter. Each attribute should appear once.` };
-    if (attrs.length < 2 || attrs.length > 6) return { ok: false, error: `That is ${attrs.length} attribute${attrs.length === 1 ? "" : "s"}. Use 2 to 6.` };
-    const parts = String(raw.fds ?? "").toUpperCase().split(/[\n;,]+/).map((p) => p.replace(/\s/g, "")).filter(Boolean);
-    if (parts.length > 6) return { ok: false, error: `That is ${parts.length} dependencies. The limit is 6.` };
+    const attrs = String(raw.attrs ?? "")
+      .toUpperCase()
+      .replace(/[\s,]/g, "");
+    if (!/^[A-Z]+$/.test(attrs))
+      return { ok: false, error: "Write the attributes as letters, for example ABCDE." };
+    if (set(attrs).length !== attrs.length)
+      return { ok: false, error: `${attrs} repeats a letter. Each attribute should appear once.` };
+    if (attrs.length < 2) return { ok: false, error: "Use at least 2 attributes." };
+    if (attrs.length > 10) return { ok: false, error: Parse.over(attrs.length, 10, "attributes") };
+    const parts = String(raw.fds ?? "")
+      .toUpperCase()
+      .split(/[\n;,]+/)
+      .map((p) => p.replace(/\s/g, ""))
+      .filter(Boolean);
+    if (parts.length > 40) return { ok: false, error: Parse.over(parts.length, 40, "dependencies") };
     const fds = [];
     for (const p of parts) {
       const m = p.match(/^([A-Z]+)(?:->|\u2192)([A-Z]+)$/);
@@ -30,8 +39,11 @@ const Bcnf = (VISUALIZATIONS.Bcnf = (() => {
       if (stray) return { ok: false, error: `${p} uses ${stray}, which is not in the relation.` };
       fds.push({ from: set(m[1]), to: set(m[2]) });
     }
-    const start = String(raw.start ?? "").toUpperCase().replace(/[\s,]/g, "");
-    if (!start || !has(attrs, start)) return { ok: false, error: `The closure needs a starting set made of letters from ${attrs}.` };
+    const start = String(raw.start ?? "")
+      .toUpperCase()
+      .replace(/[\s,]/g, "");
+    if (!start || !has(attrs, start))
+      return { ok: false, error: `The closure needs a starting set made of letters from ${attrs}.` };
     return { ok: true, input: { attrs: set(attrs), fds, start: set(start) } };
   };
 
@@ -72,9 +84,28 @@ const Bcnf = (VISUALIZATIONS.Bcnf = (() => {
     const relations = [{ id: 0, attrs, parent: null, status: "waiting", via: "" }];
     let shown = null;
     const push = (codeLine, caption, more = {}) =>
-      steps.push({ caption, codeLine, state: { phase: "closure", attrs, fds, relations: relations.map((r) => ({ ...r })), closure: shown && { ...shown }, fd: null, added: "", current: null, ...more } });
+      steps.push({
+        caption,
+        codeLine,
+        state: {
+          phase: "closure",
+          attrs,
+          fds,
+          relations: relations.map((r) => ({ ...r })),
+          closure: shown && { ...shown },
+          fd: null,
+          added: "",
+          current: null,
+          ...more,
+        },
+      });
 
-    push(undefined, `The relation has attributes ${attrs}${fds.length ? ` and ${fds.length} dependenc${fds.length === 1 ? "y" : "ies"}` : " and no dependencies"}. First, find everything that ${start} determines.`);
+    push(
+      undefined,
+      `The relation has attributes ${attrs}${
+        fds.length ? ` and ${fds.length} dependenc${fds.length === 1 ? "y" : "ies"}` : " and no dependencies"
+      }. First, find everything that ${start} determines.`
+    );
     let got = start;
     shown = { of: start, set: got };
     push(1, `Start with ${start} itself, since a set always determines its own attributes.`, { added: got });
@@ -86,9 +117,20 @@ const Bcnf = (VISUALIZATIONS.Bcnf = (() => {
       const add = minus(fds[i].to, got);
       got = set(got + add);
       shown = { of: start, set: got };
-      push(3, `${fds[i].from} is already in the set, so ${arrow(fds[i])} applies. Add ${add}.`, { fd: i, added: add });
+      push(3, `${fds[i].from} is already in the set, so ${arrow(fds[i])} applies. Add ${add}.`, {
+        fd: i,
+        added: add,
+      });
     }
-    push(4, got === attrs ? `Nothing more can be added. ${start}\u207a is every attribute, so ${start} is a superkey.` : `Nothing more can be added. ${start}\u207a is ${got}, which is missing ${minus(attrs, got)}, so ${start} is not a superkey.`);
+    push(
+      4,
+      got === attrs
+        ? `Nothing more can be added. ${start}\u207a is every attribute, so ${start} is a superkey.`
+        : `Nothing more can be added. ${start}\u207a is ${got}, which is missing ${minus(
+            attrs,
+            got
+          )}, so ${start} is not a superkey.`
+    );
 
     const queue = [relations[0]];
     while (queue.length) {
@@ -98,34 +140,81 @@ const Bcnf = (VISUALIZATIONS.Bcnf = (() => {
       if (!v) {
         r.status = "bcnf";
         shown = null;
-        push(6, r.attrs.length <= 2 ? `${r.attrs} has ${r.attrs.length === 1 ? "one attribute" : "two attributes"}. A relation that small is always in BCNF.` : `In ${r.attrs}, every set of attributes determines either nothing new or everything. It is in BCNF.`, look);
+        push(
+          6,
+          r.attrs.length <= 2
+            ? `${r.attrs} has ${
+                r.attrs.length === 1 ? "one attribute" : "two attributes"
+              }. A relation that small is always in BCNF.`
+            : `In ${r.attrs}, every set of attributes determines either nothing new or everything. It is in BCNF.`,
+          look
+        );
         continue;
       }
       r.status = "violates";
-      const all = closure(v.x, fds), inside = both(all, r.attrs);
+      const all = closure(v.x, fds);
+      const inside = both(all, r.attrs);
       shown = { of: v.x, set: all };
-      push(7, `In ${r.attrs}, ${v.fd ? `${arrow(v.fd)} is a violation` : `${v.x} \u2192 ${minus(inside, v.x)} follows from the given dependencies and is a violation`}: ${v.x} determines ${minus(inside, v.x)} but not ${minus(r.attrs, inside)}, so it is not a superkey.`, { ...look, fd: v.fd ? fds.indexOf(v.fd) : null });
-      const one = { id: relations.length, attrs: inside, parent: r.id, status: "waiting", via: `${v.x}\u207a` };
-      const two = { id: relations.length + 1, attrs: set(v.x + minus(r.attrs, inside)), parent: r.id, status: "waiting", via: "rest" };
+      push(
+        7,
+        `In ${r.attrs}, ${
+          v.fd
+            ? `${arrow(v.fd)} is a violation`
+            : `${v.x} \u2192 ${minus(inside, v.x)} follows from the given dependencies and is a violation`
+        }: ${v.x} determines ${minus(inside, v.x)} but not ${minus(
+          r.attrs,
+          inside
+        )}, so it is not a superkey.`,
+        { ...look, fd: v.fd ? fds.indexOf(v.fd) : null }
+      );
+      const one = {
+        id: relations.length,
+        attrs: inside,
+        parent: r.id,
+        status: "waiting",
+        via: `${v.x}\u207a`,
+      };
+      const two = {
+        id: relations.length + 1,
+        attrs: set(v.x + minus(r.attrs, inside)),
+        parent: r.id,
+        status: "waiting",
+        via: "rest",
+      };
       r.status = "split";
       relations.push(one, two);
       queue.push(one, two);
-      push(8, `Split ${r.attrs} into ${one.attrs}, which is ${v.x}\u207a, and ${two.attrs}, which is ${v.x} with everything else. They share ${v.x}, so a join rebuilds the original.`, { ...look, added: v.x });
+      push(
+        8,
+        `Split ${r.attrs} into ${one.attrs}, which is ${v.x}\u207a, and ${two.attrs}, which is ${v.x} with everything else. They share ${v.x}, so a join rebuilds the original.`,
+        { ...look, added: v.x }
+      );
     }
     shown = null;
     const final = relations.filter((r) => r.status === "bcnf").map((r) => r.attrs);
     const gone = lost(final, fds);
     push(
       undefined,
-      `${final.length === 1 ? `${final[0]} was already in BCNF, so there is nothing to split` : `Every piece is in BCNF: ${final.join(", ")}`}. ${gone.length ? `The cost: ${gone.map(arrow).join(" and ")} can no longer be checked inside one table.` : "Every dependency can still be checked inside one table."}`,
+      `${
+        final.length === 1
+          ? `${final[0]} was already in BCNF, so there is nothing to split`
+          : `Every piece is in BCNF: ${Draw.some(final, 5)}`
+      }. ${
+        gone.length
+          ? `The cost: ${Draw.some(gone.map(arrow), 3, " and ")} can no longer be checked inside one table.`
+          : "Every dependency can still be checked inside one table."
+      }`,
       { phase: "end", lost: gone.map((f) => fds.indexOf(f)) }
     );
     return steps;
   };
 
   return {
-    id: "bcnf",
-    legend: { active: "Being used or checked", done: "In BCNF", error: "Violates BCNF, or a dependency that was lost" },
+    colours: {
+      active: "Being used or checked",
+      done: "In BCNF",
+      error: "Violates BCNF, or a dependency that was lost",
+    },
     pseudocode: [
       "closure = X",
       "while some U \u2192 V has U in closure:",
@@ -138,8 +227,8 @@ const Bcnf = (VISUALIZATIONS.Bcnf = (() => {
       "    decompose both pieces",
     ],
     fields: [
-      { name: "attrs", label: "Attributes", type: "text", hint: "2 to 6 letters, like ABCDE." },
-      { name: "fds", label: "Dependencies", type: "lines", rows: 4, hint: "One per line, like AB -> C. Up to 6." },
+      { name: "attrs", label: "Attributes", type: "text", hint: "Letters, like ABCDE. Up to 10." },
+      { name: "fds", label: "Dependencies", type: "lines", rows: 4, hint: "One per line, like AB -> C." },
       { name: "start", label: "Find the closure of", type: "text" },
     ],
     presets: [

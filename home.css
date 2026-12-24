@@ -1,59 +1,17 @@
-/* The front page: a grid of course boxes that open into their topics. */
-main { max-width: 1360px; margin-inline: auto; padding: 40px 24px 0; }
-header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 16px; margin-bottom: 28px; }
-header .mark { width: 38px; height: 38px; stroke-width: 1.25; }
-header h1 { font-size: clamp(1.5rem, 1rem + 2.2vw, 2.5rem); letter-spacing: -0.02em; }
-header p { grid-column: 2 / -1; color: var(--ink-2); font-size: 1.0625rem; margin-top: 2px; }
-
-/* Boxes share their borders, like the cells of a table. */
-.boxes { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: solid var(--line); border-width: 1px 0 0 1px; }
-.tile { --tile: 316px; --strong: light-dark(oklch(0.47 0.16 var(--hue)), oklch(0.81 0.125 var(--hue))); position: relative; height: var(--tile); border: solid var(--line); border-width: 0 1px 1px 0; }
-.tile h2 { position: absolute; z-index: 1; inset: 18px 18px auto; font: 400 0.9375rem / 1.35 var(--sans); }
-.tile h2 a { display: block; text-decoration: none; }
-.tile h2 a::after { content: ""; position: absolute; inset: -18px; }
-.tile b { display: block; font: 500 1.75rem / 1.15 var(--mono); letter-spacing: -0.03em; }
-.tile h2 span { color: var(--ink-2); }
-.fold ul { list-style: none; position: absolute; inset: 101px 14px auto 18px; z-index: 2; }
-
-/* The topics hang off the course like files in a tree. */
-.fold li { position: relative; padding-left: 20px; }
-.fold li::before { content: ""; position: absolute; left: 0; top: 0; width: 13px; height: 13px; border: solid var(--cell-line); border-width: 0 0 1px 1px; }
-.fold li:not(:last-child)::after { content: ""; position: absolute; left: 0; top: 13px; bottom: 0; border-left: 1px solid var(--cell-line); }
-.fold a { display: block; padding: 2px 0 3px; font-size: 0.875rem; line-height: 21px; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fold a:hover, .fold a:focus-visible { color: var(--strong); text-decoration: underline; }
-
-/* Closed, the name sits at the bottom of the box. Open, it moves to the top. */
-@media (min-width: 721px) {
-  .tile:not(:hover, :focus-within, .open) h2 { translate: 0 calc(var(--tile) - 36px - 100%); }
-  .tile:not(:hover, :focus-within, .open) .fold { opacity: 0; pointer-events: none; }
-  .tile:is(:hover, :focus-within, .open) { background: var(--wash); box-shadow: inset 0 3px var(--strong); }
-  .tile:is(:hover, :focus-within, .open) b { color: var(--strong); }
+/* The front page. Hover over a course and its topics open underneath the box. */
+.topics { display: none; position: absolute; z-index: 2; top: 100%; left: 0; right: 0; list-style: none; margin: 0; padding: 8px 0; background: var(--page); border: 1px solid var(--ink); border-top: 0; outline: 1px solid var(--ink); }
+.topics a { display: block; padding: 3px 16px; color: var(--ink); text-decoration: none; }
+.topics a:hover, .topics a:focus-visible { background: var(--ink); color: var(--page); }
+.box:focus-within .topics { display: block; }
+@media (hover: hover) {
+  .box:hover .topics { display: block; }
+  /* Keep only one list open: the one under the mouse. */
+  .boxes:hover .box:not(:hover) .topics { display: none; }
 }
-@media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
-  .tile h2 { transition: translate 0.22s cubic-bezier(0.2, 0, 0, 1); }
-  .tile:is(:hover, :focus-within, .open) .fold li { animation: branch 0.16s calc(0.06s + var(--i) * 0.025s) backwards; }
-  @keyframes branch { from { opacity: 0; translate: -8px 0; } }
-}
-@media (max-width: 1160px) { .boxes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 860px) { .boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-/* One column on a phone, where a tap opens a box. */
-@media (max-width: 720px) {
-  main { padding: 28px 16px 0; }
-  header { margin-bottom: 24px; }
-  header .mark { width: 28px; height: 28px; }
-  .boxes { grid-template-columns: minmax(0, 1fr); }
-  .tile { height: auto; padding: 14px 16px; }
-  .tile h2 { position: relative; inset: auto; }
-  .tile h2 a::after { inset: -14px -16px; }
-  .tile b { font-size: 1.375rem; }
-  .fold { display: grid; grid-template-rows: 0fr; visibility: hidden; }
-  .fold ul { position: relative; inset: auto; min-height: 0; overflow: hidden; }
-  .open .fold { grid-template-rows: 1fr; visibility: visible; margin-top: 8px; }
-  .open { background: var(--wash); box-shadow: inset 3px 0 var(--strong); }
-  .open b { color: var(--strong); }
-  .fold a { padding: 8px 0; font-size: 0.9375rem; }
-  .fold li::before { height: 18px; }
-  .fold li:not(:last-child)::after { top: 18px; }
-}
-@media (max-width: 720px) and (prefers-reduced-motion: no-preference) { .fold { transition: grid-template-rows 0.2s ease; } }
+/* On a phone the course page lists the topics instead. */
+@media (hover: none) { .box .topics { display: none !important; } }
+header { border: 0; padding-bottom: 0; }
+header h1 { margin: 12px 0 0; }
+/* Room for the lists of the last row. */
+main { padding-bottom: 260px; }
+@media (hover: none) { main { padding-bottom: 0; } }
