@@ -101,9 +101,14 @@ ForkPipe.view = (() => {
         tone: blocked && s.stuck ? "error" : "",
         cls: blocked && s.stuck ? "" : "dim",
       });
+      const describe = (end, justClosed) => {
+        if (end) return label[end];
+        if (justClosed) return "closed";
+        return p.status === "exited" ? "" : "\u2013";
+      };
       for (let fd = 0; fd < 5; fd++) {
         const v = p.fds[fd];
-        const hot = s.fd.includes(fd);
+        const hot = running && s.fd.includes(fd);
         out += Draw.cell({
           k: `${k}${fd}`,
           x,
@@ -112,10 +117,8 @@ ForkPipe.view = (() => {
           h: RH,
           align: "start",
           cls: "small",
-          t: `${fd}\u00a0\u00a0${
-            v ? label[v] : hot && running ? "closed" : p.status === "exited" ? "" : "\u2013"
-          }`,
-          tone: s.stuck && v === "write end" ? "error" : hot && running ? "active" : v ? "" : "mute",
+          t: `${fd}\u00a0\u00a0${describe(v, hot)}`,
+          tone: Draw.tone({ error: s.stuck && v === "write end", active: hot, mute: !v }),
         });
       }
       return out;
