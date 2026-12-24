@@ -1,9 +1,9 @@
 /* Gate-level full adder, or four of them chained together. */
 Adder.view = (s) => {
-  const bitCell = (k, x, y, v, name, { tone = "", set = "", nameAt = "left" } = {}) => {
+  const bitCell = (k, x, y, v, name, { tone = "", nameAt = "left" } = {}) => {
     const box = Draw.cell({ k, x: x - 17, y: y - 17, w: 34, h: 34, t: v === null ? "?" : v, tone });
     const label = nameAt === "left" ? Draw.text({ x: x - 24, y, t: name, anchor: "end" }) : nameAt === "right" ? Draw.text({ x: x + 24, y, t: name }) : Draw.text({ x, y: nameAt === "top" ? y - 28 : y + 30, t: name, anchor: "middle" });
-    return label + (set ? box.replace("<g ", `<g data-set="${set}" role="button" tabindex="0" aria-label="Flip ${name}, now ${v}" `) : box);
+    return label + box;
   };
 
   if (s.mode === "ripple") {
@@ -59,9 +59,8 @@ Adder.view = (s) => {
   g += dot(132, 44) + dot(114, 104) + dot(290, 188) + dot(272, 74);
   g += gate("xor1", "xor", 190, 52) + gate("xor2", "xor", 404, 64) + gate("and2", "and", 316, 154) + gate("and1", "and", 316, 226) + gate("or", "or", 454, 190);
   g += val("p", 336, 60, "P = ") + val("h", 394, 162, "") + val("g", 394, 262, "");
-  const flip = (n) => (v[n] ? 0 : 1);
-  const input = (n, y, name) => bitCell("in" + n, 80, y, v[n], name, { tone: fresh(n) ? "active" : v[n] ? "done" : "", set: `${n}=${flip(n)}` });
+  const input = (n, y, name) => bitCell("in" + n, 80, y, v[n], name, { tone: fresh(n) ? "active" : v[n] ? "done" : "" });
   g += input("a", 44, "A") + input("b", 104, "B") + input("cin", 188, "Carry");
   g += bitCell("outs", 574, 86, v.s, "Sum", { nameAt: "right", tone: fresh("s") ? "active" : v.s ? "done" : "" }) + bitCell("outc", 574, 212, v.cout, "Carry", { nameAt: "right", tone: fresh("cout") ? "active" : v.cout ? "done" : "" });
-  return Draw.panel("Full adder", Draw.svg(644, 286, g, { label: "Full adder circuit" }).replace('role="img"', 'role="group"'), { w: 644, note: "click an input to flip it" });
+  return Draw.panel("Full adder", Draw.svg(644, 286, g, { label: "Full adder circuit" }).replace('role="img"', 'role="group"'), { w: 644 });
 };

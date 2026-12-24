@@ -110,6 +110,7 @@ const Draw = (() => {
     return (
       `<g${key(k)} class="edge ${cls}${tc(tone)}${dash ? " dash" : ""}">` +
       `<path class="wire" d="M${n(sx)} ${n(sy)}Q${n(cx)} ${n(cy)} ${n(ex - ux * cut)} ${n(ey - uy * cut)}"/>` +
+      `<path class="near" d="M${n(sx)} ${n(sy)}Q${n(cx)} ${n(cy)} ${n(ex)} ${n(ey)}"/>` +
       (arrow ? head(ex, ey, ux, uy) : "") +
       (t !== undefined && t !== "" ? `<text x="${n(lx)}" y="${n(ly)}" dy=".35em" text-anchor="middle">${esc(t)}</text>` : "") +
       `</g>`
