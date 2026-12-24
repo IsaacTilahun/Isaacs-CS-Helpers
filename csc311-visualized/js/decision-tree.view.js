@@ -8,7 +8,7 @@ DecisionTree.view = (s) => {
     const [x0, y0, x1, y1] = q.box, fill = q.id === s.now ? "none" : q.leaf === 1 ? "var(--done)" : "none";
     g += `<rect data-k="b${q.id}" x="${n(X(x0))}" y="${n(Y(y1))}" width="${n((x1 - x0) * U)}" height="${n((y1 - y0) * U)}" fill="${fill}" stroke="var(--ink-2)" stroke-width="1.5"/>`;
   }
-  for (const [x, y, c] of DecisionTree.SETS[s.set].points) g += c ? `<rect x="${n(X(x) - 6)}" y="${n(Y(y) - 6)}" width="12" height="12" fill="var(--ink)"/>` : `<circle cx="${n(X(x))}" cy="${n(Y(y))}" r="6.5" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/>`;
+  s.points.forEach(([x, y, c], i) => (g += c ? `<rect data-k="p${i}" x="${n(X(x) - 6)}" y="${n(Y(y) - 6)}" width="12" height="12" fill="var(--ink)"/>` : `<circle data-k="p${i}" cx="${n(X(x))}" cy="${n(Y(y))}" r="6.5" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/>`));
   if (s.now !== null) {
     const [x0, y0, x1, y1] = N(s.now).box, cut = (t, k, tone) => Draw.wire({ k, pts: t.axis ? [[X(x0), Y(t.at)], [X(x1), Y(t.at)]] : [[X(t.at), Y(y0)], [X(t.at), Y(y1)]], tone, dash: tone !== "active", cls: "thick" });
     g += `<rect data-k="now" x="${n(X(x0))}" y="${n(Y(y1))}" width="${n((x1 - x0) * U)}" height="${n((y1 - y0) * U)}" fill="none" stroke="var(--strong)" stroke-width="3"/>`;

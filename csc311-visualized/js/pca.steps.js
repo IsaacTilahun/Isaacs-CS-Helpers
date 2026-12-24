@@ -26,9 +26,9 @@ const Pca = (VISUALIZATIONS.Pca = (() => {
       { label: "Forgetting to centre", raw: { set: "off", centre: "no" } },
       { label: "Centring it", raw: { set: "off", centre: "yes" } },
     ],
-    parseInput: (raw) => (SETS[raw.set] ? { ok: true, input: { set: raw.set, centre: raw.centre !== "no" } } : { ok: false, error: "Pick a set of points." }),
-    generateSteps({ set, centre }) {
-      const pts = SETS[set].pts, st = stats(pts, centre), whole = st.a + st.c;
+    parseInput: (raw) => (raw.pts && (raw.pts.length < 3 || raw.pts.length > 20) ? { ok: false, error: "Use 3 to 20 points." } : SETS[raw.set] ? { ok: true, input: { set: raw.set, centre: raw.centre !== "no", pts: raw.pts || SETS[raw.set].pts } } : { ok: false, error: "Pick a set of points." }),
+    generateSteps({ set, centre, pts = SETS[set].pts }) {
+      const st = stats(pts, centre), whole = st.a + st.c || 1;
       let th = null, best = null, gaps = false, flat = false, about = [st.mx, st.my];
       const tried = [];
       const { steps, say } = Track(() => ({ pts, th, best, gaps, flat, about, tried }));
@@ -54,7 +54,7 @@ const Pca = (VISUALIZATIONS.Pca = (() => {
         say(`The best angle is ${deg(th)}\u00b0. It keeps ${best}% ${centre ? "of the spread, and the gaps are as short as they can be" : "of the distance from (0, 0), and that is the wrong thing to measure"}.`);
         flat = true;
         gaps = false;
-        const real = Math.round((100 * spread(true_, th)) / (true_.a + true_.c));
+        const real = Math.round((100 * spread(true_, th)) / (true_.a + true_.c || 1));
         say(centre ? "This is the first principal component. Keep one number per point, its place on the line, instead of two." : `On the line the points are squeezed together. It points at the cloud, not along it, and keeps only ${real}% of the real spread.`);
       }
       return steps;

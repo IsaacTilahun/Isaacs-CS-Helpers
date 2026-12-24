@@ -19,12 +19,14 @@ const DecisionTree = (VISUALIZATIONS.DecisionTree = (() => {
   };
   const NAME = ["across", "up"], SHAPE = ["circle", "square"];
   const f = (v) => v.toFixed(2);
+  const basic = (raw) => (SETS[raw.set] && /^[123]$/.test(raw.depth) ? { ok: true, input: { set: raw.set, depth: +raw.depth } } : { ok: false, error: "Pick a set of points and a depth." });
   return {
     id: "decision-tree",
     SETS,
     entropy,
     fields: [
       { name: "set", label: "Points", type: "select", options: Object.entries(SETS).map(([k, s]) => [k, s.label]) },
+      { name: "shape", label: "Click adds a", type: "select", options: [["0", "circle"], ["1", "square"]] },
       { name: "depth", label: "Most questions in a row", type: "select", options: [["1", "1"], ["2", "2"], ["3", "3"]] },
     ],
     presets: [
@@ -33,23 +35,29 @@ const DecisionTree = (VISUALIZATIONS.DecisionTree = (() => {
       { label: "A slanted border", raw: { set: "slope", depth: "3" } },
       { label: "Opposite corners", raw: { set: "xor", depth: "2" } },
     ],
-    parseInput: (raw) => (SETS[raw.set] && /^[123]$/.test(raw.depth) ? { ok: true, input: { set: raw.set, depth: +raw.depth } } : { ok: false, error: "Pick a set of points and a depth." }),
-    generateSteps({ set, depth }) {
+    parseInput(raw) {
+      if (!raw.points) return basic(raw);
+      const pts = raw.points.split(/[;\n]+/).map((p) => p.trim().split(/[\s,]+/).map(Number));
+      if (pts.some((p) => p.length !== 3 || p.some((v) => !(v >= 0 && v <= 10)))) return { ok: false, error: "Write each point as across, up and 0 or 1, such as 3 4 1." };
+      if (pts.length < 2 || pts.length > 30) return { ok: false, error: "Use 2 to 30 points." };
+      return basic(raw).ok ? { ok: true, input: { set: raw.set, depth: +raw.depth, points: pts } } : basic(raw);
+    },
+    generateSteps({ set, depth, points = SETS[set].points }) {
       const nodes = [];
       let now = null, tries = [];
-      const { steps, say } = Track(() => ({ set, nodes, now, tries }));
+      const { steps, say } = Track(() => ({ points, nodes, now, tries }));
       const make = (pts, box, d, side) => { const nd = { id: nodes.length, box, d, side, n: [pts.filter((p) => !p[2]).length, pts.filter((p) => p[2]).length], cut: null, kids: [], leaf: null }; nodes.push(nd); return nd; };
-      const root = make(SETS[set].points, [0, 0, 10, 10], 0, "");
-      const todo = [[root, SETS[set].points]];
+      const root = make(points, [0, 0, 10, 10], 0, "");
+      const todo = [[root, points]];
       now = 0;
-      say(`${root.n[0]} circles and ${root.n[1]} squares. The mix has ${f(entropy(SETS[set].points))} bits of uncertainty. Find the question that removes the most.`);
+      say(`${root.n[0]} circles and ${root.n[1]} squares. The mix has ${f(entropy(points))} bits of uncertainty. Find the question that removes the most.`);
       while (todo.length) {
         const [nd, pts] = todo.shift();
         now = nd.id;
         tries = [];
         const label = +(nd.n[1] > nd.n[0]);
-        const pure = !nd.n[0] || !nd.n[1];
-        if (pure || nd.d === depth) {
+        const pure = !nd.n[0] || !nd.n[1], same = pts.every((p) => p[0] === pts[0][0] && p[1] === pts[0][1]);
+        if (pure || same || nd.d === depth) {
           nd.leaf = label;
           const wrong = Math.min(...nd.n);
           say(pure ? `This part has only ${SHAPE[label]}s. Nothing is left to ask, so the answer here is ${SHAPE[label]}.` : `No more questions allowed. Answer ${nd.n[0] === nd.n[1] ? `${SHAPE[label]}, although it is a tie` : `with the majority, ${SHAPE[label]}`}. That gets ${wrong} point${wrong > 1 ? "s" : ""} wrong.`);
@@ -68,7 +76,7 @@ const DecisionTree = (VISUALIZATIONS.DecisionTree = (() => {
       }
       now = null;
       const wrong = nodes.filter((q) => q.leaf !== null).reduce((t, q) => t + q.n[1 - q.leaf], 0), leaves = nodes.filter((q) => q.leaf !== null).length;
-      say(`The tree is finished, with ${leaves} answers at the bottom. It gets ${wrong ? wrong : "none"} of the ${SETS[set].points.length} points wrong.`);
+      say(`The tree is finished, with ${leaves} answers at the bottom. It gets ${wrong ? wrong : "none"} of the ${points.length} points wrong.`);
       return steps;
     },
   };

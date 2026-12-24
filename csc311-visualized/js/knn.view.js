@@ -18,6 +18,6 @@ Knn.view = (s) => {
     g += c ? `<rect data-k="p${i}" x="${n(X(a) - 7)}" y="${n(Y(b) - 7)}" width="14" height="14" ${look}/>` : `<circle data-k="p${i}" cx="${n(X(a))}" cy="${n(Y(b))}" r="8" ${look}/>`;
   });
   const x = X(s.x), y = Y(s.y);
-  g += `<path d="M${n(x - 8)} ${n(y - 8)}l16 16M${n(x + 8)} ${n(y - 8)}l-16 16" stroke="var(--page)" stroke-width="8"/><path d="M${n(x - 8)} ${n(y - 8)}l16 16M${n(x + 8)} ${n(y - 8)}l-16 16" stroke="var(--ink)" stroke-width="3.5"/>`;
+  g += `<g data-k="new"><circle cx="${n(x)}" cy="${n(y)}" r="16" fill="transparent"/><path d="M${n(x - 8)} ${n(y - 8)}l16 16M${n(x + 8)} ${n(y - 8)}l-16 16" stroke="var(--page)" stroke-width="8"/><path d="M${n(x - 8)} ${n(y - 8)}l16 16M${n(x + 8)} ${n(y - 8)}l-16 16" stroke="var(--ink)" stroke-width="3.5"/></g>`;
   return Draw.pic(S, S, g, "Points and the new point", 0.76) + Draw.panel("Votes", Draw.table({ cols: ["class", "votes"], rows: ["\u25cb circle", "\u25a1 square"].map((t, i) => ({ k: t, tone: s.result === i ? "active" : "", cells: [t, s.votes[i]] })) }), { k: "votes" });
 };
