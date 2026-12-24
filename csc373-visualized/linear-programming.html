@@ -1,46 +1,51 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="--hue: 85">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Linear programming, CSC373</title>
-<meta name="description" content="Linear programming: Why is the best answer always at a corner? A step-by-step diagram for CSC373.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke-width='2' stroke='oklch(0.6 0.17 85)'%3E%3Cpath d='M10 7v3M4 13v-3h12v3M2 13h5v5H2zM13 13h5v5h-5z'/%3E%3Cpath fill='oklch(0.6 0.17 85)' d='M7 2h6v5H7z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital@1&amp;display=swap">
+<title>Linear programming - CSC373</title>
+<meta name="description" content="Why is the best answer always at a corner? A step-by-step diagram for CSC373 Algorithm Design, Analysis and Complexity.">
+<meta property="og:title" content="Linear programming - CSC373">
+<meta property="og:description" content="Why is the best answer always at a corner? A step-by-step diagram for CSC373 Algorithm Design, Analysis and Complexity.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' fill='hsl(85 65%25 40%25)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="kit/site.css">
-<link rel="stylesheet" href="course.css">
-<script src="js/course.js"></script>
-<script src="kit/site.js"></script>
+<script src="kit/theme.js"></script>
 </head>
-<body data-page="linear-programming">
-<header class="masthead"></header>
+<body>
+<header>
+<a href="https://isaactilahun.github.io/cs-visualized/">Isaac's CS Course Helpers</a> / <a href="index.html">CSC373 Algorithm Design, Analysis and Complexity</a>
+<button type="button" class="theme">Dark</button>
+</header>
 <main>
-<div class="title">
-<div>
 <h1>Linear programming</h1>
-<p class="lead">Why is the best answer always at a corner?</p>
-</div>
-<dl class="formal">
-<div><dt>Standard form</dt><dd><math displaystyle="true"><mrow><mi mathvariant="normal">max</mi><mspace width="0.17em"/><mspace width="0.2em"/><msup><mi>c</mi><mi mathvariant="normal">T</mi></msup><mi>x</mi><mtext>&#160;subject to&#160;</mtext><mi>A</mi><mi>x</mi><mo>≤</mo><mi>b</mi><mo>,</mo><mspace width="0.2em"/><mi>x</mi><mo>≥</mo><mn>0</mn></mrow></math></dd></div>
-</dl>
-</div>
+<p class="question">Why is the best answer always at a corner?</p>
+<p class="idea">You want the best value of something, but there are limits. Draw the limits, and the answer is always at a corner of what is left.</p>
 <div data-viz="LinearProgramming"></div>
-<div class="after">
-<p class="remember"><b>Remember.</b> Slide the objective line as far as it goes. The last point it touches is a corner, so only the corners need checking.</p>
-<section>
-<h2>Assumptions</h2>
-<ul class="notes">
+<section class="about">
+<h2>Remember</h2>
+<p>Slide the objective line as far as it goes. The last point it touches is a corner, so only the corners need checking.</p>
+<h2>In symbols</h2>
+<dl>
+<dt>Standard form</dt><dd><math displaystyle="true"><mrow><mi mathvariant="normal">max</mi><mspace width="0.17em"/><mspace width="0.2em"/><msup><mi>c</mi><mi mathvariant="normal">T</mi></msup><mi>x</mi><mtext>&#160;subject to&#160;</mtext><mi>A</mi><mi>x</mi><mo>≤</mo><mi>b</mi><mo>,</mo><mspace width="0.2em"/><mi>x</mi><mo>≥</mo><mn>0</mn></mrow></math></dd>
+</dl>
+<h2>What this page assumes</h2>
+<ul>
 <li>Two variables, both at least 0, so the problem can be drawn.</li>
 <li>The corners are visited in order around the edge, as the simplex method does.</li>
 </ul>
 </section>
-</div>
+<nav class="turn" aria-label="Topics">
+<span>Previous: <a href="max-flow.html">Max flow</a></span>
+<span>Next: <a href="reduction.html">Reductions</a></span>
+</nav>
 </main>
-<footer class="foot"></footer>
+<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
+<script src="kit/dom.js"></script>
+<script src="kit/share.js"></script>
+<script src="kit/controls.js"></script>
+<script src="kit/pointer.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/linear-programming.steps.js"></script>
 <script src="js/linear-programming.view.js"></script>

@@ -1,45 +1,50 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="--hue: 85">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Huffman codes, CSC373</title>
-<meta name="description" content="Huffman codes: How do you give common letters short codes? A step-by-step diagram for CSC373.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke-width='2' stroke='oklch(0.6 0.17 85)'%3E%3Cpath d='M10 7v3M4 13v-3h12v3M2 13h5v5H2zM13 13h5v5h-5z'/%3E%3Cpath fill='oklch(0.6 0.17 85)' d='M7 2h6v5H7z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital@1&amp;display=swap">
+<title>Huffman codes - CSC373</title>
+<meta name="description" content="How do you give common letters short codes? A step-by-step diagram for CSC373 Algorithm Design, Analysis and Complexity.">
+<meta property="og:title" content="Huffman codes - CSC373">
+<meta property="og:description" content="How do you give common letters short codes? A step-by-step diagram for CSC373 Algorithm Design, Analysis and Complexity.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' fill='hsl(85 65%25 40%25)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="kit/site.css">
-<link rel="stylesheet" href="course.css">
-<script src="js/course.js"></script>
-<script src="kit/site.js"></script>
+<script src="kit/theme.js"></script>
 </head>
-<body data-page="huffman">
-<header class="masthead"></header>
+<body>
+<header>
+<a href="https://isaactilahun.github.io/cs-visualized/">Isaac's CS Course Helpers</a> / <a href="index.html">CSC373 Algorithm Design, Analysis and Complexity</a>
+<button type="button" class="theme">Dark</button>
+</header>
 <main>
-<div class="title">
-<div>
 <h1>Huffman codes</h1>
-<p class="lead">How do you give common letters short codes?</p>
-</div>
-<dl class="formal">
-<div><dt>Minimize</dt><dd><math displaystyle="true"><mrow><munder><mo>∑</mo><mi>c</mi></munder><mspace width="0.17em"/><mi mathvariant="normal">freq</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>·</mo><mi mathvariant="normal">depth</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo></mrow></math></dd></div>
-</dl>
-</div>
+<p class="question">How do you give common letters short codes?</p>
+<p class="idea">Give common letters short codes and rare letters long ones, and the text shrinks. This finds the best way to do it.</p>
 <div data-viz="Huffman"></div>
-<div class="after">
-<p class="remember"><b>Remember.</b> Join the two rarest over and over. No code is the start of another, because every letter sits at a leaf.</p>
-<section>
-<h2>Assumptions</h2>
-<ul class="notes">
+<section class="about">
+<h2>Remember</h2>
+<p>Join the two rarest over and over. No code is the start of another, because every letter sits at a leaf.</p>
+<h2>In symbols</h2>
+<dl>
+<dt>Minimize</dt><dd><math displaystyle="true"><mrow><munder><mo>∑</mo><mi>c</mi></munder><mspace width="0.17em"/><mi mathvariant="normal">freq</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>·</mo><mi mathvariant="normal">depth</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo></mrow></math></dd>
+</dl>
+<h2>What this page assumes</h2>
+<ul>
 <li>Ties go to the letter or group that was made first. Other choices give different codes of the same total length.</li>
 </ul>
 </section>
-</div>
+<nav class="turn" aria-label="Topics">
+<span>Previous: <a href="interval-scheduling.html">Interval scheduling</a></span>
+<span>Next: <a href="dynamic-programming.html">Dynamic programming</a></span>
+</nav>
 </main>
-<footer class="foot"></footer>
+<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
+<script src="kit/dom.js"></script>
+<script src="kit/share.js"></script>
+<script src="kit/controls.js"></script>
+<script src="kit/pointer.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/huffman.steps.js"></script>
 <script src="js/huffman.view.js"></script>
