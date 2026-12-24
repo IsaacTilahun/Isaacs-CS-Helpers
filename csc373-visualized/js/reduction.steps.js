@@ -122,7 +122,7 @@ const Reduction = (VISUALIZATIONS.Reduction = (() => {
             .sort()
             .map(([x, t]) => `${x} is ${t}`),
           6
-        )}.${free.length ? ` ${Draw.some(free, 4, " and ")} can be anything.` : ""} Every line is true.`
+        )}.${free.length ? ` ${Draw.and(free)} can be anything.` : ""} Every line is true.`
       );
       return steps;
     },

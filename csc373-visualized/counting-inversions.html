@@ -19,8 +19,16 @@
 <main>
 <h1>Counting inversions</h1>
 <p class="question">How out of order is a list?</p>
-<p class="idea">How far is a list from being sorted? Count the pairs in the wrong order. Mergesort can count them while it sorts.</p>
+<p class="idea">A row of children should stand from shortest to tallest. Count how many pairs are the wrong way round, and you know how mixed up the row is. Merging counts many pairs at once.</p>
+<details class="words">
+<summary>New words on this page: inversion, merge</summary>
+<dl>
+<dt>inversion</dt><dd>A pair in the wrong order.</dd>
+<dt>merge</dt><dd>Join two sorted lists into one sorted list.</dd>
+</dl>
+</details>
 <div data-viz="CountingInversions"></div>
+<p><a href="quiz.html?topic=counting-inversions">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>When an item from the right half goes first, it jumps over everything still waiting on the left. Count them all at once.</p>
@@ -39,7 +47,10 @@
 <span>Next: <a href="interval-scheduling.html">Interval scheduling</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc373/counting-inversions">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

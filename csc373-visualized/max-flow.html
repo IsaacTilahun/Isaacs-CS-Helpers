@@ -19,8 +19,18 @@
 <main>
 <h1>Max flow</h1>
 <p class="question">How much can a network carry from one end to the other?</p>
-<p class="idea">Push as much as you can from s to t through pipes of limited size. The narrowest cut across the network sets the limit.</p>
+<p class="idea">Water runs from s to t through pipes of different widths. Send as much as you can. In the end, some narrow place across the network decides the limit.</p>
+<details class="words">
+<summary>New words on this page: capacity, residual, augmenting path, cut</summary>
+<dl>
+<dt>capacity</dt><dd>How much fits through a pipe.</dd>
+<dt>residual</dt><dd>How much room a pipe has left, or how much could be sent back.</dd>
+<dt>augmenting path</dt><dd>A route that still has room everywhere.</dd>
+<dt>cut</dt><dd>A line that separates s from t.</dd>
+</dl>
+</details>
 <div data-viz="MaxFlow"></div>
+<p><a href="quiz.html?topic=max-flow">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>A backward edge is not a real pipe. Using it cancels flow that was already sent the other way.</p>
@@ -41,7 +51,10 @@
 <span>Next: <a href="linear-programming.html">Linear programming</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc373/max-flow">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

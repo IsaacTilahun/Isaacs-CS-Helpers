@@ -19,8 +19,17 @@
 <main>
 <h1>Dynamic programming</h1>
 <p class="question">How does a table of small answers build a big one?</p>
-<p class="idea">When the same small problems come up again and again, solve each one once and write the answer in a table.</p>
+<p class="idea">What is 1+1+1+1+1? It is 5. Now add one more: 6, and you did not start over, because you remembered 5. Dynamic programming writes down every small answer so it can be used again.</p>
+<details class="words">
+<summary>New words on this page: subproblem, table, traceback</summary>
+<dl>
+<dt>subproblem</dt><dd>The same question with smaller input.</dd>
+<dt>table</dt><dd>Where the answers to the small questions are kept.</dd>
+<dt>traceback</dt><dd>Walking back through the table to see which choices were made.</dd>
+</dl>
+</details>
 <div data-viz="DynamicProgramming"></div>
+<p><a href="quiz.html?topic=dynamic-programming">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>In 0/1 knapsack, both options read the row above. Reading the current row by accident lets the same item be packed twice.</p>
@@ -42,7 +51,10 @@
 <span>Next: <a href="max-flow.html">Max flow</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc373/dynamic-programming">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>
