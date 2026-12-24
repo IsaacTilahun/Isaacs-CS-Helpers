@@ -1,6 +1,6 @@
 /* A subject, its list of observers, and the calls between them. No DOM. */
 const Observer = (VISUALIZATIONS.Observer = (() => {
-  const MAX_OPS = 12, MAX_OBSERVERS = 4;
+  const MAX_OPS = 20, MAX_OBSERVERS = 4;
 
   const parseInput = (raw) => {
     const lines = String(raw.ops ?? "").split(/[\n;]+/).map((l) => l.trim()).filter(Boolean);
