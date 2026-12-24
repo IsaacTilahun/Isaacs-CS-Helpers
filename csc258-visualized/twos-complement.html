@@ -1,45 +1,50 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="--hue: 50">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two's complement, CSC258</title>
-<meta name="description" content="Two's complement: How do you store a negative number? A step-by-step diagram for CSC258.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke-width='2' stroke='oklch(0.6 0.17 50)'%3E%3Cpath d='M10 7v3M4 13v-3h12v3M2 13h5v5H2zM13 13h5v5h-5z'/%3E%3Cpath fill='oklch(0.6 0.17 50)' d='M7 2h6v5H7z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital@1&amp;display=swap">
+<title>Two's complement - CSC258</title>
+<meta name="description" content="How do you store a negative number? A step-by-step diagram for CSC258 Computer Organization.">
+<meta property="og:title" content="Two's complement - CSC258">
+<meta property="og:description" content="How do you store a negative number? A step-by-step diagram for CSC258 Computer Organization.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' fill='hsl(50 65%25 40%25)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="kit/site.css">
-<link rel="stylesheet" href="course.css">
-<script src="js/course.js"></script>
-<script src="kit/site.js"></script>
+<script src="kit/theme.js"></script>
 </head>
-<body data-page="twos-complement">
-<header class="masthead"></header>
+<body>
+<header>
+<a href="https://isaactilahun.github.io/cs-visualized/">Isaac's CS Course Helpers</a> / <a href="index.html">CSC258 Computer Organization</a>
+<button type="button" class="theme">Dark</button>
+</header>
 <main>
-<div class="title">
-<div>
 <h1>Two's complement</h1>
-<p class="lead">How do you store a negative number?</p>
-</div>
-<dl class="formal">
-<div><dt>Value of n bits</dt><dd><math displaystyle="true"><mrow><mo>−</mo><msub><mi>b</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mspace width="0.2em"/><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></munderover><mspace width="0.17em"/><msub><mi>b</mi><mi>i</mi></msub><mspace width="0.2em"/><msup><mn>2</mn><mi>i</mi></msup></mrow></math></dd></div>
-</dl>
-</div>
+<p class="question">How do you store a negative number?</p>
+<p class="idea">Computers need negative numbers but only have 0 and 1. The trick is to let the leftmost bit count as a negative amount.</p>
 <div data-viz="TwosComplement"></div>
-<div class="after">
-<p class="remember"><b>Remember.</b> The leftmost bit counts as negative. Flipping every bit and adding 1 negates a number.</p>
-<section>
-<h2>Assumptions</h2>
-<ul class="notes">
+<section class="about">
+<h2>Remember</h2>
+<p>The leftmost bit counts as negative. Flipping every bit and adding 1 negates a number.</p>
+<h2>In symbols</h2>
+<dl>
+<dt>Value of n bits</dt><dd><math displaystyle="true"><mrow><mo>−</mo><msub><mi>b</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mspace width="0.2em"/><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></munderover><mspace width="0.17em"/><msub><mi>b</mi><mi>i</mi></msub><mspace width="0.2em"/><msup><mn>2</mn><mi>i</mi></msup></mrow></math></dd>
+</dl>
+<h2>What this page assumes</h2>
+<ul>
 <li>Numbers are 4 bits wide, so they run from −8 to 7.</li>
 </ul>
 </section>
-</div>
+<nav class="turn" aria-label="Topics">
+<span></span>
+<span>Next: <a href="k-map.html">Karnaugh maps</a></span>
+</nav>
 </main>
-<footer class="foot"></footer>
+<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
+<script src="kit/dom.js"></script>
+<script src="kit/share.js"></script>
+<script src="kit/controls.js"></script>
+<script src="kit/pointer.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/twos-complement.steps.js"></script>
 <script src="js/twos-complement.view.js"></script>

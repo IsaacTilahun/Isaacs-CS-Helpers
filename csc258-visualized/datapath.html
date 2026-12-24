@@ -1,37 +1,35 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="--hue: 50">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Single-cycle datapath, CSC258</title>
-<meta name="description" content="Single-cycle datapath: What lights up when a processor runs one instruction? A step-by-step diagram for CSC258.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke-width='2' stroke='oklch(0.6 0.17 50)'%3E%3Cpath d='M10 7v3M4 13v-3h12v3M2 13h5v5H2zM13 13h5v5h-5z'/%3E%3Cpath fill='oklch(0.6 0.17 50)' d='M7 2h6v5H7z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital@1&amp;display=swap">
+<title>Single-cycle datapath - CSC258</title>
+<meta name="description" content="What lights up when a processor runs one instruction? A step-by-step diagram for CSC258 Computer Organization.">
+<meta property="og:title" content="Single-cycle datapath - CSC258">
+<meta property="og:description" content="What lights up when a processor runs one instruction? A step-by-step diagram for CSC258 Computer Organization.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' fill='hsl(50 65%25 40%25)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="kit/site.css">
-<link rel="stylesheet" href="course.css">
-<script src="js/course.js"></script>
-<script src="kit/site.js"></script>
+<script src="kit/theme.js"></script>
 </head>
-<body data-page="datapath">
-<header class="masthead"></header>
+<body>
+<header>
+<a href="https://isaactilahun.github.io/cs-visualized/">Isaac's CS Course Helpers</a> / <a href="index.html">CSC258 Computer Organization</a>
+<button type="button" class="theme">Dark</button>
+</header>
 <main>
-<div class="title">
-<div>
 <h1>Single-cycle datapath</h1>
-<p class="lead">What lights up when a processor runs one instruction?</p>
-</div>
-<dl class="formal">
-<div><dt>lw</dt><dd><math displaystyle="true"><mrow><mi>R</mi><mo stretchy="false">[</mo><mtext class="tt">rt</mtext><mo stretchy="false">]</mo><mo>←</mo><mi>M</mi><mo stretchy="false">[</mo><mi>R</mi><mo stretchy="false">[</mo><mtext class="tt">rs</mtext><mo stretchy="false">]</mo><mo>+</mo><mi mathvariant="normal">imm</mi><mo stretchy="false">]</mo></mrow></math></dd></div>
-</dl>
-</div>
+<p class="question">What lights up when a processor runs one instruction?</p>
+<p class="idea">This is the inside of a simple processor. Every instruction uses the same wires, and a few control signals decide which ones count.</p>
 <div data-viz="Datapath"></div>
-<div class="after">
-<p class="remember"><b>Remember.</b> For <code>lw</code>, the register being written is rt, not rd. That is why there is a multiplexer in front of the write register.</p>
-<section>
-<h2>Assumptions</h2>
-<ul class="notes">
+<section class="about">
+<h2>Remember</h2>
+<p>For <code>lw</code>, the register being written is rt, not rd. That is why there is a multiplexer in front of the write register.</p>
+<h2>In symbols</h2>
+<dl>
+<dt>lw</dt><dd><math displaystyle="true"><mrow><mi>R</mi><mo stretchy="false">[</mo><mtext style="font-family:monospace">rt</mtext><mo stretchy="false">]</mo><mo>←</mo><mi>M</mi><mo stretchy="false">[</mo><mi>R</mi><mo stretchy="false">[</mo><mtext style="font-family:monospace">rs</mtext><mo stretchy="false">]</mo><mo>+</mo><mi mathvariant="normal">imm</mi><mo stretchy="false">]</mo></mrow></math></dd>
+</dl>
+<h2>What this page assumes</h2>
+<ul>
 <li>This is a simplified 32-bit MIPS datapath with only add, lw, sw and beq. Jumps and the control unit's own wiring are left out.</li>
 <li>All of this happens in one clock cycle. The steps show the order in which values become ready, not separate cycles.</li>
 <li>The program starts at address 0. A branch offset counts instructions from the one after the branch.</li>
@@ -39,11 +37,18 @@
 <li>Data memory holds eight words, at addresses 0 to 28. There is no branch delay slot.</li>
 </ul>
 </section>
-</div>
+<nav class="turn" aria-label="Topics">
+<span>Previous: <a href="fsm.html">Finite state machines</a></span>
+<span>Next: <a href="call-stack.html">Functions and the stack</a></span>
+</nav>
 </main>
-<footer class="foot"></footer>
+<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
+<script src="kit/dom.js"></script>
+<script src="kit/share.js"></script>
+<script src="kit/controls.js"></script>
+<script src="kit/pointer.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/datapath.steps.js"></script>
 <script src="js/datapath.view.js"></script>
