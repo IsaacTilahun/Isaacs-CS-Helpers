@@ -2,6 +2,7 @@
 const COURSE = {
   "code": "csc236",
   "name": "Introduction to the Theory of Computation",
+  "math": true,
   "visualizations": [
     {
       "slug": "induction",

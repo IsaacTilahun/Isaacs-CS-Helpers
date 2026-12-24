@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The pumping lemma, CSC236</title>
 <meta name="description" content="The pumping lemma: How do you prove that no DFA can do it? A step-by-step diagram for CSC236.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%238d3463'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.55 0.18 345)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,16 +17,25 @@
 <body data-page="pumping-lemma">
 <header class="masthead"></header>
 <main>
+<div class="title">
+<div>
 <h1>The pumping lemma</h1>
 <p class="lead">How do you prove that no DFA can do it?</p>
-<div data-viz="PumpingLemma"></div>
-<p class="remember"><b>Remember:</b> A long enough string makes a DFA repeat a state. The part between the two visits can be repeated, and the machine cannot tell.</p>
-<div class="extras">
-<details><summary>Assumptions</summary><ul class="notes">
-<li>The machine shown is one attempt at the language. The lemma says every attempt fails in the same way.</li>
-</ul></details>
 </div>
-<nav class="pager" aria-label="Topics"></nav>
+<dl class="formal">
+<div><dt>Pumping lemma</dt><dd><math displaystyle="true"><mrow><mi>w</mi><mo>=</mo><mi>x</mi><mi>y</mi><mi>z</mi><mo>,</mo><mspace width="0.2em"/><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>x</mi><mi>y</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>≤</mo><mi>p</mi><mo>,</mo><mspace width="0.2em"/><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>y</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>≥</mo><mn>1</mn><mo lspace="0.4em" rspace="0.4em">⟹</mo><mo>∀</mo><mi>i</mi><mo>≥</mo><mn>0</mn><mo>:</mo><mspace width="0.2em"/><mi>x</mi><msup><mi>y</mi><mi>i</mi></msup><mi>z</mi><mo>∈</mo><mi>L</mi></mrow></math></dd></div>
+</dl>
+</div>
+<div data-viz="PumpingLemma"></div>
+<div class="after">
+<p class="remember"><b>Remember.</b> A long enough string makes a DFA repeat a state. The part between the two visits can be repeated, and the machine cannot tell.</p>
+<section>
+<h2>Assumptions</h2>
+<ul class="notes">
+<li>The machine shown is one attempt at the language. The lemma says every attempt fails in the same way.</li>
+</ul>
+</section>
+</div>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>
