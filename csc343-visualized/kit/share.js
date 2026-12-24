@@ -16,7 +16,7 @@ const Share = {
   },
   button() {
     if (!navigator.clipboard) return null;
-    const button = Dom.make("button", { type: "button" }, "Copy link");
+    const button = Dom.make("button", { type: "button", class: "share" }, "Copy link");
     button.addEventListener("click", async () => {
       await navigator.clipboard.writeText(location.href);
       button.textContent = "Copied";

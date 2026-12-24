@@ -102,13 +102,13 @@ const Bcnf = (VISUALIZATIONS.Bcnf = (() => {
 
     push(
       undefined,
-      `The relation has attributes ${attrs}${
-        fds.length ? ` and ${fds.length} dependenc${fds.length === 1 ? "y" : "ies"}` : " and no dependencies"
-      }. First, find everything that ${start} determines.`
+      `The table has columns ${attrs}${
+        fds.length ? ` and ${fds.length} rule${fds.length === 1 ? "" : "s"}` : " and no rules"
+      }. First question: if you know ${start}, what else can you work out?`
     );
     let got = start;
     shown = { of: start, set: got };
-    push(1, `Start with ${start} itself, since a set always determines its own attributes.`, { added: got });
+    push(1, `You know ${start}, so write that down first.`, { added: got });
     const used = new Set();
     for (;;) {
       const i = fds.findIndex((f, k) => !used.has(k) && has(got, f.from) && !has(got, f.to));
@@ -117,16 +117,20 @@ const Bcnf = (VISUALIZATIONS.Bcnf = (() => {
       const add = minus(fds[i].to, got);
       got = set(got + add);
       shown = { of: start, set: got };
-      push(3, `${fds[i].from} is already in the set, so ${arrow(fds[i])} applies. Add ${add}.`, {
-        fd: i,
-        added: add,
-      });
+      push(
+        3,
+        `You know ${fds[i].from}, and the rule ${arrow(fds[i])} says that gives you ${add} too. Add ${add}.`,
+        {
+          fd: i,
+          added: add,
+        }
+      );
     }
     push(
       4,
       got === attrs
-        ? `Nothing more can be added. ${start}\u207a is every attribute, so ${start} is a superkey.`
-        : `Nothing more can be added. ${start}\u207a is ${got}, which is missing ${minus(
+        ? `Nothing more can be added. ${start} tells you every column, so ${start} is a superkey.`
+        : `Nothing more can be added. ${start} tells you ${got}, but not ${minus(
             attrs,
             got
           )}, so ${start} is not a superkey.`
@@ -143,10 +147,10 @@ const Bcnf = (VISUALIZATIONS.Bcnf = (() => {
         push(
           6,
           r.attrs.length <= 2
-            ? `${r.attrs} has ${
-                r.attrs.length === 1 ? "one attribute" : "two attributes"
-              }. A relation that small is always in BCNF.`
-            : `In ${r.attrs}, every set of attributes determines either nothing new or everything. It is in BCNF.`,
+            ? `${r.attrs} has only ${
+                r.attrs.length === 1 ? "one column" : "two columns"
+              }. A table that small is always in BCNF.`
+            : `In ${r.attrs}, no column tells you only part of the others. No fact is repeated, so it is in BCNF.`,
           look
         );
         continue;
@@ -157,14 +161,13 @@ const Bcnf = (VISUALIZATIONS.Bcnf = (() => {
       shown = { of: v.x, set: all };
       push(
         7,
-        `In ${r.attrs}, ${
-          v.fd
-            ? `${arrow(v.fd)} is a violation`
-            : `${v.x} \u2192 ${minus(inside, v.x)} follows from the given dependencies and is a violation`
-        }: ${v.x} determines ${minus(inside, v.x)} but not ${minus(
-          r.attrs,
-          inside
-        )}, so it is not a superkey.`,
+        `Trouble in ${r.attrs}: ${v.fd ? "" : "put the rules together, and "}${v.x} tells you ${minus(
+          inside,
+          v.x
+        )}, but not ${minus(r.attrs, inside)}. So every row with the same ${v.x} repeats the same ${minus(
+          inside,
+          v.x
+        )}.`,
         { ...look, fd: v.fd ? fds.indexOf(v.fd) : null }
       );
       const one = {
@@ -186,7 +189,7 @@ const Bcnf = (VISUALIZATIONS.Bcnf = (() => {
       queue.push(one, two);
       push(
         8,
-        `Split ${r.attrs} into ${one.attrs}, which is ${v.x}\u207a, and ${two.attrs}, which is ${v.x} with everything else. They share ${v.x}, so a join rebuilds the original.`,
+        `Split it in two: ${one.attrs}, with ${v.x} and all it tells you, and ${two.attrs}, with ${v.x} and the rest. Both keep ${v.x}, so you can join them again.`,
         { ...look, added: v.x }
       );
     }
@@ -201,8 +204,8 @@ const Bcnf = (VISUALIZATIONS.Bcnf = (() => {
           : `Every piece is in BCNF: ${Draw.some(final, 5)}`
       }. ${
         gone.length
-          ? `The cost: ${Draw.some(gone.map(arrow), 3, " and ")} can no longer be checked inside one table.`
-          : "Every dependency can still be checked inside one table."
+          ? `The price: ${Draw.and(gone.map(arrow))} can no longer be checked inside one table.`
+          : "Every rule can still be checked inside one table."
       }`,
       { phase: "end", lost: gone.map((f) => fds.indexOf(f)) }
     );

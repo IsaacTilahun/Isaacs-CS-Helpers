@@ -1,7 +1,7 @@
 /* The query tree, and the tables going in and coming out of the current node. */
 RelationalAlgebra.view = (s) => {
   const { pos, width, depth } = Draw.layoutTree(s.nodes[0], (nd) => nd.kids.map((i) => s.nodes[i]));
-  const W = 380;
+  const W = Math.max(380, width * 138);
   const GX = W / width;
   const GY = 84;
   const w = 128;

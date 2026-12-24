@@ -19,8 +19,17 @@
 <main>
 <h1>Subqueries</h1>
 <p class="question">When does the inner query run?</p>
-<p class="idea">A query inside another query. The important question is whether the inner one can run once, or has to run again for every row.</p>
+<p class="idea">"Who is taller than the average?" First you need the average, which is a question inside a question. Sometimes the inner question is asked once, and sometimes again for every person.</p>
+<details class="words">
+<summary>New words on this page: outer query, subquery, correlated</summary>
+<dl>
+<dt>outer query</dt><dd>The main question.</dd>
+<dt>subquery</dt><dd>The question inside it.</dd>
+<dt>correlated</dt><dd>The inner question depends on the current row of the outer one.</dd>
+</dl>
+</details>
 <div data-viz="Subqueries"></div>
+<p><a href="quiz.html?topic=subqueries">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>A correlated subquery mentions the outer row, so it runs again for each one. An uncorrelated one gives the same answer every time.</p>
@@ -38,7 +47,10 @@
 <span>Next: <a href="foreign-keys.html">Foreign keys</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc343/subqueries">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

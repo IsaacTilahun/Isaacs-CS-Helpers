@@ -20,9 +20,14 @@ GroupBy.live = {
       show: (v) => (v ? String(v) : "off"),
     },
   ],
+  box: { label: "Row", value: "Eli 369 74", size: 8 },
   buttons: [
+    {
+      t: "Add row",
+      then: "end",
+      do: (raw, { x }) => (x ? { ...raw, table: `${raw.table}\n${x}` } : "Type a row, like Eli 369 74."),
+    },
     { t: "Run it", then: "start", do: (raw) => ({ ...raw }) },
-    { t: "Put all rows back", then: "end", when: (raw) => !!raw.gone, do: (raw) => ({ ...raw, gone: "" }) },
   ],
   hits: [
     {
@@ -30,8 +35,8 @@ GroupBy.live = {
       only: "tr",
       says: "Delete this row",
       then: "stay",
-      do: (raw, { m }) => ({ ...raw, gone: `${raw.gone} ${m[1]}`.trim() }),
+      do: (raw, { m }) => ({ ...raw, table: Live.without(Live.rows(raw.table), m[1]).join("\n") }),
     },
   ],
-  tip: "Click a row to delete it. Slide a limit and watch rows and groups drop out.",
+  tip: "Add your own rows, or click a row to delete it. Slide a limit and watch rows and groups drop out.",
 };

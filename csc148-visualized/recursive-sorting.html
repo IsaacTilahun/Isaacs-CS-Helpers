@@ -19,8 +19,16 @@
 <main>
 <h1>Mergesort and quicksort</h1>
 <p class="question">Where does the sorting actually happen?</p>
-<p class="idea">Split the list, sort the two parts the same way, and put them back together. The two algorithms differ in where the work happens.</p>
+<p class="idea">Sorting a big pile of cards is hard, but sorting two small piles is easier. So split the pile, sort each part the same way, and put them back together.</p>
+<details class="words">
+<summary>New words on this page: merge, pivot</summary>
+<dl>
+<dt>merge</dt><dd>Join two sorted lists into one by always taking the smaller front item.</dd>
+<dt>pivot</dt><dd>The item that all the others are compared with when quicksort splits.</dd>
+</dl>
+</details>
 <div data-viz="RecursiveSorting"></div>
+<p><a href="quiz.html?topic=recursive-sorting">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>Mergesort splits without looking and does its work while merging. Quicksort does its work while splitting, then has nothing left to combine.</p>
@@ -40,7 +48,10 @@
 <span></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc148/recursive-sorting">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/binary-tree.js"></script>

@@ -21,6 +21,8 @@ const RelationalAlgebra = (VISUALIZATIONS.RelationalAlgebra = (() => {
       ],
     },
   };
+  /* The query people start from when they write their own. */
+  const OWN = "project name (Student join (select grade < 80 (Took)))";
   // Trees are written as [operator, argument, ...children].
   const QUERIES = {
     best: {
@@ -59,54 +61,170 @@ const RelationalAlgebra = (VISUALIZATIONS.RelationalAlgebra = (() => {
       ],
     },
   };
+  const COMPARE = {
+    "=": (x, v) => String(x).toLowerCase() === v.toLowerCase(),
+    "\u2260": (x, v) => String(x).toLowerCase() !== v.toLowerCase(),
+    "\u2265": (x, v) => +x >= +v,
+    "\u2264": (x, v) => +x <= +v,
+    ">": (x, v) => +x > +v,
+    "<": (x, v) => +x < +v,
+  };
   const test = (cond, cols, row) => {
     const [c, op, v] = cond.split(" ");
-    const x = row[cols.indexOf(c)];
-    return op === "=" ? String(x) === v : x >= +v;
+    return COMPARE[op](row[cols.indexOf(c)], v);
+  };
+
+  /**
+   * Reads a typed query, such as: project name (select grade >= 80 (Student join Took))
+   * Returns { tree } in the form above, or { error }.
+   */
+  const readQuery = (text) => {
+    const words = String(text ?? "")
+      .replace(/\u03c0/g, " project ")
+      .replace(/\u03c3/g, " select ")
+      .replace(/\u22c8/g, " join ")
+      .replace(/\u222a/g, " union ")
+      .replace(/!=|<>/g, " \u2260 ")
+      .replace(/>=/g, " \u2265 ")
+      .replace(/<=/g, " \u2264 ")
+      .replace(/([()=<>,'"\u2212])/g, (c) => (/['"]/.test(c) ? " " : c === "\u2212" ? " minus " : ` ${c} `))
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+    if (!words.length) return { error: "Type a query, like project name (Student)." };
+    if (words.length > 80) return { error: Parse.over(words.length, 80, "words") };
+    let at = 0;
+    const next = () => words[at]?.toLowerCase();
+    const fail = (message) => {
+      throw new Error(message);
+    };
+    const expect = (word) =>
+      next() === word ? at++ : fail(`There should be a "${word}" after "${words[at - 1]}".`);
+    const column = (cols) => {
+      const c = next();
+      if (!cols.includes(c)) fail(`There is no column "${c ?? ""}" there. You can use ${cols.join(", ")}.`);
+      at++;
+      return c;
+    };
+    const inBrackets = () => {
+      expect("(");
+      const inside = expression();
+      expect(")");
+      return inside;
+    };
+    /** Columns come before the table they belong to, so read past them and come back. */
+    const withColumns = (read) => {
+      const from = at;
+      while (at < words.length && next() !== "(") at++;
+      if (at === words.length) fail(`Put what "${words[from - 1]}" works on in brackets, like (Student).`);
+      const kid = inBrackets();
+      const end = at;
+      at = from;
+      const list = [read(kid.cols)];
+      while (["and", ","].includes(next())) {
+        at++;
+        list.push(read(kid.cols));
+      }
+      if (next() !== "(") fail(`I did not expect "${words[at]}" there.`);
+      at = end;
+      return { list, kid };
+    };
+    const term = () => {
+      if (next() === "(") return inBrackets();
+      if (next() === "project") {
+        at++;
+        const { list, kid } = withColumns(column);
+        return { cols: [...new Set(list)], tree: ["project", [...new Set(list)], kid.tree] };
+      }
+      if (next() === "select") {
+        at++;
+        const { list, kid } = withColumns((cols) => {
+          const c = column(cols);
+          const op = words[at++];
+          if (!COMPARE[op]) fail(`After ${c} there should be a comparison, like ${c} = 1.`);
+          const v = words[at++];
+          if (v === undefined || v === "(") fail(`Compare ${c} with something, like ${c} ${op} 1.`);
+          return `${c} ${op} ${v}`;
+        });
+        return { cols: kid.cols, tree: ["select", list, kid.tree] };
+      }
+      const name = Object.keys(TABLES).find((t) => t.toLowerCase() === next());
+      if (!name) fail(`I do not know "${words[at] ?? "the end"}". The tables are Student and Took.`);
+      at++;
+      return { cols: TABLES[name].cols, tree: ["table", name] };
+    };
+    const expression = () => {
+      let left = term();
+      while (["join", "minus", "union"].includes(next())) {
+        const op = words[at++].toLowerCase();
+        const right = term();
+        const shared = left.cols.filter((c) => right.cols.includes(c));
+        if (op === "join" && !shared.length) fail("A join needs a column that both sides have, such as sid.");
+        if (op !== "join" && left.cols.join() !== right.cols.join())
+          fail(`Both sides of ${op} need the same columns. These have ${left.cols} and ${right.cols}.`);
+        const cols =
+          op === "join" ? [...left.cols, ...right.cols.filter((c) => !shared.includes(c))] : left.cols;
+        left = { cols, tree: [op, null, left.tree, right.tree] };
+      }
+      return left;
+    };
+    try {
+      const { tree } = expression();
+      if (at < words.length) fail(`I did not expect "${words[at]}" there.`);
+      return { tree };
+    } catch (e) {
+      return { error: e.message.slice(0, 160) };
+    }
   };
   const SYMBOL = {
     project: "\u03c0 project",
     select: "\u03c3 select",
     join: "\u22c8 join",
     minus: "\u2212 minus",
+    union: "\u222a union",
   };
   return {
     colours: { active: "This step, and the rows it keeps", done: "Already computed" },
     TABLES,
     QUERIES,
+    readQuery,
     fields: [
       { name: "min", label: "Pass mark", type: "text" },
       {
         name: "query",
         label: "Query",
         type: "select",
-        options: Object.entries(QUERIES).map(([k, q]) => [k, q.label]),
+        options: [...Object.entries(QUERIES).map(([k, q]) => [k, q.label]), ["own", "Your own query"]],
+      },
+      {
+        name: "own",
+        label: "Your query",
+        type: "text",
+        hint: "Use project, select, join, minus and union. Put what each one works on in brackets.",
+        when: ["query", "own"],
       },
     ],
     presets: [
-      { label: "Filter first", raw: { query: "best", min: "80", gone: "" } },
-      { label: "Filter last", raw: { query: "late", min: "80", gone: "" } },
-      { label: "Duplicates", raw: { query: "dup", min: "80", gone: "" } },
-      { label: "Difference", raw: { query: "never", min: "80", gone: "" } },
+      { label: "Filter first", raw: { query: "best", min: "80", gone: "", own: OWN } },
+      { label: "Filter last", raw: { query: "late", min: "80", gone: "", own: OWN } },
+      { label: "Duplicates", raw: { query: "dup", min: "80", gone: "", own: OWN } },
+      { label: "Difference", raw: { query: "never", min: "80", gone: "", own: OWN } },
+      { label: "Your own query", raw: { query: "own", min: "80", gone: "", own: OWN } },
     ],
-    parseInput: (raw) =>
-      QUERIES[raw.query]
-        ? {
-            ok: true,
-            input: {
-              query: raw.query,
-              min: Math.round(raw.min ?? 80) || 80,
-              gone: String(raw.gone ?? "")
-                .split(" ")
-                .filter(Boolean),
-            },
-          }
-        : { ok: false, error: "Pick one of the queries." },
-    generateSteps({ query, min = 80, gone = [] }) {
+    parseInput(raw) {
+      const min = Math.round(raw.min ?? 80) || 80;
+      /** Puts the chosen pass mark into a query that says 80. */
+      const mark = (x) => (Array.isArray(x) ? x.map(mark) : typeof x === "string" ? x.replace("80", min) : x);
+      const known = QUERIES[raw.query];
+      const { tree, error } = known ? { tree: mark(known.tree) } : readQuery(raw.own);
+      if (error) return { ok: false, error };
+      const gone = String(raw.gone ?? "")
+        .split(" ")
+        .filter(Boolean);
+      return { ok: true, input: { tree, label: known ? mark(known.label) : "Your query", gone } };
+    },
+    generateSteps({ tree, label, gone = [] }) {
       const nodes = [];
-      const label = QUERIES[query].label.replace("80", min);
-      const mark = (tree) =>
-        tree.map((x) => (Array.isArray(x) ? mark(x) : typeof x === "string" ? x.replace("80", min) : x));
       const build = ([op, arg, ...kids]) => {
         const node = { id: nodes.length, op, arg, kids: [], rows: null };
         nodes.push(node);
@@ -115,7 +233,7 @@ const RelationalAlgebra = (VISUALIZATIONS.RelationalAlgebra = (() => {
         node.note = Array.isArray(arg) ? arg.join(", ") : "";
         return node;
       };
-      const root = build(mark(QUERIES[query].tree));
+      const root = build(tree);
       let now = null;
       let inputs = [];
       let result = null;
@@ -174,6 +292,14 @@ const RelationalAlgebra = (VISUALIZATIONS.RelationalAlgebra = (() => {
           text = `\u22c8 pairs up rows with the same ${on.join(", ")}. It looked at ${a.rows.length} \u00d7 ${
             b.rows.length
           } = ${biggest} pairs and kept ${out.rows.length}.`;
+        } else if (nd.op === "union") {
+          const [a, b] = ins;
+          const all = [...a.rows, ...b.rows];
+          out = {
+            cols: a.cols,
+            rows: all.filter((r, i) => all.findIndex((q) => q.join() === r.join()) === i),
+          };
+          text = `Put the rows of both sides together. ${out.rows.length} different rows remain.`;
         } else {
           const [a, b] = ins;
           const gone = new Set(b.rows.map((r) => r.join()));

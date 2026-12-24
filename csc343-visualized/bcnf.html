@@ -19,8 +19,17 @@
 <main>
 <h1>BCNF decomposition</h1>
 <p class="question">How do you split a table so each fact is stored once?</p>
-<p class="idea">If a table repeats the same fact in many rows, one of them will end up wrong. BCNF splits tables until each fact is stored once.</p>
+<p class="idea">If a friend's address is written in ten notebooks and they move, you will forget to fix one. BCNF splits tables until every fact is written in exactly one place.</p>
+<details class="words">
+<summary>New words on this page: A → B, closure, key</summary>
+<dl>
+<dt>A → B</dt><dd>If you know A, you know B.</dd>
+<dt>closure</dt><dd>Everything you can work out from what you know.</dd>
+<dt>key</dt><dd>Columns that tell you everything else in the row.</dd>
+</dl>
+</details>
 <div data-viz="Bcnf"></div>
+<p><a href="quiz.html?topic=bcnf">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>After a split, check the smaller relations again. They can break BCNF through dependencies you were never given directly.</p>
@@ -41,7 +50,10 @@
 <span></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc343/bcnf">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

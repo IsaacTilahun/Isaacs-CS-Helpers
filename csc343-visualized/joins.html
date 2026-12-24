@@ -19,8 +19,17 @@
 <main>
 <h1>Joins</h1>
 <p class="question">Which rows survive a join?</p>
-<p class="idea">Two tables share a column. A join puts matching rows side by side, and the kind of join decides what happens to rows without a match.</p>
+<p class="idea">You have a list of books and a list of authors. A join writes each book next to its author. The kinds of join differ in what they do with a book that has no author, or an author with no books.</p>
+<details class="words">
+<summary>New words on this page: key, NULL, outer join</summary>
+<dl>
+<dt>key</dt><dd>The column that the two tables have in common.</dd>
+<dt>NULL</dt><dd>An empty value. It means unknown.</dd>
+<dt>outer join</dt><dd>A join that also keeps rows without a partner.</dd>
+</dl>
+</details>
 <div data-viz="Joins"></div>
+<p><a href="quiz.html?topic=joins">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>NULL is not equal to anything, not even another NULL. An outer join keeps those rows but never pairs them.</p>
@@ -40,7 +49,10 @@
 <span>Next: <a href="group-by.html">GROUP BY and HAVING</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc343/joins">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

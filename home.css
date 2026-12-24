@@ -13,5 +13,5 @@
 header { border: 0; padding-bottom: 0; }
 header h1 { margin: 12px 0 0; }
 /* Room for the lists of the last row. */
-main { padding-bottom: 260px; }
-@media (hover: none) { main { padding-bottom: 0; } }
+main:has(.boxes) { padding-bottom: 260px; }
+@media (hover: none) { main:has(.boxes) { padding-bottom: 0; } }

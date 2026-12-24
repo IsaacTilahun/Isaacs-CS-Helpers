@@ -19,8 +19,18 @@
 <main>
 <h1>Foreign keys</h1>
 <p class="question">What happens to the rows that point at a deleted row?</p>
-<p class="idea">When a book row says author 1, author 1 had better exist. A foreign key makes the database guarantee that, even when you delete.</p>
+<p class="idea">A library card says which person it belongs to. If you erase the person, the card belongs to nobody. A foreign key is a rule that stops this from happening.</p>
+<details class="words">
+<summary>New words on this page: primary key, foreign key, CASCADE, RESTRICT</summary>
+<dl>
+<dt>primary key</dt><dd>The column that names each row, like a student number.</dd>
+<dt>foreign key</dt><dd>A column that points at a row of another table.</dd>
+<dt>CASCADE</dt><dd>Delete the rows that point here as well.</dd>
+<dt>RESTRICT</dt><dd>Refuse to delete while something points here.</dd>
+</dl>
+</details>
 <div data-viz="ForeignKeys"></div>
+<p><a href="quiz.html?topic=foreign-keys">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>A foreign key never points at nothing. The database refuses the delete, deletes the rows that point there, or sets them to NULL.</p>
@@ -38,7 +48,10 @@
 <span>Next: <a href="bcnf.html">BCNF decomposition</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc343/foreign-keys">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

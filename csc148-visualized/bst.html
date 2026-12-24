@@ -19,8 +19,17 @@
 <main>
 <h1>Binary search trees</h1>
 <p class="question">How does a search tree stay in order when you delete?</p>
-<p class="idea">Every key on the left of a node is smaller and every key on the right is larger. So each comparison rules out a whole side of the tree.</p>
+<p class="idea">It works like guessing a number when someone says "higher" or "lower". At each node you go left for smaller or right for larger, so you skip a whole side of the tree every time.</p>
+<details class="words">
+<summary>New words on this page: key, leaf, subtree</summary>
+<dl>
+<dt>key</dt><dd>The value stored in a node.</dd>
+<dt>leaf</dt><dd>A node with nothing below it.</dd>
+<dt>subtree</dt><dd>A node together with everything below it.</dd>
+</dl>
+</details>
 <div data-viz="Bst"></div>
+<p><a href="quiz.html?topic=bst">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>The rule is about whole subtrees, not just the children. Everything on the left is smaller and everything on the right is larger.</p>
@@ -40,7 +49,10 @@
 <span>Next: <a href="recursive-sorting.html">Mergesort and quicksort</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc148/bst">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/binary-tree.js"></script>

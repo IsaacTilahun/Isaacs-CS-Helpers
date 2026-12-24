@@ -3,6 +3,7 @@ RelationalAlgebra.live = (() => {
   const base = Object.values(RelationalAlgebra.TABLES).flatMap((t) => t.rows.map((r) => r.join("|")));
   return {
     picks: ["query"],
+    types: [{ field: "own", size: 26, then: "start" }],
     slides: [
       {
         field: "min",
@@ -32,6 +33,6 @@ RelationalAlgebra.live = (() => {
         do: (raw, { m }) => ({ ...raw, gone: `${raw.gone} ${m[1]}`.trim() }),
       },
     ],
-    tip: "Click a row of Student or Took to delete it and see what changes further up.",
+    tip: "Pick Your own query and type one. Click a row of Student or Took to delete it and see what changes.",
   };
 })();
