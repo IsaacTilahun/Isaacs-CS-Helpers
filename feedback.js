@@ -4,7 +4,7 @@
  * Without one, the form opens a new GitHub issue with everything filled in.
  */
 document.addEventListener("DOMContentLoaded", () => {
-  const ISSUES = "https://github.com/IsaacTilahun/cs-visualized/issues/new";
+  const ISSUES = "https://github.com/IsaacTilahun/Isaacs-CS-Helpers/issues/new";
   const form = document.querySelector(".feedback");
   const { kind, page, text } = form.elements;
   const message = form.querySelector("[role=status]");
