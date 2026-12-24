@@ -5,7 +5,7 @@ const HashTable = (VISUALIZATIONS.HashTable = (() => {
     id: "hash-table",
     GONE,
     fields: [
-      { name: "ops", label: "Operations", type: "text", hint: "A number inserts it, -5 deletes 5, and ?5 looks for 5. Up to 14." },
+      { name: "ops", label: "Operations", type: "text", hint: "A number inserts it, -5 deletes 5, and ?5 looks for 5. Up to 24." },
       { name: "size", label: "Table size", type: "text", numeric: true, hint: "3 to 11." },
       { name: "method", label: "When two keys collide", type: "select", options: [["chain", "Chaining: keep a list"], ["probe", "Probing: try the next slot"], ["unsafe", "Probing, but deletes just empty the slot"]] },
     ],
@@ -21,7 +21,7 @@ const HashTable = (VISUALIZATIONS.HashTable = (() => {
       const parts = String(raw.ops ?? "").replace(/\u2212/g, "-").trim().split(/[\s,]+/).filter(Boolean);
       const odd = parts.find((p) => !/^[-?]?\d{1,3}$/.test(p));
       if (odd) return { ok: false, error: `Cannot read "${odd.slice(0, 10)}". Use 12, -12 or ?12, up to 999.` };
-      if (!parts.length || parts.length > 14) return { ok: false, error: "Enter 1 to 14 operations." };
+      if (!parts.length || parts.length > 24) return { ok: false, error: "Use 1 to 24 operations. Press Undo or pick an example." };
       return { ok: true, input: { size: size.value, method: raw.method, ops: parts.map((p) => ({ op: p[0] === "-" ? "delete" : p[0] === "?" ? "find" : "insert", key: +p.replace(/\D/g, "") })) } };
     },
     generateSteps({ ops, size, method }) {

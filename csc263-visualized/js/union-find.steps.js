@@ -3,7 +3,7 @@ const UnionFind = (VISUALIZATIONS.UnionFind = (() => ({
   id: "union-find",
   pseudocode: ["find(x):", "  walk up from x to the root", "  point everything on the way at the root", "union(x, y):", "  a = find(x); b = find(y)", "  if a = b: already together", "  put the root of smaller rank under the other", "  if the ranks were equal: add 1 to the new root's rank"],
   fields: [
-    { name: "ops", label: "Operations", type: "text", hint: "A-B joins two sets, and F finds the root of F. Letters A to H, up to 14." },
+    { name: "ops", label: "Operations", type: "text", hint: "A-B joins two sets, and F finds the root of F. Letters A to H, up to 24." },
     { name: "tricks", label: "Speed-ups", type: "select", options: [["yes", "Union by rank and path compression"], ["no", "Neither"]] },
   ],
   presets: [
@@ -16,7 +16,7 @@ const UnionFind = (VISUALIZATIONS.UnionFind = (() => ({
     const p = String(raw.ops ?? "").toUpperCase().trim().split(/[\s,]+/).filter(Boolean);
     const odd = p.find((x) => !/^[A-H](-[A-H])?$/.test(x));
     if (odd) return { ok: false, error: `Cannot read "${odd.slice(0, 10)}". Use A-B to join, or A to find.` };
-    return p.length && p.length <= 14 ? { ok: true, input: { ops: p.map((x) => x.split("-")), tricks: raw.tricks !== "no" } } : { ok: false, error: "Enter 1 to 14 operations." };
+    return p.length && p.length <= 24 ? { ok: true, input: { ops: p.map((x) => x.split("-")), tricks: raw.tricks !== "no" } } : { ok: false, error: "Use 1 to 24 operations. Press Undo or pick an example." };
   },
   generateSteps({ ops, tricks }) {
     const all = [..."ABCDEFGH"], parent = {}, rank = {};

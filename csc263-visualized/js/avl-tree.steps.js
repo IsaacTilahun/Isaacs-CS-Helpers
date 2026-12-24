@@ -10,7 +10,7 @@ const AvlTree = (VISUALIZATIONS.AvlTree = (() => {
     return { keys: parts.map(Number) };
   };
   const parseInput = (raw) => {
-    const start = parseKeys(raw.start, "The starting tree", 10);
+    const start = parseKeys(raw.start, "The starting tree", 13);
     if (start.error) return { ok: false, error: start.error };
     const insert = parseKeys(raw.insert, "The insertion list", 10);
     if (insert.error) return { ok: false, error: insert.error };
