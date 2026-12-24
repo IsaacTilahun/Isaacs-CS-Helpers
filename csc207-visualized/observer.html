@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Observer pattern, CSC207</title>
 <meta name="description" content="Observer pattern: How can one object tell many others without knowing who they are? A step-by-step diagram for CSC207.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2374479b'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.55 0.18 305)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,19 +17,28 @@
 <body data-page="observer">
 <header class="masthead"></header>
 <main>
+<div class="title">
+<div>
 <h1>Observer pattern</h1>
 <p class="lead">How can one object tell many others without knowing who they are?</p>
+</div>
+<dl class="formal">
+<div><dt>Notify</dt><dd><math displaystyle="true"><mrow><mo>∀</mo><mi>o</mi><mo>∈</mo><mi mathvariant="normal">observers</mi><mo>:</mo><mspace width="0.2em"/><mi>o</mi><mo>.</mo><mtext class="tt">update</mtext><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></math></dd></div>
+</dl>
+</div>
 <div data-viz="Observer"></div>
-<p class="remember"><b>Remember:</b> The subject only knows that observers have an <code>update</code> method. Someone who unsubscribes keeps the last value they heard, which slowly goes out of date.</p>
-<div class="extras">
-<details><summary>Assumptions</summary><ul class="notes">
+<div class="after">
+<p class="remember"><b>Remember.</b> The subject only knows that observers have an <code>update</code> method. Someone who unsubscribes keeps the last value they heard, which slowly goes out of date.</p>
+<section>
+<h2>Assumptions</h2>
+<ul class="notes">
 <li>The new value is passed to update, which is known as the push style. In the pull style, observers would call back and ask the subject for it.</li>
 <li>Observers are called one at a time, in the order they subscribed.</li>
 <li>A new subscriber is not told the current bid. It hears about the next one.</li>
 <li>A bid that is not higher than the current one is rejected, so nobody is notified.</li>
-</ul></details>
+</ul>
+</section>
 </div>
-<nav class="pager" aria-label="Topics"></nav>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>

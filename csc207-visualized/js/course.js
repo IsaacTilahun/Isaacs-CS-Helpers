@@ -2,6 +2,7 @@
 const COURSE = {
   "code": "csc207",
   "name": "Software Design",
+  "math": false,
   "visualizations": [
     {
       "slug": "git-branches",

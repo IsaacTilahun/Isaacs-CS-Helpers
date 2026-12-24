@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Which method runs?, CSC207</title>
 <meta name="description" content="Which method runs?: Does the variable's type or the object's type decide? A step-by-step diagram for CSC207.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2374479b'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.55 0.18 305)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,16 +17,26 @@
 <body data-page="dynamic-dispatch">
 <header class="masthead"></header>
 <main>
+<div class="title">
+<div>
 <h1>Which method runs?</h1>
 <p class="lead">Does the variable's type or the object's type decide?</p>
-<div data-viz="DynamicDispatch"></div>
-<p class="remember"><b>Remember:</b> The variable's type decides what you are allowed to call. The object's type decides which version runs.</p>
-<div class="extras">
-<details><summary>Assumptions</summary><ul class="notes">
-<li>Only instance methods are shown. Static methods and fields are chosen by the variable's type.</li>
-</ul></details>
 </div>
-<nav class="pager" aria-label="Topics"></nav>
+<dl class="formal">
+<div><dt>Compile time</dt><dd><math displaystyle="true"><mrow><mi>m</mi><mo>∈</mo><mi mathvariant="normal">type</mi><mo stretchy="false">(</mo><mtext>variable</mtext><mo stretchy="false">)</mo></mrow></math></dd></div>
+<div><dt>Run time</dt><dd><math displaystyle="true"><mrow><mi mathvariant="normal">lookup</mi><mo stretchy="false">(</mo><mi>m</mi><mo>,</mo><mi mathvariant="normal">type</mi><mo stretchy="false">(</mo><mtext>object</mtext><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow></math></dd></div>
+</dl>
+</div>
+<div data-viz="DynamicDispatch"></div>
+<div class="after">
+<p class="remember"><b>Remember.</b> The variable's type decides what you are allowed to call. The object's type decides which version runs.</p>
+<section>
+<h2>Assumptions</h2>
+<ul class="notes">
+<li>Only instance methods are shown. Static methods and fields are chosen by the variable's type.</li>
+</ul>
+</section>
+</div>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>

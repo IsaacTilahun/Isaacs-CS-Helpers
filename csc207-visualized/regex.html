@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regular expressions, CSC207</title>
 <meta name="description" content="Regular expressions: How does a pattern search through text? A step-by-step diagram for CSC207.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2374479b'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.55 0.18 305)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,17 +17,26 @@
 <body data-page="regex">
 <header class="masthead"></header>
 <main>
+<div class="title">
+<div>
 <h1>Regular expressions</h1>
 <p class="lead">How does a pattern search through text?</p>
+</div>
+<dl class="formal">
+<div><dt>Repetition</dt><dd><math displaystyle="true"><mrow><msup><mi>r</mi><mo>∗</mo></msup><mo>=</mo><mi>ε</mi><mo stretchy="false" lspace="0.3em" rspace="0.3em">|</mo><mi>r</mi><mspace width="0.2em"/><msup><mi>r</mi><mo>∗</mo></msup><mo>,</mo><mspace width="1.4em"/><msup><mi>r</mi><mo>+</mo></msup><mo>=</mo><mi>r</mi><mspace width="0.2em"/><msup><mi>r</mi><mo>∗</mo></msup></mrow></math></dd></div>
+</dl>
+</div>
 <div data-viz="Regex"></div>
-<p class="remember"><b>Remember:</b> <code>*</code> and <code>+</code> take as much as they can, then give characters back one at a time until the rest of the pattern fits.</p>
-<div class="extras">
-<details><summary>Assumptions</summary><ul class="notes">
+<div class="after">
+<p class="remember"><b>Remember.</b> <code>*</code> and <code>+</code> take as much as they can, then give characters back one at a time until the rest of the pattern fits.</p>
+<section>
+<h2>Assumptions</h2>
+<ul class="notes">
 <li>Supported: letters, digits, <code>.</code> <code>\d</code> <code>\w</code>, classes like <code>[a-c]</code>, and <code>* + ?</code> after any of them. There are no groups or alternatives.</li>
 <li>The search stops at the first match, as Java's <code>find</code> does.</li>
-</ul></details>
+</ul>
+</section>
 </div>
-<nav class="pager" aria-label="Topics"></nav>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>
