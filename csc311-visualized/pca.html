@@ -1,46 +1,51 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="--hue: 280">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Principal component analysis, CSC311</title>
-<meta name="description" content="Principal component analysis: Which direction keeps the most information? A step-by-step diagram for CSC311.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke-width='2' stroke='oklch(0.6 0.17 280)'%3E%3Cpath d='M10 7v3M4 13v-3h12v3M2 13h5v5H2zM13 13h5v5h-5z'/%3E%3Cpath fill='oklch(0.6 0.17 280)' d='M7 2h6v5H7z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital@1&amp;display=swap">
+<title>Principal component analysis - CSC311</title>
+<meta name="description" content="Which direction keeps the most information? A step-by-step diagram for CSC311 Introduction to Machine Learning.">
+<meta property="og:title" content="Principal component analysis - CSC311">
+<meta property="og:description" content="Which direction keeps the most information? A step-by-step diagram for CSC311 Introduction to Machine Learning.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' fill='hsl(280 65%25 40%25)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="kit/site.css">
-<link rel="stylesheet" href="course.css">
-<script src="js/course.js"></script>
-<script src="kit/site.js"></script>
+<script src="kit/theme.js"></script>
 </head>
-<body data-page="pca">
-<header class="masthead"></header>
+<body>
+<header>
+<a href="https://isaactilahun.github.io/cs-visualized/">Isaac's CS Course Helpers</a> / <a href="index.html">CSC311 Introduction to Machine Learning</a>
+<button type="button" class="theme">Dark</button>
+</header>
 <main>
-<div class="title">
-<div>
 <h1>Principal component analysis</h1>
-<p class="lead">Which direction keeps the most information?</p>
-</div>
-<dl class="formal">
-<div><dt>First component</dt><dd><math displaystyle="true"><mrow><munder><mi mathvariant="normal">arg max</mi><mrow><mo stretchy="false">‖</mo><mi>u</mi><mo stretchy="false">‖</mo><mo>=</mo><mn>1</mn></mrow></munder><mspace width="0.17em"/><msup><mi>u</mi><mi mathvariant="normal">T</mi></msup><mi mathvariant="normal">Σ</mi><mi>u</mi></mrow></math></dd></div>
-</dl>
-</div>
+<p class="question">Which direction keeps the most information?</p>
+<p class="idea">Describe points with one number each instead of two. Choose the direction in which they are most spread out, so as little as possible is lost.</p>
 <div data-viz="Pca"></div>
-<div class="after">
-<p class="remember"><b>Remember.</b> The direction with the most spread is also the one that loses the least. Always centre the data first.</p>
-<section>
-<h2>Assumptions</h2>
-<ul class="notes">
+<section class="about">
+<h2>Remember</h2>
+<p>The direction with the most spread is also the one that loses the least. Always centre the data first.</p>
+<h2>In symbols</h2>
+<dl>
+<dt>First component</dt><dd><math displaystyle="true"><mrow><munder><mi mathvariant="normal">arg max</mi><mrow><mo stretchy="false">‖</mo><mi>u</mi><mo stretchy="false">‖</mo><mo>=</mo><mn>1</mn></mrow></munder><mspace width="0.17em"/><msup><mi>u</mi><mi mathvariant="normal">T</mi></msup><mi mathvariant="normal">Σ</mi><mi>u</mi></mrow></math></dd>
+</dl>
+<h2>What this page assumes</h2>
+<ul>
 <li>Variance is divided by the number of points.</li>
 <li>The gap between a point and the line is measured at a right angle to the line.</li>
 </ul>
 </section>
-</div>
+<nav class="turn" aria-label="Topics">
+<span>Previous: <a href="k-means.html">k-means</a></span>
+<span></span>
+</nav>
 </main>
-<footer class="foot"></footer>
+<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
+<script src="kit/dom.js"></script>
+<script src="kit/share.js"></script>
+<script src="kit/controls.js"></script>
+<script src="kit/pointer.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/pca.steps.js"></script>
 <script src="js/pca.view.js"></script>

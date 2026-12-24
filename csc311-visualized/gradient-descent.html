@@ -1,48 +1,53 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="--hue: 280">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gradient descent, CSC311</title>
-<meta name="description" content="Gradient descent: Why does the learning rate make or break training? A step-by-step diagram for CSC311.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke-width='2' stroke='oklch(0.6 0.17 280)'%3E%3Cpath d='M10 7v3M4 13v-3h12v3M2 13h5v5H2zM13 13h5v5h-5z'/%3E%3Cpath fill='oklch(0.6 0.17 280)' d='M7 2h6v5H7z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital@1&amp;display=swap">
+<title>Gradient descent - CSC311</title>
+<meta name="description" content="Why does the learning rate make or break training? A step-by-step diagram for CSC311 Introduction to Machine Learning.">
+<meta property="og:title" content="Gradient descent - CSC311">
+<meta property="og:description" content="Why does the learning rate make or break training? A step-by-step diagram for CSC311 Introduction to Machine Learning.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' fill='hsl(280 65%25 40%25)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="kit/site.css">
-<link rel="stylesheet" href="course.css">
-<script src="js/course.js"></script>
-<script src="kit/site.js"></script>
+<script src="kit/theme.js"></script>
 </head>
-<body data-page="gradient-descent">
-<header class="masthead"></header>
+<body>
+<header>
+<a href="https://isaactilahun.github.io/cs-visualized/">Isaac's CS Course Helpers</a> / <a href="index.html">CSC311 Introduction to Machine Learning</a>
+<button type="button" class="theme">Dark</button>
+</header>
 <main>
-<div class="title">
-<div>
 <h1>Gradient descent</h1>
-<p class="lead">Why does the learning rate make or break training?</p>
-</div>
-<dl class="formal">
-<div><dt>Update</dt><dd><math displaystyle="true"><mrow><mi>w</mi><mo>←</mo><mi>w</mi><mo>−</mo><mi>α</mi><mfrac><mrow><mo>∂</mo><mi>J</mi></mrow><mrow><mo>∂</mo><mi>w</mi></mrow></mfrac><mo>,</mo><mspace width="1.4em"/><mi>b</mi><mo>←</mo><mi>b</mi><mo>−</mo><mi>α</mi><mfrac><mrow><mo>∂</mo><mi>J</mi></mrow><mrow><mo>∂</mo><mi>b</mi></mrow></mfrac></mrow></math></dd></div>
-</dl>
-</div>
+<p class="question">Why does the learning rate make or break training?</p>
+<p class="idea">Imagine walking downhill in fog. You cannot see the bottom, but you can feel which way is down, so take a step and check again.</p>
 <div data-viz="GradientDescent"></div>
-<div class="after">
-<p class="remember"><b>Remember.</b> Update w and b together, using gradients from the same old values. If the steps are too big, each one overshoots further than the last.</p>
-<section>
-<h2>Assumptions</h2>
-<ul class="notes">
+<section class="about">
+<h2>Remember</h2>
+<p>Update w and b together, using gradients from the same old values. If the steps are too big, each one overshoots further than the last.</p>
+<h2>In symbols</h2>
+<dl>
+<dt>Update</dt><dd><math displaystyle="true"><mrow><mi>w</mi><mo>←</mo><mi>w</mi><mo>−</mo><mi>α</mi><mfrac><mrow><mo>∂</mo><mi>J</mi></mrow><mrow><mo>∂</mo><mi>w</mi></mrow></mfrac><mo>,</mo><mspace width="1.4em"/><mi>b</mi><mo>←</mo><mi>b</mi><mo>−</mo><mi>α</mi><mfrac><mrow><mo>∂</mo><mi>J</mi></mrow><mrow><mo>∂</mo><mi>b</mi></mrow></mfrac></mrow></math></dd>
+</dl>
+<h2>What this page assumes</h2>
+<ul>
 <li>The loss is the squared error averaged over the points, divided by 2. The 2 cancels when you differentiate. Without it, the same behaviour happens at half the learning rate.</li>
 <li>Every step uses all the points, which is called full-batch gradient descent.</li>
 <li>The run stops when the gradient is shorter than 0.02, after 40 steps, or when the loss has clearly blown up.</li>
 <li>Rings are not evenly spaced in loss. Each one is about 3 times higher than the one inside it.</li>
 </ul>
 </section>
-</div>
+<nav class="turn" aria-label="Topics">
+<span>Previous: <a href="decision-tree.html">Decision trees</a></span>
+<span>Next: <a href="overfitting.html">Overfitting</a></span>
+</nav>
 </main>
-<footer class="foot"></footer>
+<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
+<script src="kit/dom.js"></script>
+<script src="kit/share.js"></script>
+<script src="kit/controls.js"></script>
+<script src="kit/pointer.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/gradient-descent.steps.js"></script>
 <script src="js/gradient-descent.view.js"></script>
