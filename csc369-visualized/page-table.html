@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page table walk, CSC369</title>
 <meta name="description" content="Page table walk: How does a virtual address become a physical one? A step-by-step diagram for CSC369.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23274c77'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.55 0.18 230)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,20 +17,29 @@
 <body data-page="page-table">
 <header class="masthead"></header>
 <main>
+<div class="title">
+<div>
 <h1>Page table walk</h1>
 <p class="lead">How does a virtual address become a physical one?</p>
+</div>
+<dl class="formal">
+<div><dt>Physical address</dt><dd><math displaystyle="true"><mrow><mi mathvariant="normal">PA</mi><mo>=</mo><mi mathvariant="normal">PFN</mi><mo>·</mo><msup><mn>2</mn><mn>6</mn></msup><mo>+</mo><mi mathvariant="normal">offset</mi></mrow></math></dd></div>
+</dl>
+</div>
 <div data-viz="PageTable"></div>
-<p class="remember"><b>Remember:</b> A TLB miss is not a page fault. A miss only means the hardware has to walk the tables. A fault means the page is not in memory.</p>
-<div class="extras">
-<details><summary>Assumptions</summary><ul class="notes">
+<div class="after">
+<p class="remember"><b>Remember.</b> A TLB miss is not a page fault. A miss only means the hardware has to walk the tables. A fault means the page is not in memory.</p>
+<section>
+<h2>Assumptions</h2>
+<ul class="notes">
 <li>Virtual addresses are 12 bits: 3 for the directory, 3 for the table, 6 for the offset. Physical addresses are 11 bits: a 5-bit frame number and the same offset.</li>
 <li>The hardware walks the tables. On some machines the operating system does it instead.</li>
 <li>Every page belongs to the process, so a page fault always ends with the page being loaded. A real system would kill a process that touched an address it does not own.</li>
 <li>After a fault the access restarts. The page tables are read again, but the access is counted as one TLB miss.</li>
 <li>The TLB evicts the least recently used entry. Free frames are handed out lowest number first and never run out.</li>
-</ul></details>
+</ul>
+</section>
 </div>
-<nav class="pager" aria-label="Topics"></nav>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>

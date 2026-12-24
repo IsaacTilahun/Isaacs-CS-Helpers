@@ -24,30 +24,55 @@ const Draw = (() => {
 
   /** An SVG that shrinks with its panel but scrolls before it gets illegible. */
   const svg = (w, h, body, { label = "", min = 0.86 } = {}) =>
-    `<div class="scroll"><svg viewBox="0 0 ${n(w)} ${n(h)}" style="max-width:${n(w)}px;min-width:${n(Math.min(w, Math.max(w * min, Math.min(w, 300))))}px" ${
+    `<div class="scroll"><svg viewBox="0 0 ${n(w)} ${n(h)}" style="width:${n(w)}px;min-width:${n(Math.min(w, Math.max(w * min, Math.min(w, 300))))}px" ${
       label ? `role="img" aria-label="${esc(label)}"` : `aria-hidden="true"`
     }>${body}</svg></div>`;
 
   /** One picture on its own, with no title: the usual case. */
-  const pic = (w, h, body, label = "Diagram", min) => `<figure class="panel" data-k="pic" style="flex-basis:${n(w)}px">${svg(w, h, body, { label, min })}</figure>`;
+  const pic = (w, h, body, label = "Diagram", min) => `<figure class="panel" data-k="pic">${svg(w, h, body, { label, min })}</figure>`;
 
-  /** A titled region of the stage. */
-  const panel = (title, body, { k = title, w, grow = false, note = "" } = {}) =>
-    `<figure class="panel"${key("panel-" + k)} style="${w ? `flex-basis:${n(w)}px;` : ""}${grow ? "flex-grow:1;" : ""}">` +
+  /** A titled region of the stage. A width over 1000 gives it a row of its own. */
+  const panel = (title, body, { k = title, w = 0, grow = false, note = "" } = {}) =>
+    (w > 1000 ? `<i class="br" data-k="br-${esc(k)}"></i>` : "") +
+    `<figure class="panel"${key("panel-" + k)}${grow ? ` style="flex-grow:1"` : ""}>` +
     (title ? `<figcaption>${esc(title)}${note ? ` <span>${esc(note)}</span>` : ""}</figcaption>` : "") +
-    `${body}</figure>`;
+    `${body}</figure>` +
+    (w > 1000 ? `<i class="br" data-k="br2-${esc(k)}"></i>` : "");
 
-  const lines = (t, x, y, lh, attrs = "") => {
+  /* Values are set like values: numbers in the code font, and in the maths
+     courses single letters as italic variables, with T1 written T\u2081. */
+  const maths = () => typeof COURSE !== "undefined" && COURSE.math;
+  const kind = (s) => (/^[\u2212+-]?[\d.,:]+%?$|^\u221e$/.test(s) ? "num" : maths() && /^[A-Za-z]'?\d{0,2}$/.test(s) ? "var" : "");
+  const sub = (d) => [...d].map((c) => String.fromCharCode(0x2080 + +c)).join("");
+  const setAs = (s, cls = "") => {
+    const t = String(s), k = /mono/.test(cls) ? "" : kind(t);
+    return { k, t: esc(k === "var" ? t.replace(/\d+$/, sub) : t) };
+  };
+  const lines = (t, x, y, lh, attrs = "", cls = "") => {
     const list = Array.isArray(t) ? t : [t];
     return list
-      .map((s, i) => `<text x="${n(x)}" y="${n(y + (i - (list.length - 1) / 2) * lh)}" dy=".35em" ${attrs}>${esc(s)}</text>`)
+      .map((s, i) => {
+        const v = setAs(s, cls);
+        return `<text${v.k ? ` class="${v.k}"` : ""} x="${n(x)}" y="${n(y + (i - (list.length - 1) / 2) * lh)}" dy=".35em" ${attrs}>${v.t}</text>`;
+      })
       .join("");
+  };
+
+  /** A caption as HTML. In the maths courses, names like T1 and B become variables. */
+  const rich = (s) => {
+    const t = esc(s);
+    if (!maths()) return t;
+    return t
+      .replace(/(?<![\w$.'#&;-])([A-Za-z])(\d{1,2})(?![\w%'])/g, "<var>$1<sub>$2</sub></var>")
+      .replace(/(?<![\w$'&;<>\/])([B-HJ-Z])(?![\w<;]|-[a-z])/g, "<var>$1</var>")
+      .replace(/(?<=[a-z,] |-)A(?=[ .,)']|$)|\bA(?=-<var>| (?:is|was|has|and|or|to|takes|holds|wants|waits|finishes|overlaps|goes|joins|arrives|runs)\b)/g, "<var>A</var>")
+      .replace(/(?<![\w$'&;<>/])([a-z])(?= [=\u2264\u2265] )/g, "<var>$1</var>");
   };
 
   /** A rectangle with centred text. t may be an array for several lines. */
   const cell = ({ k, x, y, w = 44, h = 36, t = "", tone, cls = "", align = "middle", tag }) =>
     `<g${key(k)} class="cell ${cls}${tc(tone)}" ${at(x, y)}><rect width="${n(w)}" height="${n(h)}"/>` +
-    lines(t, align === "start" ? 10 : w / 2, h / 2, 17, `text-anchor="${align}"`) +
+    lines(t, align === "start" ? 10 : w / 2, h / 2, 17, `text-anchor="${align}"`, cls) +
     (tag ? `<text class="tag" x="${n(w / 2)}" y="-7" text-anchor="middle">${esc(tag)}</text>` : "") +
     `</g>`;
 
@@ -57,7 +82,7 @@ const Draw = (() => {
     return (
       `<g${key(k)} class="node ${cls}${tc(tone)}" ${at(x, y)}><circle r="${n(r)}"/>` +
       (ring ? `<circle class="ring" r="${n(r - 4)}"/>` : "") +
-      lines(t, 0, 0, 14, `text-anchor="middle"`) +
+      lines(t, 0, 0, 14, `text-anchor="middle"`, cls) +
       (note !== undefined && note !== ""
         ? `<text class="note" x="${n(spot[0])}" y="${n(spot[1])}" dy=".35em" text-anchor="${spot[2]}">${esc(note)}</text>`
         : "") +
@@ -102,14 +127,17 @@ const Draw = (() => {
       .join("L")}"/>${arrow ? head(bx, by, ux, uy) : ""}</g>`;
   };
 
-  const text = ({ k, x, y, t, anchor = "start", cls = "", tone }) =>
-    `<text${key(k)} class="label ${cls}${tc(tone)}" x="${n(x)}" y="${n(y)}" dy=".35em" text-anchor="${anchor}">${esc(t)}</text>`;
+  const text = ({ k, x, y, t, anchor = "start", cls = "", tone }) => {
+    const v = setAs(t, cls);
+    return `<text${key(k)} class="label ${v.k && v.k + " "}${cls}${tc(tone)}" x="${n(x)}" y="${n(y)}" dy=".35em" text-anchor="${anchor}">${v.t}</text>`;
+  };
 
   /** An HTML table. A cell is a string or {t, tone}. */
   const table = ({ cols, rows, empty = "", cls = "" }) => {
     const td = (c) => {
       const o = c !== null && typeof c === "object" ? c : { t: c };
-      return `<td class="${tc(o.tone).trim()}">${esc(o.t)}</td>`;
+      const v = setAs(o.t, cls);
+      return `<td class="${(v.k + tc(o.tone)).trim()}">${v.t}</td>`;
     };
     return (
       `<div class="scroll"><table class="${cls}"><thead><tr>${cols.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>` +
@@ -136,7 +164,7 @@ const Draw = (() => {
         ? items
             .map((c, i) => {
               const o = typeof c === "object" ? c : { t: c };
-              return `<span data-k="${esc(o.k ?? o.t + "-" + i)}" class="chip${tc(o.tone)}">${esc(o.t)}</span>`;
+              return `<span data-k="${esc(o.k ?? o.t + "-" + i)}" class="chip ${setAs(o.t).k}${tc(o.tone)}">${setAs(o.t).t}</span>`;
             })
             .join("")
         : `<span class="empty">${esc(empty)}</span>`
@@ -186,7 +214,7 @@ const Draw = (() => {
     return out;
   };
 
-  return { esc, svg, pic, panel, cell, node, edge, wire, text, table, facts, chips, layoutTree, machine };
+  return { esc, rich, svg, pic, panel, cell, node, edge, wire, text, table, facts, chips, layoutTree, machine };
 })();
 
 /* Reads what people type. Each returns { value } or { error } in plain words. */

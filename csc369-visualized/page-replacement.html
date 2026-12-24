@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page replacement, CSC369</title>
 <meta name="description" content="Page replacement: When memory is full, which page should go? A step-by-step diagram for CSC369.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23274c77'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.55 0.18 230)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,18 +17,28 @@
 <body data-page="page-replacement">
 <header class="masthead"></header>
 <main>
+<div class="title">
+<div>
 <h1>Page replacement</h1>
 <p class="lead">When memory is full, which page should go?</p>
+</div>
+<dl class="formal">
+<div><dt>Optimal victim</dt><dd><math displaystyle="true"><mrow><munder><mi mathvariant="normal">arg max</mi><mrow><mi>q</mi><mo>∈</mo><mi>M</mi></mrow></munder><mspace width="0.17em"/><mspace width="0.2em"/><mi mathvariant="normal">next</mi><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo></mrow></math></dd></div>
+<div><dt>ARC</dt><dd><math displaystyle="true"><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><msub><mi>T</mi><mn>1</mn></msub><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>+</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><msub><mi>T</mi><mn>2</mn></msub><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>≤</mo><mi>c</mi><mo>,</mo><mspace width="0.2em"/><mn>0</mn><mo>≤</mo><mi>p</mi><mo>≤</mo><mi>c</mi></mrow></math></dd></div>
+</dl>
+</div>
 <div data-viz="PageReplacement"></div>
-<p class="remember"><b>Remember:</b> The best page to evict is the one needed furthest in the future. Every real policy guesses that from the past.</p>
-<div class="extras">
-<details><summary>Assumptions</summary><ul class="notes">
+<div class="after">
+<p class="remember"><b>Remember.</b> The best page to evict is the one needed furthest in the future. Every real policy guesses that from the past.</p>
+<section>
+<h2>Assumptions</h2>
+<ul class="notes">
 <li>Memory starts empty, and every first use of a page is a fault.</li>
 <li>Clock sets a page's bit when it is loaded and whenever it is used.</li>
 <li>ARC is the 2003 version by Megiddo and Modha. Its two ghost lists remember page numbers only, not data.</li>
-</ul></details>
+</ul>
+</section>
 </div>
-<nav class="pager" aria-label="Topics"></nav>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>

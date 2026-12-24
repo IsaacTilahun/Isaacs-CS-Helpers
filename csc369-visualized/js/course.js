@@ -2,6 +2,7 @@
 const COURSE = {
   "code": "csc369",
   "name": "Operating Systems",
+  "math": true,
   "visualizations": [
     {
       "slug": "cpu-scheduling",
