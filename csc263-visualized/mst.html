@@ -19,8 +19,17 @@
 <main>
 <h1>Minimum spanning trees</h1>
 <p class="question">How do you connect everything as cheaply as possible?</p>
-<p class="idea">Connect every vertex as cheaply as possible, using only edges you need. Always taking the cheapest safe edge turns out to be right.</p>
+<p class="idea">You want to connect every town with roads and spend as little as possible. Take the cheapest road you can, again and again, and skip any road between towns that are already connected.</p>
+<details class="words">
+<summary>New words on this page: weight, cycle, spanning tree</summary>
+<dl>
+<dt>weight</dt><dd>The cost of an edge.</dd>
+<dt>cycle</dt><dd>A route that comes back to where it started.</dd>
+<dt>spanning tree</dt><dd>Just enough edges to connect everything.</dd>
+</dl>
+</details>
 <div data-viz="Mst"></div>
+<p><a href="quiz.html?topic=mst">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>Kruskal takes the cheapest edge anywhere that does not close a cycle. Prim takes the cheapest edge that leaves the tree so far.</p>
@@ -39,7 +48,10 @@
 <span></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc263/mst">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/binary-tree.js"></script>

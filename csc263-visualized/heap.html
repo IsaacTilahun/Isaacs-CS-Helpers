@@ -19,8 +19,17 @@
 <main>
 <h1>Heaps</h1>
 <p class="question">How does a heap always know its largest item?</p>
-<p class="idea">A tree where every parent is at least as large as its children, so the largest item is always on top. It is stored as a plain array.</p>
+<p class="idea">Think of a company where every boss earns at least as much as the people right below. The top earner is easy to find: it is whoever sits at the top. Nothing else has to be in order.</p>
+<details class="words">
+<summary>New words on this page: parent, child, sift up, sift down</summary>
+<dl>
+<dt>parent, child</dt><dd>The node above, and the one or two nodes right below.</dd>
+<dt>sift up</dt><dd>Swap an item with its parent until it is in the right place.</dd>
+<dt>sift down</dt><dd>Swap an item with its larger child until it is in the right place.</dd>
+</dl>
+</details>
 <div data-viz="Heap"></div>
+<p><a href="quiz.html?topic=heap">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>The tree is only a picture. The heap is an array, and the children of position i are at 2i and 2i + 1.</p>
@@ -38,7 +47,10 @@
 <span>Next: <a href="avl-tree.html">AVL trees</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc263/heap">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/binary-tree.js"></script>

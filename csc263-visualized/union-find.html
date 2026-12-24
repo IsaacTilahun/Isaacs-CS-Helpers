@@ -19,8 +19,18 @@
 <main>
 <h1>Disjoint sets</h1>
 <p class="question">How do you tell quickly if two things are connected?</p>
-<p class="idea">Keep track of which items belong together. Each set is a tree, and its root is the name of the set.</p>
+<p class="idea">Every club has one leader. To check whether two people are in the same club, ask each one who their leader is. To join two clubs, one leader starts to follow the other.</p>
+<details class="words">
+<summary>New words on this page: root, find, union, rank</summary>
+<dl>
+<dt>root</dt><dd>The leader of a set.</dd>
+<dt>find</dt><dd>Follow the arrows up to the leader.</dd>
+<dt>union</dt><dd>Join two sets into one.</dd>
+<dt>rank</dt><dd>Roughly how tall a tree is.</dd>
+</dl>
+</details>
 <div data-viz="UnionFind"></div>
+<p><a href="quiz.html?topic=union-find">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>Two items are in the same set when they reach the same root. Every find flattens the path it walked, so the next one is shorter.</p>
@@ -38,7 +48,10 @@
 <span>Next: <a href="mst.html">Minimum spanning trees</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc263/union-find">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/binary-tree.js"></script>

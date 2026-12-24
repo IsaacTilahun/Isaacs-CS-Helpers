@@ -19,8 +19,18 @@
 <main>
 <h1>Hash tables</h1>
 <p class="question">What happens when two keys want the same place?</p>
-<p class="idea">Turn the key into a slot number and go straight there, with no searching. The interesting part is what to do when two keys want the same slot.</p>
+<p class="idea">Imagine lockers and a rule that turns your name into a locker number. You go straight to your locker without looking at the others. But what if two people get the same number?</p>
+<details class="words">
+<summary>New words on this page: hash, slot, collision, probe</summary>
+<dl>
+<dt>hash</dt><dd>The rule that turns a key into a slot number.</dd>
+<dt>slot</dt><dd>One place in the table.</dd>
+<dt>collision</dt><dd>Two keys want the same slot.</dd>
+<dt>probe</dt><dd>Look at the next slot.</dd>
+</dl>
+</details>
 <div data-viz="HashTable"></div>
+<p><a href="quiz.html?topic=hash-table">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>With probing, a deleted slot must be marked, not emptied. A search stops at the first empty slot and would miss everything after it.</p>
@@ -40,7 +50,10 @@
 <span>Next: <a href="dynamic-array.html">Growing an array</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc263/hash-table">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/binary-tree.js"></script>

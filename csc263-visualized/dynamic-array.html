@@ -19,8 +19,17 @@
 <main>
 <h1>Growing an array</h1>
 <p class="question">How can appending be cheap if it sometimes copies everything?</p>
-<p class="idea">An array has a fixed size, yet a Python list keeps growing. When it is full, it moves everything into a larger array.</p>
+<p class="idea">Your bookshelf is full, so you buy one twice as big and move every book. That is a lot of work, but it happens so rarely that each book costs very little on average.</p>
+<details class="words">
+<summary>New words on this page: capacity, append, amortized</summary>
+<dl>
+<dt>capacity</dt><dd>How many items fit before you have to move.</dd>
+<dt>append</dt><dd>Add an item at the end.</dd>
+<dt>amortized</dt><dd>Averaged over many steps, so one expensive step is shared.</dd>
+</dl>
+</details>
 <div data-viz="DynamicArray"></div>
+<p><a href="quiz.html?topic=dynamic-array">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>Doubling makes copies rare enough that n appends cost fewer than 3n writes. Growing by a fixed amount does not.</p>
@@ -38,7 +47,10 @@
 <span>Next: <a href="graph-search.html">BFS and DFS</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc263/dynamic-array">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/binary-tree.js"></script>

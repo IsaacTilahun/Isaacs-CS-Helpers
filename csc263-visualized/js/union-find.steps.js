@@ -99,7 +99,7 @@ const UnionFind = (VISUALIZATIONS.UnionFind = (() => ({
         const k = flatten(path);
         if (k)
           say(
-            `Now point ${Draw.some(path.slice(0, -2), 6, " and ")} straight at ${r}. Next time ${
+            `Now point ${Draw.and(path.slice(0, -2))} straight at ${r}. Next time ${
               k > 1 ? "they are" : "it is"
             } one step away.`,
             {},
