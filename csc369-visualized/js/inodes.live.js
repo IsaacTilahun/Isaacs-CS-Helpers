@@ -1,9 +1,18 @@
 /* What you can press, click and drag in this topic. Options: kit/controls.js and kit/pointer.js. */
 Inodes.live = {
-  tip: "Open a file and count how many disk reads it takes.",
+  tip: "Open a file and count the disk reads. Then make your own file, and find out when it gets one read more expensive.",
   picks: ["path"],
+  types: [{ field: "name", size: 8, then: "start" }],
   slides: [
-    { field: "block", label: "Block", min: 0, max: 5, then: "start", when: (raw) => /cat/.test(raw.path) },
+    { field: "size", label: "Blocks in the file", min: 1, max: 12, then: "start" },
+    {
+      field: "block",
+      label: "Read block",
+      min: 0,
+      max: 11,
+      then: "start",
+      when: (raw) => /cat|own/.test(raw.path),
+    },
   ],
   hits: [
     {

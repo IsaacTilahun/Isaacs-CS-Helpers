@@ -19,8 +19,18 @@
 <main>
 <h1>CPU scheduling</h1>
 <p class="question">Which job should the CPU run next?</p>
-<p class="idea">One CPU, several jobs. The policy decides who runs next and for how long, and no policy is best for everyone.</p>
+<p class="idea">There is one cashier and a line of customers. Should the cashier serve whoever came first, whoever is quickest, or give everyone a short turn? Each choice makes somebody wait longer.</p>
+<details class="words">
+<summary>New words on this page: turnaround, response, quantum, preempt</summary>
+<dl>
+<dt>turnaround</dt><dd>From arriving until being completely done.</dd>
+<dt>response</dt><dd>From arriving until being served for the first time.</dd>
+<dt>quantum</dt><dd>How long one turn may last.</dd>
+<dt>preempt</dt><dd>Take the CPU away before a job is done.</dd>
+</dl>
+</details>
 <div data-viz="CpuScheduling"></div>
+<p><a href="quiz.html?topic=cpu-scheduling">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>Measure response and turnaround from when the job arrived, not from time zero.</p>
@@ -43,7 +53,10 @@
 <span>Next: <a href="page-table.html">Page table walk</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc369/cpu-scheduling">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

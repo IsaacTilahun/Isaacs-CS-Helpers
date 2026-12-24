@@ -119,10 +119,9 @@ const CpuScheduling = (VISUALIZATIONS.CpuScheduling = (() => {
         )}, the least of any ready job, so it runs until it finishes.`;
       if (policy === "rr")
         return `${j.name} is at the front of the queue and gets a turn of up to ${plural(quantum, "unit")}.`;
-      return `${j.name} is first in the highest non-empty level, ${j.level + 1}. It can use ${plural(
-        allotment(j.level) - j.used,
-        "more unit"
-      )} there.`;
+      return `${j.name} is first in line at level ${
+        j.level + 1
+      }, and nobody is waiting above. It may use ${plural(allotment(j.level) - j.used, "more unit")}.`;
     };
 
     push(
@@ -164,7 +163,7 @@ const CpuScheduling = (VISUALIZATIONS.CpuScheduling = (() => {
       job.used += end - start;
       gantt.push({ job: job.name, start, end, level: job.level });
       const arrived = admit(end);
-      const came = arrived.length ? ` ${Draw.some(arrived, 3, " and ")} arrived meanwhile.` : "";
+      const came = arrived.length ? ` ${Draw.and(arrived)} arrived meanwhile.` : "";
 
       if (job.remaining === 0) {
         job.finish = end;
@@ -183,9 +182,9 @@ const CpuScheduling = (VISUALIZATIONS.CpuScheduling = (() => {
         push(
           "preempt",
           5,
-          `${Draw.some(arrived, 3, " and ")} arrived at the top level at ${end}, so ${
+          `${Draw.and(arrived)} arrived at the top level at ${end}, so ${
             job.name
-          } is preempted. It returns to the front of level ${job.level + 1}.`,
+          } has to stop. It waits at the front of level ${job.level + 1}.`,
           { last: job.name }
         );
       } else {
@@ -199,10 +198,12 @@ const CpuScheduling = (VISUALIZATIONS.CpuScheduling = (() => {
           4,
           policy === "mlfq"
             ? job.level > from
-              ? `${job.name} used its whole allotment at level ${from + 1}, so it drops to level ${
+              ? `${job.name} used up its time at level ${from + 1}, so it moves down to level ${
                   job.level + 1
                 } with ${plural(job.remaining, "unit")} left.${came}`
-              : `${job.name} used its turn at the bottom level and goes to the back of it with ${plural(
+              : `${
+                  job.name
+                } used its turn at the bottom level and goes to the back of that line with ${plural(
                   job.remaining,
                   "unit"
                 )} left.${came}`

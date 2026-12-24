@@ -19,8 +19,18 @@
 <main>
 <h1>Crashes and journaling</h1>
 <p class="question">What if the power goes out halfway through a write?</p>
-<p class="idea">Adding to a file means several separate writes. If the power goes out between them, the disk is left half changed. A journal makes that repairable.</p>
+<p class="idea">Before you move house, you write down the whole plan. If you are interrupted, the note tells you exactly what is left to do. A journal does this for a disk.</p>
+<details class="words">
+<summary>New words on this page: journal, commit, replay, bitmap</summary>
+<dl>
+<dt>journal</dt><dd>The place on disk where the plan is written first.</dd>
+<dt>commit</dt><dd>The mark that says the plan is complete.</dd>
+<dt>replay</dt><dd>Do what the plan says, again.</dd>
+<dt>bitmap</dt><dd>The list of which blocks are in use.</dd>
+</dl>
+</details>
 <div data-viz="Journaling"></div>
+<p><a href="quiz.html?topic=journaling">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>Write down what you plan to do, then mark it as committed, then do it. After a crash, replay what was committed and ignore the rest.</p>
@@ -39,7 +49,10 @@
 <span></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc369/journaling">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

@@ -89,9 +89,9 @@ const PageTable = (VISUALIZATIONS.PageTable = (() => {
     push(
       "start",
       undefined,
-      `The process will access ${
+      `The program is going to use ${
         addresses.length === 1 ? "one address" : addresses.length + " addresses"
-      }. The TLB is empty and a few pages are already in memory.`
+      }. The TLB is still empty, and a few pages are already in memory.`
     );
 
     addresses.forEach((addr, i) => {
@@ -104,9 +104,9 @@ const PageTable = (VISUALIZATIONS.PageTable = (() => {
       push(
         "split",
         1,
-        `Split ${hex(
+        `Cut ${hex(
           addr
-        )} into directory index ${dir}, table index ${index} and offset ${offset}. The first two together are the page number, ${page}.`
+        )} into three parts: ${dir} and ${index} say which page (${page}), and ${offset} says how far into the page.`
       );
 
       const found = tlb.findIndex((e) => e.vpn === vpn);
@@ -119,7 +119,7 @@ const PageTable = (VISUALIZATIONS.PageTable = (() => {
         push(
           "tlb-hit",
           3,
-          `TLB hit. Page ${page} is cached and lives in frame ${frame}, so the page tables are not read at all.`
+          `TLB hit. We looked up page ${page} before and wrote down the answer: frame ${frame}. No need to read any table.`
         );
       } else {
         counts.misses++;
@@ -127,7 +127,7 @@ const PageTable = (VISUALIZATIONS.PageTable = (() => {
         push(
           "tlb-miss",
           4,
-          `TLB miss. Page ${page} is not cached, so the hardware has to walk the page tables.`
+          `TLB miss. Page ${page} is not on the short list, so look it up in the tables. This is called a page table walk.`
         );
 
         const readDirectory = (again) => {
@@ -138,11 +138,9 @@ const PageTable = (VISUALIZATIONS.PageTable = (() => {
             5,
             ok
               ? `${
-                  again ? "On the restarted walk, d" : "D"
-                }irectory entry ${dir} is valid. It says this page table is stored in frame ${
-                  directory[dir]
-                }.`
-              : `Page fault. Directory entry ${dir} is not valid, so there is no page table for this part of the address space.`
+                  again ? "Try again. " : ""
+                }Entry ${dir} of the directory says where the next table is: in frame ${directory[dir]}.`
+              : `Page fault. Entry ${dir} of the directory is empty, so there is not even a table for this part of memory yet.`
           );
           return ok;
         };
@@ -154,8 +152,8 @@ const PageTable = (VISUALIZATIONS.PageTable = (() => {
             ok ? "table" : "table-fault",
             ok ? 7 : 6,
             ok
-              ? `Table entry ${index} is valid. Page ${page} is in frame ${frame}.`
-              : `Page fault. The page table exists, but entry ${index} is not valid, so this page is not in memory.`
+              ? `Entry ${index} of that table has the answer: page ${page} is in frame ${frame}.`
+              : `Page fault. Entry ${index} of the table is empty, so this page is not in memory yet.`
           );
           return ok;
         };
@@ -172,7 +170,7 @@ const PageTable = (VISUALIZATIONS.PageTable = (() => {
           push(
             "load",
             viaDirectory ? 5 : 6,
-            `The operating system ${made}loads the page into frame ${tables[dir][index]}, marks the entry valid, and restarts the access.`
+            `The operating system ${made}loads the page into frame ${tables[dir][index]}, fills in the entry, and lets the program try again.`
           );
         };
 
@@ -192,7 +190,7 @@ const PageTable = (VISUALIZATIONS.PageTable = (() => {
           push(
             "fill",
             8,
-            `Store the translation in an empty TLB slot, so the next access to page ${page} can skip the walk.`
+            `Write the answer on the short list, the TLB. Next time, page ${page} can skip the tables.`
           );
         } else {
           slot = tlb.reduce((best, e, j) => (e.last < tlb[best].last ? j : best), 0);
@@ -201,9 +199,10 @@ const PageTable = (VISUALIZATIONS.PageTable = (() => {
           push(
             "fill",
             8,
-            `The TLB is full. Page ${bin(out.vpn, 6)} was used least recently (access ${
-              out.last
-            }), so its slot goes to page ${page}.`
+            `The TLB is full. Page ${bin(
+              out.vpn,
+              6
+            )} has not been used for the longest time, so page ${page} takes its place.`
           );
         }
       }
@@ -211,9 +210,9 @@ const PageTable = (VISUALIZATIONS.PageTable = (() => {
       push(
         "physical",
         9,
-        `Put frame ${frame} in front of the unchanged offset ${offset}. Virtual ${hex(
-          addr
-        )} is physical ${hex(physical)}.`
+        `Swap the page for frame ${frame} and keep the ${offset}. Address ${hex(addr)} is really ${hex(
+          physical
+        )}.`
       );
     });
 
@@ -223,9 +222,9 @@ const PageTable = (VISUALIZATIONS.PageTable = (() => {
       undefined,
       `Done: ${counts.hits} of ${n} hit the TLB, ${counts.misses} missed, and ${
         counts.faults
-      } of those misses ${counts.faults === 1 ? "was a page fault" : "were page faults"}. The walks cost ${
-        counts.tableReads
-      } extra memory reads.`
+      } of those misses ${
+        counts.faults === 1 ? "was a page fault" : "were page faults"
+      }. Looking things up cost ${counts.tableReads} extra memory reads.`
     );
     return steps;
   };

@@ -19,8 +19,19 @@
 <main>
 <h1>Page table walk</h1>
 <p class="question">How does a virtual address become a physical one?</p>
-<p class="idea">Every program thinks it has memory to itself. The hardware quietly translates each address it uses into a real one, page by page.</p>
+<p class="idea">A program says "page 5", but its page 5 may be stored anywhere. Like a coat check, a table says which hook holds which coat. The hardware looks it up every time.</p>
+<details class="words">
+<summary>New words on this page: virtual address, physical address, page, frame, TLB</summary>
+<dl>
+<dt>virtual address</dt><dd>The address the program uses.</dd>
+<dt>physical address</dt><dd>The real place in memory.</dd>
+<dt>page</dt><dd>A block of a program's memory. Every page has the same size.</dd>
+<dt>frame</dt><dd>A place in real memory where one page fits.</dd>
+<dt>TLB</dt><dd>A tiny list of the latest answers, so the table can be skipped.</dd>
+</dl>
+</details>
 <div data-viz="PageTable"></div>
+<p><a href="quiz.html?topic=page-table">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>A TLB miss is not a page fault. A miss only means the hardware has to walk the tables. A fault means the page is not in memory.</p>
@@ -42,7 +53,10 @@
 <span>Next: <a href="page-replacement.html">Page replacement</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc369/page-table">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>
