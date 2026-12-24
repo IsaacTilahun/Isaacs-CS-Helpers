@@ -2,6 +2,7 @@
 const COURSE = {
   "code": "csc258",
   "name": "Computer Organization",
+  "math": false,
   "visualizations": [
     {
       "slug": "twos-complement",

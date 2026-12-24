@@ -46,8 +46,8 @@ Datapath.view = (s) => {
   g += box("pcmux", 610, 38, 22, 66, "");
 
   const c = s.control || {};
-  const pick = (x, y, sig) => (c[sig] === null || c[sig] === undefined ? "" : Draw.text({ k: "m" + sig, x, y, t: c[sig], anchor: "middle", cls: "mono" }));
-  g += pick(234, 277, "RegDst") + pick(430, 285, "ALUSrc") + pick(716, 259, "MemtoReg");
+  const pick = (x, y, sig, mux) => (c[sig] === null || c[sig] === undefined ? "" : Draw.text({ k: "m" + sig, x, y, t: c[sig], anchor: "middle", cls: "mono" + (s.boxes.includes(mux) ? " lit" : "") }));
+  g += pick(234, 277, "RegDst", "dstmux") + pick(430, 285, "ALUSrc", "alumux") + pick(716, 259, "MemtoReg", "wbmux");
   // Values on the wires in use.
   const tag = (w, x, y, t, anchor = "middle") => (t !== undefined && t !== null && (on(w) || was(w)) ? Draw.text({ k: "t" + w, x, y, t, anchor, cls: "mono halo", tone: on(w) ? "active" : "" }) : "");
   g += tag("add-mux", 300, 40, v.next) + tag("rd1-alu", 424, 202, v.a) + tag("rd2-mux", 398, 256, v.b) + tag("rd2-mem", 480, 346, v.b);

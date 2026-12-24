@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finite state machines, CSC258</title>
 <meta name="description" content="Finite state machines: How does a circuit remember what it has seen? A step-by-step diagram for CSC258.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%239a4a1c'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.55 0.18 50)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,16 +17,25 @@
 <body data-page="fsm">
 <header class="masthead"></header>
 <main>
+<div class="title">
+<div>
 <h1>Finite state machines</h1>
 <p class="lead">How does a circuit remember what it has seen?</p>
-<div data-viz="Fsm"></div>
-<p class="remember"><b>Remember:</b> The state is all the circuit remembers. The state and the input decide the next state, and the flip-flops store it on the clock edge.</p>
-<div class="extras">
-<details><summary>Assumptions</summary><ul class="notes">
-<li>The output depends only on the state, which is called a Moore machine.</li>
-</ul></details>
 </div>
-<nav class="pager" aria-label="Topics"></nav>
+<dl class="formal">
+<div><dt>Moore machine</dt><dd><math displaystyle="true"><mrow><msub><mi>S</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>δ</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mi>t</mi></msub><mo>,</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>,</mo><mspace width="1.4em"/><msub><mi>z</mi><mi>t</mi></msub><mo>=</mo><mi>λ</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></math></dd></div>
+</dl>
+</div>
+<div data-viz="Fsm"></div>
+<div class="after">
+<p class="remember"><b>Remember.</b> The state is all the circuit remembers. The state and the input decide the next state, and the flip-flops store it on the clock edge.</p>
+<section>
+<h2>Assumptions</h2>
+<ul class="notes">
+<li>The output depends only on the state, which is called a Moore machine.</li>
+</ul>
+</section>
+</div>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>
