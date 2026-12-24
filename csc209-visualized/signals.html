@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signals, CSC209</title>
 <meta name="description" content="Signals: What happens when a signal arrives in the middle of your code? A step-by-step diagram for CSC209.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%235a5f1f'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.55 0.18 125)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,17 +17,26 @@
 <body data-page="signals">
 <header class="masthead"></header>
 <main>
+<div class="title">
+<div>
 <h1>Signals</h1>
 <p class="lead">What happens when a signal arrives in the middle of your code?</p>
+</div>
+<dl class="formal">
+<div><dt>Delivered</dt><dd><math displaystyle="true"><mrow><mi mathvariant="normal">pending</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>∧</mo><mo>¬</mo><mi mathvariant="normal">blocked</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></math></dd></div>
+</dl>
+</div>
 <div data-viz="Signals"></div>
-<p class="remember"><b>Remember:</b> A handler can run between any two instructions of your program. Afterwards the program carries on from where it was.</p>
-<div class="extras">
-<details><summary>Assumptions</summary><ul class="notes">
+<div class="after">
+<p class="remember"><b>Remember.</b> A handler can run between any two instructions of your program. Afterwards the program carries on from where it was.</p>
+<section>
+<h2>Assumptions</h2>
+<ul class="notes">
 <li>A blocked signal is remembered once, however many times it is sent, which is how ordinary signals work.</li>
 <li>SIGKILL cannot be caught, blocked or ignored.</li>
-</ul></details>
+</ul>
+</section>
 </div>
-<nav class="pager" aria-label="Topics"></nav>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>

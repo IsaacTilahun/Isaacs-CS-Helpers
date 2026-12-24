@@ -2,6 +2,7 @@
 const COURSE = {
   "code": "csc209",
   "name": "Software Tools and Systems Programming",
+  "math": false,
   "visualizations": [
     {
       "slug": "pointers",

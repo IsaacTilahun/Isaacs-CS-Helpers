@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>select, CSC209</title>
 <meta name="description" content="select: How can one process listen to many clients? A step-by-step diagram for CSC209.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%235a5f1f'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.55 0.18 125)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,17 +17,26 @@
 <body data-page="select">
 <header class="masthead"></header>
 <main>
+<div class="title">
+<div>
 <h1>select</h1>
 <p class="lead">How can one process listen to many clients?</p>
+</div>
+<dl class="formal">
+<div><dt>On return</dt><dd><math displaystyle="true"><mrow><mi>S</mi><mo>←</mo><mo stretchy="false">{</mo><mi>d</mi><mo>∈</mo><mi>S</mi><mo stretchy="false" lspace="0.3em" rspace="0.3em">|</mo><mi>d</mi><mtext>&#160;is ready</mtext><mo stretchy="false">}</mo></mrow></math></dd></div>
+</dl>
+</div>
 <div data-viz="Select"></div>
-<p class="remember"><b>Remember:</b> <code>select</code> changes the set you give it, leaving only the descriptors that are ready. Rebuild the set before every call.</p>
-<div class="extras">
-<details><summary>Assumptions</summary><ul class="notes">
+<div class="after">
+<p class="remember"><b>Remember.</b> <code>select</code> changes the set you give it, leaving only the descriptors that are ready. Rebuild the set before every call.</p>
+<section>
+<h2>Assumptions</h2>
+<ul class="notes">
 <li>Descriptor 3 is the listening socket and new clients get the lowest free number.</li>
 <li>Each read takes everything that has arrived.</li>
-</ul></details>
+</ul>
+</section>
 </div>
-<nav class="pager" aria-label="Topics"></nav>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>
