@@ -4,24 +4,67 @@ const Automata = (VISUALIZATIONS.Automata = (() => {
   /* edges are [from, to, symbols, bend]. Positions are for a 480 by 250 view. */
   const MACHINES = {
     thirds: {
-      name: "DFA: binary number divisible by 3", kind: "DFA", alphabet: "01", start: "r0", accept: ["r0"],
+      name: "DFA: binary number divisible by 3",
+      kind: "DFA",
+      alphabet: "01",
+      start: "r0",
+      accept: ["r0"],
       states: { r0: [90, 130], r1: [240, 130], r2: [390, 130] },
-      edges: [["r0", "r0", "0"], ["r0", "r1", "1", 24], ["r1", "r0", "1", 24], ["r1", "r2", "0", 24], ["r2", "r1", "0", 24], ["r2", "r2", "1"]],
+      edges: [
+        ["r0", "r0", "0"],
+        ["r0", "r1", "1", 24],
+        ["r1", "r0", "1", 24],
+        ["r1", "r2", "0", 24],
+        ["r2", "r1", "0", 24],
+        ["r2", "r2", "1"],
+      ],
     },
     endsAb: {
-      name: "DFA: ends in ab", kind: "DFA", alphabet: "ab", start: "q0", accept: ["q2"],
+      name: "DFA: ends in ab",
+      kind: "DFA",
+      alphabet: "ab",
+      start: "q0",
+      accept: ["q2"],
       states: { q0: [90, 130], q1: [240, 130], q2: [390, 130] },
-      edges: [["q0", "q0", "b"], ["q0", "q1", "a", 0], ["q1", "q1", "a"], ["q1", "q2", "b", 24], ["q2", "q1", "a", 24], ["q2", "q0", "b", -140]],
+      edges: [
+        ["q0", "q0", "b"],
+        ["q0", "q1", "a", 0],
+        ["q1", "q1", "a"],
+        ["q1", "q2", "b", 24],
+        ["q2", "q1", "a", 24],
+        ["q2", "q0", "b", -140],
+      ],
     },
     thirdLast: {
-      name: "NFA: third symbol from the end is a", kind: "NFA", alphabet: "ab", start: "p0", accept: ["p3"],
+      name: "NFA: third symbol from the end is a",
+      kind: "NFA",
+      alphabet: "ab",
+      start: "p0",
+      accept: ["p3"],
       states: { p0: [80, 130], p1: [190, 130], p2: [300, 130], p3: [410, 130] },
-      edges: [["p0", "p0", "ab"], ["p0", "p1", "a", 0], ["p1", "p2", "ab", 0], ["p2", "p3", "ab", 0]],
+      edges: [
+        ["p0", "p0", "ab"],
+        ["p0", "p1", "a", 0],
+        ["p1", "p2", "ab", 0],
+        ["p2", "p3", "ab", 0],
+      ],
     },
     union: {
-      name: `NFA with ${EPS}: a*b* or (ab)*`, kind: "NFA", alphabet: "ab", start: "s", accept: ["m", "n", "x"],
+      name: `NFA with ${EPS}: a*b* or (ab)*`,
+      kind: "NFA",
+      alphabet: "ab",
+      start: "s",
+      accept: ["m", "n", "x"],
       states: { s: [90, 130], m: [230, 72], n: [390, 72], x: [230, 196], y: [390, 196] },
-      edges: [["s", "m", EPS, 0], ["s", "x", EPS, 0], ["m", "m", "a"], ["m", "n", EPS, 0], ["n", "n", "b"], ["x", "y", "a", 20], ["y", "x", "b", 20]],
+      edges: [
+        ["s", "m", EPS, 0],
+        ["s", "x", EPS, 0],
+        ["m", "m", "a"],
+        ["m", "n", EPS, 0],
+        ["n", "n", "b"],
+        ["x", "y", "a", 20],
+        ["y", "x", "b", 20],
+      ],
     },
   };
 
@@ -30,23 +73,45 @@ const Automata = (VISUALIZATIONS.Automata = (() => {
     if (!m) return { ok: false, error: "Pick a machine." };
     const text = String(raw.text ?? "").trim();
     const bad = [...text].find((c) => !m.alphabet.includes(c));
-    if (bad) return { ok: false, error: `This machine reads only ${[...m.alphabet].join(" and ")}, so "${bad}" is not allowed.` };
-    if (text.length > 14) return { ok: false, error: `That is ${text.length} symbols. The limit is 14.` };
+    if (bad)
+      return {
+        ok: false,
+        error: `This machine reads only ${[...m.alphabet].join(" and ")}, so "${bad}" is not allowed.`,
+      };
+    if (text.length > 200) return { ok: false, error: Parse.over(text.length, 200, "symbols") };
     return { ok: true, input: { machine: raw.machine, text } };
   };
 
   const names = (set) => (set.length ? `{${set.join(", ")}}` : "no states");
-  const list = (items) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`);
+  const list = (items) =>
+    items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 
   const generateSteps = ({ machine, text }) => {
     const m = MACHINES[machine];
     const sort = (set) => Object.keys(m.states).filter((q) => set.has(q));
     const steps = [];
-    let active = [], pos = 0;
-    const push = (phase, codeLine, caption, more = {}) => steps.push({ caption, codeLine, state: { machine, text, phase, active: active.slice(), pos, used: [], fresh: [], verdict: null, ...more } });
+    let active = [];
+    let pos = 0;
+    const push = (phase, codeLine, caption, more = {}) =>
+      steps.push({
+        caption,
+        codeLine,
+        state: {
+          machine,
+          text,
+          phase,
+          active: active.slice(),
+          pos,
+          used: [],
+          fresh: [],
+          verdict: null,
+          ...more,
+        },
+      });
 
     const spread = (from) => {
-      const set = new Set(from), used = [];
+      const set = new Set(from);
+      const used = [];
       const todo = from.slice();
       while (todo.length) {
         const q = todo.shift();
@@ -60,28 +125,58 @@ const Automata = (VISUALIZATIONS.Automata = (() => {
     };
 
     active = [m.start];
-    push("start", 1, `Begin in the start state, ${m.start}. ${text ? `The input is ${text}.` : "The input is the empty string, so there is nothing to read."}`);
+    const brief = text.length > 24 ? `${text.slice(0, 20)}\u2026 (${text.length} symbols)` : text;
+    push(
+      "start",
+      1,
+      `Begin in the start state, ${m.start}. ${
+        text ? `The input is ${brief}.` : "The input is the empty string, so there is nothing to read."
+      }`
+    );
     const closeOver = () => {
       const { set, used } = spread(active);
       const fresh = set.filter((q) => !active.includes(q));
       if (!fresh.length) return;
       active = set;
-      push("epsilon", 2, `The ${EPS} arrows can be followed without reading anything, so ${list(fresh)} ${fresh.length > 1 ? "are" : "is"} active too.`, { used, fresh });
+      push(
+        "epsilon",
+        2,
+        `The ${EPS} arrows can be followed without reading anything, so ${list(fresh)} ${
+          fresh.length > 1 ? "are" : "is"
+        } active too.`,
+        { used, fresh }
+      );
     };
     closeOver();
 
     for (const c of text) {
-      const before = active, next = new Set(), used = [];
+      const before = active;
+      const next = new Set();
+      const used = [];
       m.edges.forEach(([u, v, syms], i) => {
         if (syms !== EPS && syms.includes(c) && before.includes(u)) next.add(v), used.push(i);
       });
       active = sort(next);
       pos++;
-      const stuck = before.filter((q) => !m.edges.some(([u, , syms]) => u === q && syms !== EPS && syms.includes(c)));
+      const stuck = before.filter(
+        (q) => !m.edges.some(([u, , syms]) => u === q && syms !== EPS && syms.includes(c))
+      );
       let say;
-      if (m.kind === "DFA") say = before[0] === active[0] ? `Read ${c}. The arrow from ${before[0]} loops back, so the state stays the same.` : `Read ${c}. The only matching arrow goes from ${before[0]} to ${active[0]}.`;
-      else if (!active.length) say = `Read ${c}. No active state has an arrow for ${c}, so every possibility dies out.`;
-      else say = `Read ${c}. Follow every matching arrow from ${names(before)} to reach ${names(active)}.${stuck.length ? ` ${list(stuck)} had no arrow for ${c}, so ${stuck.length > 1 ? "those possibilities end" : "that possibility ends"}.` : ""}`;
+      if (m.kind === "DFA")
+        say =
+          before[0] === active[0]
+            ? `Read ${c}. The arrow from ${before[0]} loops back, so the state stays the same.`
+            : `Read ${c}. The only matching arrow goes from ${before[0]} to ${active[0]}.`;
+      else if (!active.length)
+        say = `Read ${c}. No active state has an arrow for ${c}, so every possibility dies out.`;
+      else
+        say = `Read ${c}. Follow every matching arrow from ${names(before)} to reach ${names(active)}.${
+          stuck.length
+            ? ` ${list(stuck)} had no arrow for ${c}, so ${
+                stuck.length > 1 ? "those possibilities end" : "that possibility ends"
+              }.`
+            : ""
+        }`;
       push("read", 4, say, { used, fresh: active.slice() });
       if (!active.length) break;
       closeOver();
@@ -89,22 +184,26 @@ const Automata = (VISUALIZATIONS.Automata = (() => {
 
     const good = active.filter((q) => m.accept.includes(q));
     const verdict = good.length ? "accept" : "reject";
-    const shown = text ? text : `the empty string`;
+    const shown = text ? brief : `the empty string`;
     push(
-      "end", 5,
+      "end",
+      5,
       good.length
-        ? `The input is finished and ${list(good)} ${good.length > 1 ? "are" : "is"} accepting, so the machine accepts ${shown}.`
+        ? `The input is finished and ${list(good)} ${
+            good.length > 1 ? "are" : "is"
+          } accepting, so the machine accepts ${shown}.`
         : active.length
-          ? `The input is finished and ${m.kind === "DFA" ? `${active[0]} is not accepting` : `none of ${names(active)} is accepting`}, so the machine rejects ${shown}.`
-          : `With no active states, the rest of the input cannot help. The machine rejects ${shown}.`,
+        ? `The input is finished and ${
+            m.kind === "DFA" ? `${active[0]} is not accepting` : `none of ${names(active)} is accepting`
+          }, so the machine rejects ${shown}.`
+        : `With no active states, the rest of the input cannot help. The machine rejects ${shown}.`,
       { verdict }
     );
     return steps;
   };
 
   return {
-    id: "automata",
-    legend: { active: "Active state, or arrow just followed", done: "Accepted", error: "Rejected" },
+    colours: { active: "Active state, or arrow just followed", done: "Accepted", error: "Rejected" },
     pseudocode: [
       "active = {start state}",
       "add states reachable by \u03b5 arrows",
@@ -113,8 +212,18 @@ const Automata = (VISUALIZATIONS.Automata = (() => {
       "accept if any active state is accepting",
     ],
     fields: [
-      { name: "machine", label: "Machine", type: "select", options: Object.entries(MACHINES).map(([k, m]) => [k, m.name]) },
-      { name: "text", label: "Input string", type: "text", hint: "Up to 14 symbols. The first machine reads 0 and 1, the others read a and b. May be empty." },
+      {
+        name: "machine",
+        label: "Machine",
+        type: "select",
+        options: Object.entries(MACHINES).map(([k, m]) => [k, m.name]),
+      },
+      {
+        name: "text",
+        label: "Input string",
+        type: "text",
+        hint: "The first machine reads 0 and 1, the others read a and b. May be empty.",
+      },
     ],
     presets: [
       { label: "NFA: third from the end", raw: { machine: "thirdLast", text: "babba" } },

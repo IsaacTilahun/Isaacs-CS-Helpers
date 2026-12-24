@@ -1,45 +1,50 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="--hue: 345">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Induction, CSC236</title>
-<meta name="description" content="Induction: Why do a base case and one step prove infinitely many cases? A step-by-step diagram for CSC236.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke-width='2' stroke='oklch(0.6 0.17 345)'%3E%3Cpath d='M10 7v3M4 13v-3h12v3M2 13h5v5H2zM13 13h5v5h-5z'/%3E%3Cpath fill='oklch(0.6 0.17 345)' d='M7 2h6v5H7z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital@1&amp;display=swap">
+<title>Induction - CSC236</title>
+<meta name="description" content="Why do a base case and one step prove infinitely many cases? A step-by-step diagram for CSC236 Introduction to the Theory of Computation.">
+<meta property="og:title" content="Induction - CSC236">
+<meta property="og:description" content="Why do a base case and one step prove infinitely many cases? A step-by-step diagram for CSC236 Introduction to the Theory of Computation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' fill='hsl(345 65%25 40%25)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="kit/site.css">
-<link rel="stylesheet" href="course.css">
-<script src="js/course.js"></script>
-<script src="kit/site.js"></script>
+<script src="kit/theme.js"></script>
 </head>
-<body data-page="induction">
-<header class="masthead"></header>
+<body>
+<header>
+<a href="https://isaactilahun.github.io/cs-visualized/">Isaac's CS Course Helpers</a> / <a href="index.html">CSC236 Introduction to the Theory of Computation</a>
+<button type="button" class="theme">Dark</button>
+</header>
 <main>
-<div class="title">
-<div>
 <h1>Induction</h1>
-<p class="lead">Why do a base case and one step prove infinitely many cases?</p>
-</div>
-<dl class="formal">
-<div><dt>Simple induction</dt><dd><math displaystyle="true"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>∧</mo><mo>∀</mo><mi>k</mi><mo>≥</mo><mi>b</mi><mspace width="0.2em"/><mo stretchy="false">[</mo><mi>P</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo lspace="0.4em" rspace="0.4em">⟹</mo><mi>P</mi><mo stretchy="false">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo lspace="0.4em" rspace="0.4em">⟹</mo><mo>∀</mo><mi>n</mi><mo>≥</mo><mi>b</mi><mspace width="0.2em"/><mi>P</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></math></dd></div>
-</dl>
-</div>
+<p class="question">Why do a base case and one step prove infinitely many cases?</p>
+<p class="idea">If the smallest case is true, and each case makes the next one true, then all of them are. Here the claim is about covering a board with L-shaped pieces.</p>
 <div data-viz="Induction"></div>
-<div class="after">
-<p class="remember"><b>Remember.</b> The step only passes the claim along. Without a base case there is nothing to pass, however good the step is.</p>
-<section>
-<h2>Assumptions</h2>
-<ul class="notes">
+<section class="about">
+<h2>Remember</h2>
+<p>The step only passes the claim along. Without a base case there is nothing to pass, however good the step is.</p>
+<h2>In symbols</h2>
+<dl>
+<dt>Simple induction</dt><dd><math displaystyle="true"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>∧</mo><mo>∀</mo><mi>k</mi><mo>≥</mo><mi>b</mi><mspace width="0.2em"/><mo stretchy="false">[</mo><mi>P</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo lspace="0.4em" rspace="0.4em">⟹</mo><mi>P</mi><mo stretchy="false">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo lspace="0.4em" rspace="0.4em">⟹</mo><mo>∀</mo><mi>n</mi><mo>≥</mo><mi>b</mi><mspace width="0.2em"/><mi>P</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></math></dd>
+</dl>
+<h2>What this page assumes</h2>
+<ul>
 <li>The claim is that a 2ⁿ by 2ⁿ board with one square missing can be covered by L-shaped pieces of three squares.</li>
 </ul>
 </section>
-</div>
+<nav class="turn" aria-label="Topics">
+<span></span>
+<span>Next: <a href="loop-invariant.html">Loop invariants</a></span>
+</nav>
 </main>
-<footer class="foot"></footer>
+<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
+<script src="kit/dom.js"></script>
+<script src="kit/share.js"></script>
+<script src="kit/controls.js"></script>
+<script src="kit/pointer.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/induction.steps.js"></script>
 <script src="js/induction.view.js"></script>
