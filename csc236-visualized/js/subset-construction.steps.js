@@ -28,6 +28,25 @@ const SubsetConstruction = (VISUALIZATIONS.SubsetConstruction = (() => {
       place: { "01": [80, 74], 1: [250, 74], "": [420, 74] }, bends: {},
     },
   };
+  /* Your own NFA on states 0, 1, 2: arrows like "0>1:a", and the accepting states. */
+  const own = (arrows, accept) => {
+    const by = {};
+    for (const x of String(arrows ?? "").split(/\s+/).filter(Boolean)) {
+      const m = x.match(/^([012])>([012]):([ab])$/);
+      if (!m) return null;
+      (by[m[1] + m[2]] ??= new Set()).add(m[3]);
+    }
+    const sets = ["", "0", "1", "2", "01", "02", "12", "012"], place = {};
+    // Around an ellipse no arrow has to cross a state.
+    ["0", "01", "012", "02", "2", "12", "1", ""].forEach((k, i) => (place[k] = [330 - 270 * Math.cos((2 * Math.PI * i) / 8), 150 - 118 * Math.sin((2 * Math.PI * i) / 8)]));
+    const bends = {};
+    for (const u of sets) for (const v of sets) if (u !== v) bends[`${u}>${v}`] = 30;
+    return {
+      label: "Your own", alphabet: "ab", start: "0", accept: [...String(accept ?? "")], states: { 0: [70, 84], 1: [210, 84], 2: [350, 84] },
+      edges: Object.entries(by).map(([uv, l]) => [uv[0], uv[1], [...l].sort().join("")]), place, bends,
+      curve: Object.keys(by).filter(([u, v]) => u !== v && (by[v + u] || Math.abs(u - v) === 2)),
+    };
+  };
   const closure = (m, set) => {
     const out = new Set(set), todo = [...set];
     while (todo.length) { const u = todo.pop(); for (const [a, b, l] of m.edges) if (a === u && l === EPS && !out.has(b)) { out.add(b); todo.push(b); } }
@@ -39,15 +58,15 @@ const SubsetConstruction = (VISUALIZATIONS.SubsetConstruction = (() => {
     NFAS,
     EPS,
     show,
-    fields: [{ name: "nfa", label: "NFA", type: "select", options: Object.entries(NFAS).map(([k, m]) => [k, m.label]) }],
-    presets: Object.entries(NFAS).map(([k, m]) => ({ label: m.label, raw: { nfa: k } })),
-    parseInput: (raw) => (NFAS[raw.nfa] ? { ok: true, input: { nfa: raw.nfa } } : { ok: false, error: "Pick one of the machines." }),
-    generateSteps({ nfa }) {
-      const m = NFAS[nfa];
+    fields: [{ name: "nfa", label: "NFA", type: "select", options: [...Object.entries(NFAS).map(([k, m]) => [k, m.label]), ["own", "Your own"]] }, { name: "sym", label: "Arrow reads", type: "select", when: ["nfa", "own"], options: [["a", "a"], ["b", "b"]] }],
+    own,
+    presets: Object.entries(NFAS).map(([k, m]) => ({ label: m.label, raw: { nfa: k } })).concat({ label: "Your own", raw: { nfa: "own", arrows: "0>0:a 0>0:b 0>1:a 1>2:b", accept: "2" } }),
+    parseInput: (raw) => (raw.nfa === "own" ? (own(raw.arrows, raw.accept) ? { ok: true, input: { nfa: "own", m: own(raw.arrows, raw.accept) } } : { ok: false, error: "Write arrows like 0>1:a." }) : NFAS[raw.nfa] ? { ok: true, input: { nfa: raw.nfa } } : { ok: false, error: "Pick one of the machines." }),
+    generateSteps({ nfa, m = NFAS[nfa] }) {
       const first = closure(m, [m.start]).join("");
       const found = [first], trans = {};
       let now = null, sym = null, target = null;
-      const { steps, say } = Track(() => ({ nfa, found, trans, now, sym, target }));
+      const { steps, say } = Track(() => ({ nfa, m, found, trans, now, sym, target }));
       say(first.length > 1 ? `Before reading anything, the NFA can be in ${show(first)}, thanks to the \u03b5 move. That set is the first DFA state.` : `The NFA starts in ${m.start}. So the first DFA state is the set ${show(first)}.`);
       for (let i = 0; i < found.length; i++) {
         now = found[i];
@@ -64,7 +83,7 @@ const SubsetConstruction = (VISUALIZATIONS.SubsetConstruction = (() => {
       }
       now = sym = target = null;
       const acc = found.filter((f) => [...f].some((q) => m.accept.includes(q)));
-      say(`No new sets are left, so the DFA is finished with ${found.length} states. ${acc.map(show).join(" and ")} accept${acc.length > 1 ? "" : "s"}, because ${m.accept[0]} is in ${acc.length > 1 ? "them" : "it"}.`);
+      say(`No new sets are left, so the DFA is finished with ${found.length} state${found.length > 1 ? "s" : ""}. ${acc.length ? `${acc.map(show).join(" and ")} accept${acc.length > 1 ? "" : "s"}, because ${acc.length > 1 ? "they contain" : "it contains"} an accepting NFA state.` : "None of them accepts."}`);
       return steps;
     },
   };
