@@ -1,4 +1,12 @@
 /* Nodes in a row, the new one hanging below its gap. */
+/** Where the arrow from box p to box q starts and ends. Boxes are w wide and 44 tall. */
+LinkedList.arrow = (p, q, w, skips) => {
+  if (q.y > p.y) return { x1: p.x + w - 12, y1: p.y + 46, x2: q.x + 12, y2: q.y - 3 };
+  if (q.y < p.y) return { x1: p.x + w, y1: p.y + 22, x2: q.x + 14, y2: q.y + 47 };
+  const y = skips ? 6 : 22; // an arrow over other boxes leaves near the top
+  return { x1: p.x + w, y1: p.y + y, x2: q.x - 3, y2: q.y + y };
+};
+
 LinkedList.view = (s) => {
   const w = 74;
   const U = 112;
@@ -48,28 +56,23 @@ LinkedList.view = (s) => {
       h: 44,
       t: n.v,
       cls: on ? "" : "loose",
-      tone: n.id === s.curr ? "active" : n.id === s.fresh ? "done" : on ? "" : "mute",
+      tone: Draw.tone({ active: n.id === s.curr, done: n.id === s.fresh, mute: !on }),
       tag: n.id === s.curr ? "curr" : undefined,
     });
-    const tone = hot ? (s.loop ? "error" : "active") : s.loop && n.id === s.fresh ? "error" : "";
+    const tone = Draw.tone({ error: s.loop && (hot || n.id === s.fresh), active: hot });
     if (n.next === null)
       g += Draw.text({ k: "none" + n.id, x: p.x + w + 8, y: p.y + 22, t: "None", cls: "dim small" });
     else if (n.next === n.id)
-      e += `<g data-k="e${n.id}" class="edge t-error"><path class="wire" d="M${p.x + w} ${p.y + 14}h26v62h${
-        -w - 0
-      }v-26"/><path class="head" d="M${p.x + 26} ${p.y + 46}l-5 10h10z"/></g>`;
+      e += `<g data-k="e${n.id}" class="edge t-error"><path class="wire" d="M${p.x + w} ${
+        p.y + 14
+      }h26v62h${-w}v-26"/><path class="head" d="M${p.x + 26} ${p.y + 46}l-5 10h10z"/></g>`;
     else {
       const q = at(n.next);
-      const down = q.y > p.y;
-      const up = q.y < p.y;
-      const skip = !down && !up && q.x - p.x > U * 1.6;
+      const skips = q.y === p.y && q.x - p.x > U * 1.6;
       e += Draw.edge({
         k: "e" + n.id,
-        x1: down ? p.x + w - 12 : p.x + w,
-        y1: down ? p.y + 46 : skip ? p.y + 6 : p.y + 22,
-        x2: down ? q.x + 12 : up ? q.x + 14 : q.x - 3,
-        y2: down ? q.y - 3 : up ? q.y + 47 : skip ? q.y + 6 : q.y + 22,
-        bend: skip ? -40 : 0,
+        ...LinkedList.arrow(p, q, w, skips),
+        bend: skips ? -40 : 0,
         arrow: true,
         tone: on || n.id === s.fresh ? tone : "mute",
       });
