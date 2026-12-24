@@ -19,8 +19,17 @@
 <main>
 <h1>Overfitting</h1>
 <p class="question">Why can a perfect fit be a bad model?</p>
-<p class="idea">A curve with enough freedom can pass through every point, noise included. Then it does worse on points it has not seen.</p>
+<p class="idea">A student who memorizes the answers of an old test gets 100% on it, and then fails the real one. A curve that goes through every point has the same problem.</p>
+<details class="words">
+<summary>New words on this page: training points, validation points, degree</summary>
+<dl>
+<dt>training points</dt><dd>The points the curve is allowed to see.</dd>
+<dt>validation points</dt><dd>Points kept hidden, to test the curve fairly.</dd>
+<dt>degree</dt><dd>How bendy the curve is allowed to be.</dd>
+</dl>
+</details>
 <div data-viz="Overfitting"></div>
+<p><a href="quiz.html?topic=overfitting">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>Training error always falls as the model gets more flexible. Validation error falls and then rises, and its lowest point is the one you want.</p>
@@ -39,7 +48,10 @@
 <span>Next: <a href="backprop.html">Backpropagation</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc311/overfitting">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

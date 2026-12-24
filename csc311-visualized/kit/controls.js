@@ -83,18 +83,22 @@ const Controls = (() => {
       ...more,
     });
 
-  const typed = (player, spec, field) => {
+  const typed = (player, topic, spec, field) => {
     const input = textBox(field.label, spec.size || 9);
+    const wanted = (raw) => ({ ...raw, [field.name]: input.value });
     let typing = false; // one Undo takes back everything typed in one visit
-    input.addEventListener("focus", () => (typing = false));
-    input.addEventListener("input", () => {
+    let complaint = null;
+    const run = () => {
       if (!typing) player.remember();
       typing = true;
-      player.change(
-        { then: spec.then || "end", do: (raw) => ({ ...raw, [field.name]: input.value }) },
-        {},
-        { remembered: true }
-      );
+      player.change({ then: spec.then || "end", do: wanted }, {}, { remembered: true });
+    };
+    input.addEventListener("focus", () => (typing = false));
+    input.addEventListener("input", () => {
+      clearTimeout(complaint);
+      // "5 +" is on its way to "5 + 4", so wait a moment before calling it a mistake.
+      if (topic.parseInput(wanted(player.raw)).ok) run();
+      else complaint = setTimeout(run, 1200);
     });
     player.onInput((raw) => {
       if (document.activeElement !== input) input.value = raw[field.name];
@@ -137,7 +141,7 @@ const Controls = (() => {
       add(picker(player, spec, fieldOf(spec)), spec, fieldOf(spec));
     for (const spec of live.slides || []) add(slider(player, spec), spec, fieldOf(spec));
     for (const spec of (live.types || []).map(asSpec))
-      add(typed(player, spec, fieldOf(spec)), spec, fieldOf(spec));
+      add(typed(player, topic, spec, fieldOf(spec)), spec, fieldOf(spec));
 
     let pressFirst = () => {};
     if (live.buttons) {
@@ -165,7 +169,7 @@ const Controls = (() => {
       [...(live.picks || []), ...(live.types || []), ...(live.slides || [])].map((spec) => asSpec(spec).field)
     );
 
-  /** The form behind "Edit input": everything the row of controls does not cover. */
+  /** The form behind "Type your own": everything the row of controls does not cover. */
   const ownInput = (player, topic) => {
     const skip = covered(topic.live);
     const fields = (topic.fields || []).filter((field) => !skip.has(field.name));
@@ -187,7 +191,7 @@ const Controls = (() => {
         field,
         element: make(
           "p",
-          {},
+          { hidden: !!field.when },
           make("label", { for: id }, field.label),
           input,
           field.hint ? make("small", { id: `${id}-hint` }, field.hint) : null
@@ -204,9 +208,13 @@ const Controls = (() => {
       event.preventDefault();
       player.change({ then: "start", do: (raw) => ({ ...raw, ...values(), open: "" }) });
     };
+    const asksForOwn = () =>
+      rows.some(({ field, element }) => field.when?.includes("own") && !element.hidden);
     player.onInput((raw) => {
       for (const [name, input] of Object.entries(inputs)) input.value = raw[name] ?? "";
+      const hadOwn = asksForOwn();
       showRows();
+      if (!hadOwn && asksForOwn()) open(true); // whoever picks "Your own" needs the place to type it
     });
     const form = make(
       "form",
@@ -214,11 +222,12 @@ const Controls = (() => {
       ...rows.map((row) => row.element),
       make("button", {}, "Run")
     );
-    const toggle = make("button", { type: "button", "aria-expanded": "false" }, "Edit input");
-    toggle.addEventListener("click", () => {
-      form.hidden = !form.hidden;
-      toggle.setAttribute("aria-expanded", String(!form.hidden));
-    });
+    const toggle = make("button", { type: "button", "aria-expanded": "false" }, "Type your own");
+    const open = (isOpen) => {
+      form.hidden = !isOpen;
+      toggle.setAttribute("aria-expanded", String(isOpen));
+    };
+    toggle.addEventListener("click", () => open(form.hidden));
     return { form, toggle };
   };
 

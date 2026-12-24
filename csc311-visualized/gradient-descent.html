@@ -19,8 +19,17 @@
 <main>
 <h1>Gradient descent</h1>
 <p class="question">Why does the learning rate make or break training?</p>
-<p class="idea">Imagine walking downhill in fog. You cannot see the bottom, but you can feel which way is down, so take a step and check again.</p>
+<p class="idea">You are on a hill in thick fog and want to reach the bottom. Feel which way is down, take a step, and feel again. If your steps are too big, you jump right over the valley.</p>
+<details class="words">
+<summary>New words on this page: loss, gradient, learning rate</summary>
+<dl>
+<dt>loss</dt><dd>How wrong the model is. Lower is better.</dd>
+<dt>gradient</dt><dd>The direction that goes uphill fastest, so you step the other way.</dd>
+<dt>learning rate</dt><dd>How big your steps are.</dd>
+</dl>
+</details>
 <div data-viz="GradientDescent"></div>
+<p><a href="quiz.html?topic=gradient-descent">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>Update w and b together, using gradients from the same old values. If the steps are too big, each one overshoots further than the last.</p>
@@ -41,7 +50,10 @@
 <span>Next: <a href="overfitting.html">Overfitting</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc311/gradient-descent">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

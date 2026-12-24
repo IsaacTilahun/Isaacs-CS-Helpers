@@ -19,8 +19,17 @@
 <main>
 <h1>k-means</h1>
 <p class="question">Can k-means finish with the wrong clusters?</p>
-<p class="idea">Find groups in data without any labels. Give each point to its nearest centre, move each centre to the middle of its points, and repeat.</p>
+<p class="idea">Put a few ice cream trucks in a city. Everyone walks to the nearest truck, then each truck moves to the middle of its customers. Repeat until no truck moves.</p>
+<details class="words">
+<summary>New words on this page: centre, cluster, cost</summary>
+<dl>
+<dt>centre</dt><dd>The middle of one group: the truck.</dd>
+<dt>cluster</dt><dd>All the points that belong to one centre.</dd>
+<dt>cost</dt><dd>How far everyone walks, with each distance squared.</dd>
+</dl>
+</details>
 <div data-viz="KMeans"></div>
+<p><a href="quiz.html?topic=k-means">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>When the centres stop moving, the answer is only locally best. Run it from several starts and keep the lowest cost.</p>
@@ -41,7 +50,10 @@
 <span>Next: <a href="pca.html">Principal component analysis</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc311/k-means">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

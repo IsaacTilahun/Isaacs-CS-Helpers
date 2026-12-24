@@ -330,7 +330,7 @@ const Player = (() => {
         make(
           "div",
           { class: "drawing" },
-          live.tip ? make("p", { class: "tip" }, live.tip) : null,
+          make("p", { class: "tip" }, `Press Next to go one step at a time. ${live.tip || ""}`),
           stage,
           key
         ),

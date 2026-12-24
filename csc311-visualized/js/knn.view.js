@@ -10,13 +10,13 @@ Knn.view = (s) => {
     S - 2 * P
   }"/></clipPath>`;
   if (s.map) {
-    const N = 50;
+    const N = s.points.length > 40 ? 34 : 50;
     const q = 10 / N;
     let d = "";
     for (let r = 0; r < N; r++) {
       let from = null;
       for (let c = 0; c <= N; c++) {
-        const on = c < N && Knn.classify((c + 0.5) * q, (r + 0.5) * q, s.k);
+        const on = c < N && Knn.classify(s.points, (c + 0.5) * q, (r + 0.5) * q, s.k);
         if (on && from === null) from = c;
         if (!on && from !== null) {
           d += `M${n(X(from * q))} ${n(Y(r * q))}H${n(X(c * q))}V${n(Y((r + 1) * q))}H${n(X(from * q))}Z`;
@@ -37,10 +37,10 @@ Knn.view = (s) => {
   const inside = s.shown.map((p) => p.i);
   if (s.shown.length <= 9)
     for (const p of s.shown) {
-      const [a, b] = Knn.POINTS[p.i];
+      const [a, b] = s.points[p.i];
       g += Draw.edge({ k: "l" + p.i, x1: X(s.x), y1: Y(s.y), x2: X(a), y2: Y(b), r2: 8 });
     }
-  Knn.POINTS.forEach(([a, b, c], i) => {
+  s.points.forEach(([a, b, c], i) => {
     const on = inside.includes(i);
     const look = `fill="${on ? "var(--active)" : "var(--page)"}" stroke="${
       on ? "var(--active)" : "var(--ink)"

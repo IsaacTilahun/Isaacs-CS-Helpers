@@ -19,8 +19,17 @@
 <main>
 <h1>Decision trees</h1>
 <p class="question">Which question should the tree ask first?</p>
-<p class="idea">Ask yes or no questions, one at a time, until everyone left has the same label. The algorithm looks for the question that sorts them best.</p>
+<p class="idea">It is the game of twenty questions. A good first question splits the possibilities so well that you are nearly done. The computer tries them all and keeps the best.</p>
+<details class="words">
+<summary>New words on this page: split, entropy, leaf</summary>
+<dl>
+<dt>split</dt><dd>A yes or no question that divides the points into two groups.</dd>
+<dt>entropy</dt><dd>How mixed a group is. 0 means everyone has the same label.</dd>
+<dt>leaf</dt><dd>The end of the questions, where you give an answer.</dd>
+</dl>
+</details>
 <div data-viz="DecisionTree"></div>
+<p><a href="quiz.html?topic=decision-tree">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>Ask the question that leaves the least uncertainty behind. Greedy choices like this work well, but they do not promise the smallest tree.</p>
@@ -39,7 +48,10 @@
 <span>Next: <a href="gradient-descent.html">Gradient descent</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc311/decision-tree">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

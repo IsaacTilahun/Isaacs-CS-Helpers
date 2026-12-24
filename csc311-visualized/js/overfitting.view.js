@@ -17,7 +17,11 @@ Overfitting.view = (s) => {
     }
     g += `<path data-k="fit" clip-path="url(#fit-box)" d="${d}" fill="none" stroke="var(--strong)" stroke-width="3"/>`;
   }
-  for (const [x, y] of s.train) g += `<circle cx="${n(X(x))}" cy="${n(Y(y))}" r="5.5" fill="var(--ink)"/>`;
+  s.train.forEach(([x, y], i) => {
+    const own = i - (s.train.length - s.own); // your own points come last, and can be removed
+    const key = own >= 0 ? ` data-k="own${own}"` : "";
+    g += `<circle${key} cx="${n(X(x))}" cy="${n(Y(y))}" r="${own >= 0 ? 7 : 5.5}" fill="var(--ink)"/>`;
+  });
   for (const [x, y] of s.val)
     g += `<circle cx="${n(X(x))}" cy="${n(
       Y(y)

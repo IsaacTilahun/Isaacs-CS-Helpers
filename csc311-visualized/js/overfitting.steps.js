@@ -15,6 +15,19 @@ const Overfitting = (VISUALIZATIONS.Overfitting = (() => {
       return [x, truth(x) + 0.22 * z];
     });
   };
+  /** Reads lines like "0.2 -1.5". */
+  const readPoints = (text) => {
+    const lines = String(text ?? "")
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
+    if (lines.length > 200) return { error: Parse.over(lines.length, 200, "points") };
+    const points = lines.map((l) => l.split(/[\s,]+/).map(Number));
+    const odd = points.findIndex((p) => p.length !== 2 || !(Math.abs(p[0]) <= 1) || !(Math.abs(p[1]) <= 1.7));
+    return odd < 0
+      ? { points }
+      : { error: `"${lines[odd].slice(0, 20)}": write across (-1 to 1) and up (-1.7 to 1.7), like 0.2 -1.5` };
+  };
   const cheb = (x, d) => {
     const t = [1, x];
     for (let i = 2; i <= d; i++) t.push(2 * x * t[i - 1] - t[i - 2]);
@@ -65,28 +78,37 @@ const Overfitting = (VISUALIZATIONS.Overfitting = (() => {
         numeric: true,
         hint: "Any number from 1 to 99.",
       },
+      {
+        name: "extra",
+        label: "Points of your own",
+        type: "lines",
+        hint: "On each line: across from -1 to 1, and up from -1.7 to 1.7.",
+      },
     ],
     presets: [
-      { label: "10 points", raw: { n: "10", seed: "7" } },
-      { label: "40 points", raw: { n: "40", seed: "7" } },
-      { label: "10 other points", raw: { n: "10", seed: "3" } },
+      { label: "10 points", raw: { n: "10", seed: "7", extra: "" } },
+      { label: "40 points", raw: { n: "40", seed: "7", extra: "" } },
+      { label: "10 other points", raw: { n: "10", seed: "3", extra: "" } },
+      { label: "One wild point", raw: { n: "10", seed: "7", extra: "0.2 -1.5" } },
     ],
     parseInput(raw) {
       const n = Parse.whole(raw.n, { name: "The number of points", lo: 10, hi: 40 });
       const seed = Parse.whole(raw.seed, { name: "The random number", lo: 1, hi: 99 });
-      return n.error || seed.error
-        ? { ok: false, error: n.error || seed.error }
-        : { ok: true, input: { n: n.value, seed: seed.value } };
+      const extra = readPoints(raw.extra);
+      const error = n.error || seed.error || extra.error;
+      return error
+        ? { ok: false, error }
+        : { ok: true, input: { n: n.value, seed: seed.value, extra: extra.points } };
     },
-    generateSteps({ n, seed }) {
-      const train = sample(n, seed, 0.5);
+    generateSteps({ n, seed, extra = [] }) {
+      const train = [...sample(n, seed, 0.5), ...extra];
       const val = sample(12, seed + 500, 0.3);
       const errors = [];
       let w = null;
       let best = null;
-      const { steps, say } = Track(() => ({ train, val, w, errors, best }));
+      const { steps, say } = Track(() => ({ train, own: extra.length, val, w, errors, best }));
       say(
-        `Fit a curve to the ${n} solid points. The hollow ones are kept aside, to check the curve on points it has never seen.`
+        `Fit a curve to the ${train.length} solid points. The hollow ones are kept aside, to check the curve on points it has never seen.`
       );
       const show = (v) => (v < 0.001 ? "almost 0" : v > 100 ? "over 100" : v.toFixed(3));
       for (let d = 1; d <= 9; d++) {
