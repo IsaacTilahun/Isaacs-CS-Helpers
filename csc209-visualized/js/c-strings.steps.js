@@ -6,15 +6,30 @@ const CStrings = (VISUALIZATIONS.CStrings = (() => {
     strncpy: (n) => [`strncpy(dest, src, ${n});`],
     safe: (n) => [`strncpy(dest, src, ${n});`, `dest[${n - 1}] = '\\0';`],
   };
-  const code = ({ text, size, call }) => [`char src[] = "${text}";`, `char dest[${size}];`, `char name[4] = "${NAME}";`, ...CALLS[call](size), `printf("%s", dest);`];
+  const code = ({ text, size, call }) => [
+    `char src[] = "${text}";`,
+    `char dest[${size}];`,
+    `char name[4] = "${NAME}";`,
+    ...CALLS[call](size),
+    `printf("%s", dest);`,
+  ];
   return {
-    id: "c-strings",
+    colours: { active: "Being copied", done: "Read by printf", error: "Outside dest" },
     codeTitle: "Program",
     pseudocode: code,
     fields: [
-      { name: "text", label: "Text to copy", type: "text", hint: "Up to 11 letters." },
-      { name: "size", label: "Size of dest", type: "text", numeric: true, hint: "3 to 8." },
-      { name: "call", label: "Copy with", type: "select", options: [["strcpy", "strcpy"], ["strncpy", "strncpy"], ["safe", "strncpy, then add the \\0 yourself"]] },
+      { name: "text", label: "Text to copy", type: "text", hint: "Letters and digits." },
+      { name: "size", label: "Size of dest", type: "text", numeric: true, hint: "3 to 64." },
+      {
+        name: "call",
+        label: "Copy with",
+        type: "select",
+        options: [
+          ["strcpy", "strcpy"],
+          ["strncpy", "strncpy"],
+          ["safe", "strncpy, then add the \\0 yourself"],
+        ],
+      },
     ],
     presets: [
       { label: "It fits", raw: { text: "cat", size: "6", call: "strcpy" } },
@@ -24,27 +39,47 @@ const CStrings = (VISUALIZATIONS.CStrings = (() => {
     ],
     parseInput(raw) {
       const text = String(raw.text ?? "").trim();
-      if (!/^[A-Za-z0-9]{1,11}$/.test(text)) return { ok: false, error: "Use 1 to 11 letters or digits." };
-      const n = Parse.whole(raw.size, { name: "The size", lo: 3, hi: 8 });
+      if (!/^[A-Za-z0-9]+$/.test(text))
+        return { ok: false, error: "Use letters and digits, and at least one of them." };
+      if (text.length > 60) return { ok: false, error: Parse.over(text.length, 60, "characters") };
+      const n = Parse.whole(raw.size, { name: "The size", lo: 3, hi: 64 });
       if (n.error) return { ok: false, error: n.error };
-      if (raw.call === "strcpy" && text.length > n.value + 3) return { ok: false, error: `That would write past both arrays. Use at most ${n.value + 3} letters here.` };
       return { ok: true, input: { text, size: n.value, call: raw.call } };
     },
     generateSteps({ text, size, call }) {
       // dest and name are neighbours in one stretch of memory. null is junk.
-      const mem = [...Array(size).fill(null), ...NAME, 0];
-      const src = [...text, 0], hurt = [];
-      let hot = null, from = null, read = [], printed = null;
-      const { steps, say } = Track(() => ({ src, mem, size, hot, from, read, hurt, printed }));
+      const src = [...text, 0];
+      const hurt = [];
+      const own = size + NAME.length + 1;
+      const past = call === "strcpy" ? Math.max(0, src.length - own) : 0; // bytes written beyond both
+      const mem = [...Array(size).fill(null), ...NAME, 0, ...Array(past).fill(null)];
+      let hot = null;
+      let from = null;
+      let read = [];
+      let printed = null;
+      const { steps, say } = Track(() => ({ src, mem, size, own, hot, from, read, hurt, printed }));
       const ch = (c) => (c === 0 ? "\\0" : c);
-      say(`dest has ${size} bytes of junk. "${text}" needs ${src.length}: ${text.length} for the letters and 1 for the \\0 that ends it.`, {}, 1);
+      say(
+        `dest has ${size} bytes of junk. "${text}" needs ${src.length}: ${text.length} for the letters and 1 for the \\0 that ends it.`,
+        {},
+        1
+      );
       const last = call === "strcpy" ? src.length : Math.min(size, src.length);
+      const describeCopy = (i) => {
+        const letter = `'${ch(src[i])}'`;
+        if (i >= own)
+          return `${letter} lands past name as well, in memory that belongs to something else. A real program often crashes here.`;
+        if (i >= size)
+          return `strcpy never checks the size. ${letter} lands outside dest, on top of name[${i - size}].`;
+        return src[i] === 0
+          ? "Copy the \\0. The string in dest now has an end."
+          : `Copy ${letter} into dest[${i}].`;
+      };
       for (let i = 0; i < last; i++) {
         mem[i] = src[i];
         hot = from = i;
-        const out = i >= size;
-        if (out) hurt.push(i);
-        say(out ? `strcpy never checks the size. '${ch(src[i])}' lands outside dest, on top of name[${i - size}].` : src[i] === 0 ? `Copy the \\0. The string in dest now has an end.` : `Copy '${src[i]}' into dest[${i}].`, {}, 4);
+        if (i >= size) hurt.push(i);
+        say(describeCopy(i), {}, 4);
       }
       from = null;
       if (call !== "strcpy") {
@@ -54,12 +89,24 @@ const CStrings = (VISUALIZATIONS.CStrings = (() => {
           if (size > last) say(`strncpy fills the rest of dest with \\0.`, {}, 4);
         } else if (src.length > size) {
           hot = null;
-          say(`strncpy stops after ${size} bytes. It ran out of room before the \\0, so dest has no end.`, {}, 4);
+          say(
+            `strncpy stops after ${size} bytes. It ran out of room before the \\0, so dest has no end.`,
+            {},
+            4
+          );
         }
         if (call === "safe") {
           mem[size - 1] = 0;
           hot = size - 1;
-          say(`Put a \\0 in the last place yourself. ${src.length > size ? "The text is cut short, but it is a proper string." : "It was already there, and that is fine."}`, {}, 5);
+          say(
+            `Put a \\0 in the last place yourself. ${
+              src.length > size
+                ? "The text is cut short, but it is a proper string."
+                : "It was already there, and that is fine."
+            }`,
+            {},
+            5
+          );
         }
       }
       hot = null;
@@ -68,10 +115,23 @@ const CStrings = (VISUALIZATIONS.CStrings = (() => {
       read = mem.slice(0, end + 1).map((_, i) => i);
       printed = mem.slice(0, end).join("");
       const over = end >= size;
-      say(over && !hurt.length ? `printf reads until it meets a \\0. The first one is in name, so it prints "${printed}".` : `printf reads until it meets a \\0, and prints "${printed}".`, { over: over && !hurt.length }, line);
+      say(
+        over && !hurt.length
+          ? `printf reads until it meets a \\0. The first one is in name, so it prints "${printed}".`
+          : `printf reads until it meets a \\0, and prints "${printed}".`,
+        { over: over && !hurt.length },
+        line
+      );
       if (hurt.length) {
-        const rest = mem.slice(size), stop = rest.indexOf(0);
-        say(`dest looks fine, but nobody touched name on purpose and it now holds "${rest.slice(0, stop).join("")}".`, { name: true }, line);
+        const rest = mem.slice(size);
+        const stop = rest.indexOf(0);
+        say(
+          `dest looks fine, but nobody touched name on purpose and it now holds "${rest
+            .slice(0, stop)
+            .join("")}".`,
+          { name: true },
+          line
+        );
       }
       return steps;
     },

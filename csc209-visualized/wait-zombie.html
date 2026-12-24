@@ -1,45 +1,50 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="--hue: 125">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>exit, wait and zombies, CSC209</title>
-<meta name="description" content="exit, wait and zombies: What is left of a process after it exits? A step-by-step diagram for CSC209.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke-width='2' stroke='oklch(0.6 0.17 125)'%3E%3Cpath d='M10 7v3M4 13v-3h12v3M2 13h5v5H2zM13 13h5v5h-5z'/%3E%3Cpath fill='oklch(0.6 0.17 125)' d='M7 2h6v5H7z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital@1&amp;display=swap">
+<title>exit, wait and zombies - CSC209</title>
+<meta name="description" content="What is left of a process after it exits? A step-by-step diagram for CSC209 Software Tools and Systems Programming.">
+<meta property="og:title" content="exit, wait and zombies - CSC209">
+<meta property="og:description" content="What is left of a process after it exits? A step-by-step diagram for CSC209 Software Tools and Systems Programming.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' fill='hsl(125 65%25 40%25)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="kit/site.css">
-<link rel="stylesheet" href="course.css">
-<script src="js/course.js"></script>
-<script src="kit/site.js"></script>
+<script src="kit/theme.js"></script>
 </head>
-<body data-page="wait-zombie">
-<header class="masthead"></header>
+<body>
+<header>
+<a href="https://isaactilahun.github.io/cs-visualized/">Isaac's CS Course Helpers</a> / <a href="index.html">CSC209 Software Tools and Systems Programming</a>
+<button type="button" class="theme">Dark</button>
+</header>
 <main>
-<div class="title">
-<div>
 <h1>exit, wait and zombies</h1>
-<p class="lead">What is left of a process after it exits?</p>
-</div>
-<dl class="formal">
-<div><dt>Zombie</dt><dd><math displaystyle="true"><mrow><mi mathvariant="normal">exited</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>∧</mo><mo>¬</mo><mi mathvariant="normal">waited</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow></math></dd></div>
-</dl>
-</div>
+<p class="question">What is left of a process after it exits?</p>
+<p class="idea">When a process ends, its exit code has to wait somewhere until the parent asks for it. Until then the finished child is called a zombie.</p>
 <div data-viz="WaitZombie"></div>
-<div class="after">
-<p class="remember"><b>Remember.</b> A finished child stays behind as a zombie until its parent calls <code>wait</code>. If the parent ends first, the child is adopted and cleaned up.</p>
-<section>
-<h2>Assumptions</h2>
-<ul class="notes">
+<section class="about">
+<h2>Remember</h2>
+<p>A finished child stays behind as a zombie until its parent calls <code>wait</code>. If the parent ends first, the child is adopted and cleaned up.</p>
+<h2>In symbols</h2>
+<dl>
+<dt>Zombie</dt><dd><math displaystyle="true"><mrow><mi mathvariant="normal">exited</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>∧</mo><mo>¬</mo><mi mathvariant="normal">waited</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow></math></dd>
+</dl>
+<h2>What this page assumes</h2>
+<ul>
 <li>The scheduler chooses who runs next. Each example shows one possible order.</li>
 </ul>
 </section>
-</div>
+<nav class="turn" aria-label="Topics">
+<span>Previous: <a href="makefile.html">Make</a></span>
+<span>Next: <a href="fork-pipe.html">fork and pipe</a></span>
+</nav>
 </main>
-<footer class="foot"></footer>
+<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
+<script src="kit/dom.js"></script>
+<script src="kit/share.js"></script>
+<script src="kit/controls.js"></script>
+<script src="kit/pointer.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/wait-zombie.steps.js"></script>
 <script src="js/wait-zombie.view.js"></script>
