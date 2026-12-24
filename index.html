@@ -3,44 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CS Visualized</title>
-<meta name="description" content="One small site per computer science course, made of step-by-step diagrams.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.52 0.1 255)'/%3E%3C/svg%3E">
+<title>Isaac's CS Course Helpers</title>
+<meta name="description" content="Interactive, step-by-step visualizations for ten University of Toronto computer science courses.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke-width='2' stroke='oklch(0.6 0 0)'%3E%3Cpath d='M10 7v3M4 13v-3h12v3M2 13h5v5H2zM13 13h5v5h-5z'/%3E%3Cpath fill='oklch(0.6 0 0)' d='M7 2h6v5H7z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital@1&amp;display=swap">
 <link rel="stylesheet" href="csc148-visualized/kit/site.css">
-<style>
-:root { --hue: 255; }
-main { max-width: 1040px; margin-inline: auto; padding: 56px 24px 24px; }
-h1 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); }
-.list { list-style: none; margin-top: 32px; border-top: 1px solid var(--line); }
-.list li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4px 32px; padding: 14px 0; border-bottom: 1px solid light-dark(oklch(0.86 0.018 255), oklch(0.33 0.026 255)); }
-.list a { font: 600 1.25rem / 1.3 var(--maths); color: var(--ink); text-decoration: none; }
-.list a:hover { text-decoration: underline; }
-.list b { color: light-dark(oklch(0.47 0.16 var(--hue)), oklch(0.81 0.125 var(--hue))); margin-right: 0.3em; }
-.list p { color: light-dark(oklch(0.48 0.03 255), oklch(0.73 0.025 255)); }
-.foot { max-width: 1040px; margin-inline: auto; }
-@media (max-width: 640px) { main { padding: 32px 16px 16px; } .list li { grid-template-columns: minmax(0, 1fr); } }
-</style>
+<link rel="stylesheet" href="home.css">
 <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
 </head>
 <body>
 <main>
-<h1>Computer science, step by step</h1>
-<ul class="list">
-<li style="--hue: 255"><a href="csc148-visualized/index.html"><b>CSC148</b> <span>Introduction to Computer Science</span></a><p>Variables and objects, Stacks and queues, Linked lists, Recursion, Tree traversals, Binary search trees, Mergesort and quicksort</p></li>
-<li style="--hue: 305"><a href="csc207-visualized/index.html"><b>CSC207</b> <span>Software Design</span></a><p>Git branches and merging, Which method runs?, Exceptions, Observer pattern, Decorator pattern, Clean Architecture, Regular expressions</p></li>
-<li style="--hue: 125"><a href="csc209-visualized/index.html"><b>CSC209</b> <span>Software Tools and Systems Programming</span></a><p>Pointers and memory, Strings in C, Make, exit, wait and zombies, fork and pipe, Signals, select</p></li>
-<li style="--hue: 345"><a href="csc236-visualized/index.html"><b>CSC236</b> <span>Introduction to the Theory of Computation</span></a><p>Induction, Loop invariants, Recursion trees, Finite automata, From NFA to DFA, The pumping lemma</p></li>
-<li style="--hue: 50"><a href="csc258-visualized/index.html"><b>CSC258</b> <span>Computer Organization</span></a><p>Two's complement, Karnaugh maps, Gates to adder, Latches and flip-flops, Finite state machines, Single-cycle datapath, Functions and the stack</p></li>
-<li style="--hue: 155"><a href="csc263-visualized/index.html"><b>CSC263</b> <span>Data Structures and Analysis</span></a><p>Heaps, AVL trees, Hash tables, Growing an array, BFS and DFS, Disjoint sets, Minimum spanning trees</p></li>
-<li style="--hue: 280"><a href="csc311-visualized/index.html"><b>CSC311</b> <span>Introduction to Machine Learning</span></a><p>k-nearest neighbours, Decision trees, Gradient descent, Overfitting, Backpropagation, k-means, Principal component analysis</p></li>
-<li style="--hue: 195"><a href="csc343-visualized/index.html"><b>CSC343</b> <span>Introduction to Databases</span></a><p>Relational algebra, Joins, GROUP BY and HAVING, Subqueries, Foreign keys, BCNF decomposition</p></li>
-<li style="--hue: 230"><a href="csc369-visualized/index.html"><b>CSC369</b> <span>Operating Systems</span></a><p>CPU scheduling, Page table walk, Page replacement, Race conditions and locks, Producer and consumer, Deadlock, Inodes and file blocks, Crashes and journaling</p></li>
-<li style="--hue: 85"><a href="csc373-visualized/index.html"><b>CSC373</b> <span>Algorithm Design, Analysis and Complexity</span></a><p>Counting inversions, Interval scheduling, Huffman codes, Dynamic programming, Max flow, Linear programming, Reductions, Approximating vertex cover</p></li>
+<header>
+<svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 7v3M4 13v-3h12v3"/><path class="root" d="M7 1h6v6H7z"/><path d="M1.5 13h5v5h-5zM13.5 13h5v5h-5z"/></svg>
+<h1>Isaac's CS Course Helpers</h1>
+<button type="button" class="theme"></button>
+<p>Run the algorithm yourself. Pick a course.</p>
+</header>
+<ul class="boxes">
+<li class="tile" style="--hue: 255">
+<h2><a href="csc148-visualized/index.html"><b>CSC148</b><span>Introduction to Computer Science</span></a></h2>
+<div class="fold"><ul>
+<li style="--i: 0"><a href="csc148-visualized/memory-model.html">Variables and objects</a></li>
+<li style="--i: 1"><a href="csc148-visualized/stacks-queues.html">Stacks and queues</a></li>
+<li style="--i: 2"><a href="csc148-visualized/linked-list.html">Linked lists</a></li>
+<li style="--i: 3"><a href="csc148-visualized/recursion.html">Recursion</a></li>
+<li style="--i: 4"><a href="csc148-visualized/tree-traversal.html">Tree traversals</a></li>
+<li style="--i: 5"><a href="csc148-visualized/bst.html">Binary search trees</a></li>
+<li style="--i: 6"><a href="csc148-visualized/recursive-sorting.html">Mergesort and quicksort</a></li>
+</ul></div>
+</li>
+<li class="tile" style="--hue: 305">
+<h2><a href="csc207-visualized/index.html"><b>CSC207</b><span>Software Design</span></a></h2>
+<div class="fold"><ul>
+<li style="--i: 0"><a href="csc207-visualized/git-branches.html">Git branches and merging</a></li>
+<li style="--i: 1"><a href="csc207-visualized/dynamic-dispatch.html">Which method runs?</a></li>
+<li style="--i: 2"><a href="csc207-visualized/exceptions.html">Exceptions</a></li>
+<li style="--i: 3"><a href="csc207-visualized/observer.html">Observer pattern</a></li>
+<li style="--i: 4"><a href="csc207-visualized/decorator.html">Decorator pattern</a></li>
+<li style="--i: 5"><a href="csc207-visualized/clean-architecture.html">Clean Architecture</a></li>
+<li style="--i: 6"><a href="csc207-visualized/regex.html">Regular expressions</a></li>
+</ul></div>
+</li>
+<li class="tile" style="--hue: 125">
+<h2><a href="csc209-visualized/index.html"><b>CSC209</b><span>Software Tools and Systems Programming</span></a></h2>
+<div class="fold"><ul>
+<li style="--i: 0"><a href="csc209-visualized/pointers.html">Pointers and memory</a></li>
+<li style="--i: 1"><a href="csc209-visualized/c-strings.html">Strings in C</a></li>
+<li style="--i: 2"><a href="csc209-visualized/makefile.html">Make</a></li>
+<li style="--i: 3"><a href="csc209-visualized/wait-zombie.html">exit, wait and zombies</a></li>
+<li style="--i: 4"><a href="csc209-visualized/fork-pipe.html">fork and pipe</a></li>
+<li style="--i: 5"><a href="csc209-visualized/signals.html">Signals</a></li>
+<li style="--i: 6"><a href="csc209-visualized/select.html">select</a></li>
+</ul></div>
+</li>
+<li class="tile" style="--hue: 345">
+<h2><a href="csc236-visualized/index.html"><b>CSC236</b><span>Introduction to the Theory of Computation</span></a></h2>
+<div class="fold"><ul>
+<li style="--i: 0"><a href="csc236-visualized/induction.html">Induction</a></li>
+<li style="--i: 1"><a href="csc236-visualized/loop-invariant.html">Loop invariants</a></li>
+<li style="--i: 2"><a href="csc236-visualized/recursion-tree.html">Recursion trees</a></li>
+<li style="--i: 3"><a href="csc236-visualized/automata.html">Finite automata</a></li>
+<li style="--i: 4"><a href="csc236-visualized/subset-construction.html">From NFA to DFA</a></li>
+<li style="--i: 5"><a href="csc236-visualized/pumping-lemma.html">The pumping lemma</a></li>
+</ul></div>
+</li>
+<li class="tile" style="--hue: 50">
+<h2><a href="csc258-visualized/index.html"><b>CSC258</b><span>Computer Organization</span></a></h2>
+<div class="fold"><ul>
+<li style="--i: 0"><a href="csc258-visualized/twos-complement.html">Two's complement</a></li>
+<li style="--i: 1"><a href="csc258-visualized/k-map.html">Karnaugh maps</a></li>
+<li style="--i: 2"><a href="csc258-visualized/adder.html">Gates to adder</a></li>
+<li style="--i: 3"><a href="csc258-visualized/flip-flop.html">Latches and flip-flops</a></li>
+<li style="--i: 4"><a href="csc258-visualized/fsm.html">Finite state machines</a></li>
+<li style="--i: 5"><a href="csc258-visualized/datapath.html">Single-cycle datapath</a></li>
+<li style="--i: 6"><a href="csc258-visualized/call-stack.html">Functions and the stack</a></li>
+</ul></div>
+</li>
+<li class="tile" style="--hue: 155">
+<h2><a href="csc263-visualized/index.html"><b>CSC263</b><span>Data Structures and Analysis</span></a></h2>
+<div class="fold"><ul>
+<li style="--i: 0"><a href="csc263-visualized/heap.html">Heaps</a></li>
+<li style="--i: 1"><a href="csc263-visualized/avl-tree.html">AVL trees</a></li>
+<li style="--i: 2"><a href="csc263-visualized/hash-table.html">Hash tables</a></li>
+<li style="--i: 3"><a href="csc263-visualized/dynamic-array.html">Growing an array</a></li>
+<li style="--i: 4"><a href="csc263-visualized/graph-search.html">BFS and DFS</a></li>
+<li style="--i: 5"><a href="csc263-visualized/union-find.html">Disjoint sets</a></li>
+<li style="--i: 6"><a href="csc263-visualized/mst.html">Minimum spanning trees</a></li>
+</ul></div>
+</li>
+<li class="tile" style="--hue: 280">
+<h2><a href="csc311-visualized/index.html"><b>CSC311</b><span>Introduction to Machine Learning</span></a></h2>
+<div class="fold"><ul>
+<li style="--i: 0"><a href="csc311-visualized/knn.html">k-nearest neighbours</a></li>
+<li style="--i: 1"><a href="csc311-visualized/decision-tree.html">Decision trees</a></li>
+<li style="--i: 2"><a href="csc311-visualized/gradient-descent.html">Gradient descent</a></li>
+<li style="--i: 3"><a href="csc311-visualized/overfitting.html">Overfitting</a></li>
+<li style="--i: 4"><a href="csc311-visualized/backprop.html">Backpropagation</a></li>
+<li style="--i: 5"><a href="csc311-visualized/k-means.html">k-means</a></li>
+<li style="--i: 6"><a href="csc311-visualized/pca.html">Principal component analysis</a></li>
+</ul></div>
+</li>
+<li class="tile" style="--hue: 195">
+<h2><a href="csc343-visualized/index.html"><b>CSC343</b><span>Introduction to Databases</span></a></h2>
+<div class="fold"><ul>
+<li style="--i: 0"><a href="csc343-visualized/relational-algebra.html">Relational algebra</a></li>
+<li style="--i: 1"><a href="csc343-visualized/joins.html">Joins</a></li>
+<li style="--i: 2"><a href="csc343-visualized/group-by.html">GROUP BY and HAVING</a></li>
+<li style="--i: 3"><a href="csc343-visualized/subqueries.html">Subqueries</a></li>
+<li style="--i: 4"><a href="csc343-visualized/foreign-keys.html">Foreign keys</a></li>
+<li style="--i: 5"><a href="csc343-visualized/bcnf.html">BCNF decomposition</a></li>
+</ul></div>
+</li>
+<li class="tile" style="--hue: 230">
+<h2><a href="csc369-visualized/index.html"><b>CSC369</b><span>Operating Systems</span></a></h2>
+<div class="fold"><ul>
+<li style="--i: 0"><a href="csc369-visualized/cpu-scheduling.html">CPU scheduling</a></li>
+<li style="--i: 1"><a href="csc369-visualized/page-table.html">Page table walk</a></li>
+<li style="--i: 2"><a href="csc369-visualized/page-replacement.html">Page replacement</a></li>
+<li style="--i: 3"><a href="csc369-visualized/race-condition.html">Race conditions and locks</a></li>
+<li style="--i: 4"><a href="csc369-visualized/bounded-buffer.html">Producer and consumer</a></li>
+<li style="--i: 5"><a href="csc369-visualized/deadlock.html">Deadlock</a></li>
+<li style="--i: 6"><a href="csc369-visualized/inodes.html">Inodes and file blocks</a></li>
+<li style="--i: 7"><a href="csc369-visualized/journaling.html">Crashes and journaling</a></li>
+</ul></div>
+</li>
+<li class="tile" style="--hue: 85">
+<h2><a href="csc373-visualized/index.html"><b>CSC373</b><span>Algorithm Design, Analysis and Complexity</span></a></h2>
+<div class="fold"><ul>
+<li style="--i: 0"><a href="csc373-visualized/counting-inversions.html">Counting inversions</a></li>
+<li style="--i: 1"><a href="csc373-visualized/interval-scheduling.html">Interval scheduling</a></li>
+<li style="--i: 2"><a href="csc373-visualized/huffman.html">Huffman codes</a></li>
+<li style="--i: 3"><a href="csc373-visualized/dynamic-programming.html">Dynamic programming</a></li>
+<li style="--i: 4"><a href="csc373-visualized/max-flow.html">Max flow</a></li>
+<li style="--i: 5"><a href="csc373-visualized/linear-programming.html">Linear programming</a></li>
+<li style="--i: 6"><a href="csc373-visualized/reduction.html">Reductions</a></li>
+<li style="--i: 7"><a href="csc373-visualized/vertex-cover.html">Approximating vertex cover</a></li>
+</ul></div>
+</li>
 </ul>
 </main>
 <footer class="foot"><p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p></footer>
+<script src="home.js"></script>
 </body>
 </html>

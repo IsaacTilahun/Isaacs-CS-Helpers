@@ -18,9 +18,9 @@ const ForeignKeys = (VISUALIZATIONS.ForeignKeys = (() => {
       { label: "Blocked further down", raw: { del: "1", book: "cascade", review: "restrict" } },
       { label: "Nothing points here", raw: { del: "3", book: "restrict", review: "restrict" } },
     ],
-    parseInput: (raw) => (RULES[raw.book] && RULES[raw.review] && /^[123]$/.test(raw.del) ? { ok: true, input: { del: +raw.del, book: raw.book, review: raw.review } } : { ok: false, error: "Pick an author and two rules." }),
-    generateSteps({ del, book, review }) {
-      const db = structuredClone(DATA);
+    parseInput: (raw) => (raw.db && !raw.db.author.some((a) => a[0] === +raw.del) ? { ok: false, error: `Author ${raw.del} is already deleted. Press Undo or pick an example.` } : RULES[raw.book] && RULES[raw.review] && /^[123]$/.test(raw.del) ? { ok: true, input: { del: +raw.del, book: raw.book, review: raw.review, db: raw.db || DATA } } : { ok: false, error: "Pick an author and two rules." }),
+    generateSteps({ del, book, review, db: before = DATA }) {
+      const db = structuredClone(before);
       const rule = { book, review };
       const marks = {}; // "table:id" -> tone
       let undone = false;
@@ -53,7 +53,7 @@ const ForeignKeys = (VISUALIZATIONS.ForeignKeys = (() => {
       };
       const ok = remove("author", [del]);
       if (!ok) {
-        db.author = structuredClone(DATA.author); db.book = structuredClone(DATA.book); db.review = structuredClone(DATA.review);
+        Object.assign(db, structuredClone(before));
         undone = true;
       } else for (const k in marks) if (marks[k] !== "done") delete marks[k];
       say(ok ? "Done. Every foreign key still points at a row that exists, or is NULL." : "The database refuses. The whole delete is undone, and nothing changed.");

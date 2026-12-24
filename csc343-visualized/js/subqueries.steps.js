@@ -16,16 +16,18 @@ const Subqueries = (VISUALIZATIONS.Subqueries = (() => {
     codeTitle: "Query",
     pseudocode: ({ query }) => QUERIES[query].sql,
     fields: [{ name: "query", label: "Query", type: "select", options: Object.entries(QUERIES).map(([k, q]) => [k, q.label]) }],
-    presets: Object.entries(QUERIES).map(([k, q]) => ({ label: q.label, raw: { query: k } })),
-    parseInput: (raw) => (QUERIES[raw.query] ? { ok: true, input: { query: raw.query } } : { ok: false, error: "Pick one of the queries." }),
-    generateSteps({ query }) {
+    presets: Object.entries(QUERIES).map(([k, q]) => ({ label: q.label, raw: { query: k, gone: "" } })),
+    parseInput: (raw) => (QUERIES[raw.query] ? { ok: true, input: { query: raw.query, gone: Live.words(raw.gone).map(Number) } } : { ok: false, error: "Pick one of the queries." }),
+    generateSteps({ query, gone = [] }) {
       const grades = query === "once" || query === "each";
-      const inner = query === "notin" ? [...TOOK.filter(([s]) => s !== "Di"), [null, "263", 55]] : TOOK;
-      const outer = grades ? TOOK.map((r) => [...r]) : STUDENTS.map((s) => [s]);
+      const all = query === "notin" ? [...TOOK, [null, "263", 55]] : TOOK;
+      const ids = all.map((_, j) => j).filter((j) => !gone.includes(j)), inner = ids.map((j) => all[j]);
+      const outer = grades ? inner.map((r) => [...r]) : STUDENTS.map((s) => [s]);
+      const listed = [...new Set(inner.map((r) => r[0]))], hole = listed.includes(null), names = listed.map((s) => s ?? "NULL");
       let i = -1, used = [], value = null, runs = 0, verdict = null;
       const out = [], done = {};
-      const { steps, say } = Track(() => ({ query, sql: QUERIES[query].sql, outer, inner, i, used, value, runs, verdict, out, done }));
-      say({ once: "Who beat the overall average? The inner query does not mention the outer row.", each: "Who beat the average of that course? The inner query mentions t, the outer row.", exists: "Which students took nothing? For each student, look for a row of theirs.", notin: "Which students are not in the list? The list has a NULL in it, from a row with no student." }[query]);
+      const { steps, say } = Track(() => ({ query, sql: QUERIES[query].sql, outer, inner, ids, i, used, value, runs, verdict, out, done }));
+      say({ once: "Who beat the overall average? The inner query does not mention the outer row.", each: "Who beat the average of that course? The inner query mentions t, the outer row.", exists: "Which students took nothing? For each student, look for a row of theirs.", notin: `Which students are not in the list? ${hole ? "The list has a NULL in it, from a row with no student." : "This time every row has a student."}` }[query]);
       if (query === "once") {
         used = inner.map((_, j) => j);
         value = mean(inner.map((r) => r[2]));
@@ -35,9 +37,9 @@ const Subqueries = (VISUALIZATIONS.Subqueries = (() => {
       }
       if (query === "notin") {
         used = inner.map((_, j) => j);
-        value = "Ana, Bo, Cy, NULL";
+        value = names.join(", ");
         runs = 1;
-        say("Run the inner query once. The list is Ana, Bo, Cy and NULL.");
+        say(`Run the inner query once. The list is ${names.join(", ")}.`);
         used = [];
       }
       outer.forEach((r, j) => {
@@ -57,10 +59,11 @@ const Subqueries = (VISUALIZATIONS.Subqueries = (() => {
         if (grades) { ok = r[2] > value; why = `${r[2]} > ${value} is ${ok}, so ${r[0]}'s row ${ok ? "is in" : "is out"}.`; }
         else if (query === "exists") { ok = !used.length; why = ok ? `The inner query finds nothing for ${r[0]}, so NOT EXISTS is true. ${r[0]} is in.` : `The inner query finds ${value} for ${r[0]}, so ${r[0]} is out.`; }
         else {
-          ok = false;
-          why = r[0] === "Di" ? "Is Di different from NULL? Unknown. So NOT IN is unknown, not true, and Di is left out as well." : `${r[0]} is in the list, so ${r[0]} is out.`;
+          const there = listed.includes(r[0]);
+          ok = !there && !hole;
+          why = there ? `${r[0]} is in the list, so ${r[0]} is out.` : hole ? `Is ${r[0]} different from NULL? Unknown. So NOT IN is unknown, not true, and ${r[0]} is left out as well.` : `${r[0]} is not in the list, so ${r[0]} is in.`;
         }
-        verdict = ok ? "in" : query === "notin" && r[0] === "Di" ? "unknown" : "out";
+        verdict = ok ? "in" : query === "notin" && !listed.includes(r[0]) ? "unknown" : "out";
         done[j] = verdict;
         if (ok) out.push(query === "each" ? [r[0], r[1]] : grades ? [r[0], r[2]] : [r[0]]);
         say(why);
@@ -68,7 +71,7 @@ const Subqueries = (VISUALIZATIONS.Subqueries = (() => {
       i = -1;
       used = [];
       verdict = null;
-      say(query === "notin" ? "The result is empty, although Di took nothing. One NULL in the list ruins NOT IN. NOT EXISTS does not have this problem." : `Done. The inner query ran ${runs === 1 ? "once" : `${runs} times`}, and ${out.length} row${out.length === 1 ? "" : "s"} came out.`);
+      say(query === "notin" && hole ? "The result is empty, although Di took nothing. One NULL in the list ruins NOT IN. NOT EXISTS does not have this problem." : `Done. The inner query ran ${runs === 1 ? "once" : `${runs} times`}, and ${out.length} row${out.length === 1 ? "" : "s"} came out.`);
       return steps;
     },
   };

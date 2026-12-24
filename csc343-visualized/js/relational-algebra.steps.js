@@ -21,16 +21,17 @@ const RelationalAlgebra = (VISUALIZATIONS.RelationalAlgebra = (() => {
     id: "relational-algebra",
     TABLES,
     QUERIES,
-    fields: [{ name: "query", label: "Query", type: "select", options: Object.entries(QUERIES).map(([k, q]) => [k, q.label]) }],
+    fields: [{ name: "min", label: "Pass mark", type: "text" }, { name: "query", label: "Query", type: "select", options: Object.entries(QUERIES).map(([k, q]) => [k, q.label]) }],
     presets: [
-      { label: "Filter first", raw: { query: "best" } },
-      { label: "Filter last", raw: { query: "late" } },
-      { label: "Duplicates", raw: { query: "dup" } },
-      { label: "Difference", raw: { query: "never" } },
+      { label: "Filter first", raw: { query: "best", min: "80", gone: "" } },
+      { label: "Filter last", raw: { query: "late", min: "80", gone: "" } },
+      { label: "Duplicates", raw: { query: "dup", min: "80", gone: "" } },
+      { label: "Difference", raw: { query: "never", min: "80", gone: "" } },
     ],
-    parseInput: (raw) => (QUERIES[raw.query] ? { ok: true, input: { query: raw.query } } : { ok: false, error: "Pick one of the queries." }),
-    generateSteps({ query }) {
-      const nodes = [];
+    parseInput: (raw) => (QUERIES[raw.query] ? { ok: true, input: { query: raw.query, min: Math.round(raw.min ?? 80) || 80, gone: String(raw.gone ?? "").split(" ").filter(Boolean) } } : { ok: false, error: "Pick one of the queries." }),
+    generateSteps({ query, min = 80, gone = [] }) {
+      const nodes = [], label = QUERIES[query].label.replace("80", min);
+      const mark = (tree) => tree.map((x) => (Array.isArray(x) ? mark(x) : typeof x === "string" ? x.replace("80", min) : x));
       const build = ([op, arg, ...kids]) => {
         const node = { id: nodes.length, op, arg, kids: [], rows: null };
         nodes.push(node);
@@ -39,10 +40,10 @@ const RelationalAlgebra = (VISUALIZATIONS.RelationalAlgebra = (() => {
         node.note = Array.isArray(arg) ? arg.join(", ") : "";
         return node;
       };
-      const root = build(QUERIES[query].tree);
+      const root = build(mark(QUERIES[query].tree));
       let now = null, inputs = [], result = null, marks = [], biggest = 0;
       const { steps, say } = Track(() => ({ nodes, now, inputs, result, marks }));
-      say(`${QUERIES[query].label}. Start at the bottom of the tree, where the tables are.`);
+      say(`${label}. Start at the bottom of the tree, where the tables are.`);
       const run = (id) => {
         const nd = nodes[id];
         const ins = nd.kids.map(run);
@@ -51,8 +52,8 @@ const RelationalAlgebra = (VISUALIZATIONS.RelationalAlgebra = (() => {
         inputs = ins;
         let out, text;
         if (nd.op === "table") {
-          out = { name: nd.arg, ...TABLES[nd.arg] };
-          text = `Start with the ${nd.arg} table: ${out.rows.length} rows.`;
+          out = { name: nd.arg, cols: TABLES[nd.arg].cols, rows: TABLES[nd.arg].rows.filter((r) => !gone.includes(r.join("|"))) };
+          text = `Start with the ${nd.arg} table: ${out.rows.length} row${out.rows.length === 1 ? "" : "s"}.`;
         } else if (nd.op === "select") {
           const [a] = ins, keep = a.rows.map((r) => nd.arg.every((c) => test(c, a.cols, r)));
           marks = keep;

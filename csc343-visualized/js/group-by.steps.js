@@ -12,26 +12,26 @@ const GroupBy = (VISUALIZATIONS.GroupBy = (() => {
       { name: "count", label: "HAVING at least this many rows", type: "text", hint: "A number, or empty for no HAVING." },
     ],
     presets: [
-      { label: "Just groups", raw: { min: "", by: "course", count: "" } },
-      { label: "WHERE", raw: { min: "50", by: "course", count: "" } },
-      { label: "HAVING", raw: { min: "", by: "course", count: "2" } },
-      { label: "Both", raw: { min: "50", by: "course", count: "2" } },
-      { label: "Everything filtered out", raw: { min: "95", by: "student", count: "" } },
+      { label: "Just groups", raw: { min: "", by: "course", count: "", gone: "" } },
+      { label: "WHERE", raw: { min: "50", by: "course", count: "", gone: "" } },
+      { label: "HAVING", raw: { min: "", by: "course", count: "2", gone: "" } },
+      { label: "Both", raw: { min: "50", by: "course", count: "2", gone: "" } },
+      { label: "Everything filtered out", raw: { min: "95", by: "student", count: "", gone: "" } },
     ],
     parseInput(raw) {
       const read = (t, name, hi) => (String(t ?? "").trim() === "" ? { value: null } : Parse.whole(t, { name, lo: 0, hi }));
       const min = read(raw.min, "The grade", 100), count = read(raw.count, "The count", 9);
-      return min.error || count.error ? { ok: false, error: min.error || count.error } : { ok: true, input: { min: min.value, by: raw.by, count: count.value } };
+      return min.error || count.error ? { ok: false, error: min.error || count.error } : { ok: true, input: { min: min.value, by: raw.by, count: count.value, gone: String(raw.gone ?? "").split(" ").filter(Boolean).map(Number) } };
     },
-    generateSteps({ min, by, count }) {
+    generateSteps({ min, by, count, gone: cut = [] }) {
       const key = by === "course" ? 1 : 0;
       const text = { SELECT: `${by}, COUNT(*), AVG(grade)`, FROM: "Took", WHERE: min === null ? null : `grade >= ${min}`, "GROUP BY": by, HAVING: count === null ? null : `COUNT(*) >= ${count}` };
       let clause = null, drop = [], groups = null, gone = [], out = null;
-      let rows = ROWS.map((r, i) => ({ id: i, r }));
+      let rows = ROWS.map((r, i) => ({ id: i, r })).filter((x) => !cut.includes(x.id));
       const { steps, say } = Track(() => ({ text, clause, rows, drop, groups, gone, out, key }));
       say("SELECT is written first but runs last. Follow the clauses in the order they really happen.");
       clause = "FROM";
-      say(`FROM: take all ${rows.length} rows of Took.`);
+      say(`FROM: take all ${rows.length} row${rows.length === 1 ? "" : "s"} of Took.`);
       if (min !== null) {
         clause = "WHERE";
         drop = rows.filter((x) => x.r[2] === null || x.r[2] < min).map((x) => x.id);
