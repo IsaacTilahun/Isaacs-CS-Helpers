@@ -19,8 +19,18 @@
 <main>
 <h1>exit, wait and zombies</h1>
 <p class="question">What is left of a process after it exits?</p>
-<p class="idea">When a process ends, its exit code has to wait somewhere until the parent asks for it. Until then the finished child is called a zombie.</p>
+<p class="idea">A child process finishes and leaves a note saying how it went. The note stays on the fridge until the parent reads it. Until then the finished child is called a zombie.</p>
+<details class="words">
+<summary>New words on this page: process, exit code, wait, orphan</summary>
+<dl>
+<dt>process</dt><dd>A program that is running.</dd>
+<dt>exit code</dt><dd>The number a process leaves behind to say how it went.</dd>
+<dt>wait</dt><dd>The call a parent uses to read that number.</dd>
+<dt>orphan</dt><dd>A process whose parent ended first.</dd>
+</dl>
+</details>
 <div data-viz="WaitZombie"></div>
+<p><a href="quiz.html?topic=wait-zombie">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>A finished child stays behind as a zombie until its parent calls <code>wait</code>. If the parent ends first, the child is adopted and cleaned up.</p>
@@ -38,7 +48,10 @@
 <span>Next: <a href="fork-pipe.html">fork and pipe</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc209/wait-zombie">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

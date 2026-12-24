@@ -19,8 +19,17 @@
 <main>
 <h1>Make</h1>
 <p class="question">Which files need to be rebuilt?</p>
-<p class="idea">A Makefile lists what each file is built from. Make compares times and rebuilds only what is out of date.</p>
+<p class="idea">If you change the icing, you do not have to bake the whole cake again. Make looks at what changed and redoes only the parts that need it.</p>
+<details class="words">
+<summary>New words on this page: target, dependency, out of date</summary>
+<dl>
+<dt>target</dt><dd>A file that make knows how to build.</dd>
+<dt>dependency</dt><dd>A file that a target is built from.</dd>
+<dt>out of date</dt><dd>Older than something it is built from.</dd>
+</dl>
+</details>
 <div data-viz="Makefile"></div>
+<p><a href="quiz.html?topic=makefile">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>Make compares times. A target is rebuilt when it is missing or older than something it depends on, and that can set off the next one.</p>
@@ -39,7 +48,10 @@
 <span>Next: <a href="wait-zombie.html">exit, wait and zombies</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc209/makefile">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

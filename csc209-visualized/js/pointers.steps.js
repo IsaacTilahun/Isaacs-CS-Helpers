@@ -187,7 +187,7 @@ const Pointers = (VISUALIZATIONS.Pointers = (() => {
         m.free(block);
         m.step(
           5,
-          "free gives the block back to the allocator. p still holds the same address, but the program may no longer use it.",
+          "free gives the block back. p still holds the same address, but the program may no longer use it.",
           { active: [p] }
         );
         m.set("p", 0);
@@ -245,7 +245,7 @@ const Pointers = (VISUALIZATIONS.Pointers = (() => {
         m.ret();
         m.step(
           9,
-          "The operating system reclaims everything when the process exits. A server that runs for weeks never gets there, which is why leaks matter."
+          "When the program ends, the system takes everything back. But a server runs for weeks without ending, and that is why leaks matter."
         );
       },
     },
@@ -283,7 +283,7 @@ const Pointers = (VISUALIZATIONS.Pointers = (() => {
         const r = m.declare("r", "ptr", m.malloc(2));
         m.step(
           7,
-          `The allocator is free to reuse that block, and here it does. r gets ${hex(
+          `malloc may hand out the same block again, and here it does. r gets ${hex(
             b
           )}, the address q is still holding.`,
           { active: [r], bad: [q] }
@@ -293,7 +293,7 @@ const Pointers = (VISUALIZATIONS.Pointers = (() => {
         m.store(b, 1);
         m.step(
           9,
-          "The bug: writing through q changes r's data. It is undefined behaviour, and here it does not even crash.",
+          "The bug: writing through q changes r's data. C makes no promise about what happens then, and here it does not even crash.",
           { bad: [q, b] }
         );
         m.step(
@@ -342,12 +342,12 @@ const Pointers = (VISUALIZATIONS.Pointers = (() => {
         const x = m.declare("x", "int", null);
         m.step(
           8,
-          "Reading *p is undefined behaviour. It might give 42, or garbage, or crash, and it can change when you add a printf.",
+          "Reading *p is undefined behaviour: C makes no promise. It might give 42, or garbage, or crash, and it can change from day to day.",
           { bad: [p, x], ghost: n }
         );
         m.step(
           9,
-          "To return something that outlives the function, use malloc, or have the caller pass in the space.",
+          "To hand back something that stays after the function ends, use malloc, or let the caller provide the space.",
           { bad: [p, x], ghost: n }
         );
       },

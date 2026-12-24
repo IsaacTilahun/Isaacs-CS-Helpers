@@ -19,8 +19,17 @@
 <main>
 <h1>select</h1>
 <p class="question">How can one process listen to many clients?</p>
-<p class="idea">A server with many clients cannot sit and wait for just one of them. select waits for all of them at once and says who has something to read.</p>
+<p class="idea">A waiter with ten tables does not stand at one table until it orders. They watch all of them and go to whoever has a hand up. select does that for a server.</p>
+<details class="words">
+<summary>New words on this page: descriptor, ready, set</summary>
+<dl>
+<dt>descriptor</dt><dd>A small number that stands for one connection.</dd>
+<dt>ready</dt><dd>It has something to read, so reading will not make you wait.</dd>
+<dt>set</dt><dd>The list of connections you ask select to watch.</dd>
+</dl>
+</details>
 <div data-viz="Select"></div>
+<p><a href="quiz.html?topic=select">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p><code>select</code> changes the set you give it, leaving only the descriptors that are ready. Rebuild the set before every call.</p>
@@ -39,7 +48,10 @@
 <span></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc209/select">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

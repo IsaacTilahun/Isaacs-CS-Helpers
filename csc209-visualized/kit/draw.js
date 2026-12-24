@@ -204,6 +204,12 @@ const Draw = (() => {
       ? list.join(by)
       : [...list.slice(0, Math.max(1, most - 5)), "\u2026", ...list.slice(-2)].join(by);
 
+  /** "A", "A and B" or "A, B and C". */
+  const and = (list) => {
+    const shown = list.length <= 6 ? list : [...list.slice(0, 4), `${list.length - 4} more`];
+    return shown.length < 2 ? shown.join("") : `${shown.slice(0, -1).join(", ")} and ${shown.at(-1)}`;
+  };
+
   /** A row of boxed items, for queues, stacks and sets. A long row scrolls by itself. */
   const chips = (items, empty = "empty") =>
     `<div class="chips${items.length > 36 ? " many" : ""}">${
@@ -286,6 +292,7 @@ const Draw = (() => {
     esc,
     tone,
     some,
+    and,
     svg,
     pic,
     panel,

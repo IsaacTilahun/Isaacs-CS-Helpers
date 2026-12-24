@@ -19,8 +19,17 @@
 <main>
 <h1>Strings in C</h1>
 <p class="question">How does C know where a string ends?</p>
-<p class="idea">A string in C is just characters in a row, ended by a zero byte. Nothing records how long it is or how much room there is.</p>
+<p class="idea">C does not write down how long a word is. It puts a stop sign after the last letter and trusts everyone to look for it. Forget the sign, and C keeps on reading.</p>
+<details class="words">
+<summary>New words on this page: char, '\0', overflow</summary>
+<dl>
+<dt>char</dt><dd>One letter. It takes one byte.</dd>
+<dt>'\0'</dt><dd>The stop sign: a byte with the value 0.</dd>
+<dt>overflow</dt><dd>Writing past the end of the space you have.</dd>
+</dl>
+</details>
 <div data-viz="CStrings"></div>
+<p><a href="quiz.html?topic=c-strings">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>A string of n letters needs n + 1 bytes. Nothing in C checks that you left room for the last one.</p>
@@ -39,7 +48,10 @@
 <span>Next: <a href="makefile.html">Make</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc209/c-strings">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

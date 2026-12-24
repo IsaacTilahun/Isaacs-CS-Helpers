@@ -19,8 +19,19 @@
 <main>
 <h1>Pointers and memory</h1>
 <p class="question">Where does a pointer actually point?</p>
-<p class="idea">Every variable lives at a numbered place in memory. A pointer is a variable whose value is one of those numbers.</p>
+<p class="idea">Think of memory as a long street where every house has a number. An ordinary variable is a house with something inside. A pointer is a house with a note inside that has another house's number on it.</p>
+<details class="words">
+<summary>New words on this page: address, &x, *p, heap, dangling</summary>
+<dl>
+<dt>address</dt><dd>The number of a place in memory.</dd>
+<dt>&x</dt><dd>The address of x.</dd>
+<dt>*p</dt><dd>The thing at the address stored in p.</dd>
+<dt>heap</dt><dd>Memory you ask for with malloc and give back with free.</dd>
+<dt>dangling</dt><dd>Pointing at memory that has already been given back.</dd>
+</dl>
+</details>
 <div data-viz="Pointers"></div>
+<p><a href="quiz.html?topic=pointers">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p><code>free(p)</code> does not change <code>p</code>. It still holds the old address, and so does every copy of it.</p>
@@ -33,7 +44,7 @@
 <li>An int takes 4 bytes and a pointer takes 8, as on most 64-bit machines. The addresses are shortened and made up.</li>
 <li>Within a frame, addresses go up as you read down. A called function's frame is drawn below its caller, although its addresses are lower.</li>
 <li>A question mark is an uninitialized value. Reading it, or using a dangling pointer, is undefined behaviour: the outcome shown is only one thing that could happen.</li>
-<li>These are fixed programs. The page does not run C.</li>
+<li>This page understands only the few kinds of line it offers. It does not run C.</li>
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
@@ -41,7 +52,10 @@
 <span>Next: <a href="c-strings.html">Strings in C</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc209/pointers">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>
