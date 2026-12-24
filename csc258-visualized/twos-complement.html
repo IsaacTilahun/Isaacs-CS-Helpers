@@ -19,8 +19,18 @@
 <main>
 <h1>Two's complement</h1>
 <p class="question">How do you store a negative number?</p>
-<p class="idea">Computers need negative numbers but only have 0 and 1. The trick is to let the leftmost bit count as a negative amount.</p>
+<p class="idea">A computer has only 0 and 1, so it cannot write a minus sign. The trick is to give each place a value, like 1, 2 and 4, and to make the leftmost place count as negative.</p>
+<details class="words">
+<summary>New words on this page: bit, carry, sign bit, overflow</summary>
+<dl>
+<dt>bit</dt><dd>One 0 or 1.</dd>
+<dt>carry</dt><dd>The 1 you pass to the next column when a sum is too big.</dd>
+<dt>sign bit</dt><dd>The leftmost bit. It is 1 for every negative number.</dd>
+<dt>overflow</dt><dd>The answer is too big or too small for the places you have.</dd>
+</dl>
+</details>
 <div data-viz="TwosComplement"></div>
+<p><a href="quiz.html?topic=twos-complement">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>The leftmost bit counts as negative. Flipping every bit and adding 1 negates a number.</p>
@@ -30,7 +40,7 @@
 </dl>
 <h2>What this page assumes</h2>
 <ul>
-<li>Numbers are 4 bits wide, so they run from −8 to 7.</li>
+<li>With 4 bits, numbers run from −8 to 7.</li>
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
@@ -38,7 +48,10 @@
 <span>Next: <a href="k-map.html">Karnaugh maps</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc258/twos-complement">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

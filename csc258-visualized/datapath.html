@@ -19,8 +19,19 @@
 <main>
 <h1>Single-cycle datapath</h1>
 <p class="question">What lights up when a processor runs one instruction?</p>
-<p class="idea">This is the inside of a simple processor. Every instruction uses the same wires, and a few control signals decide which ones count.</p>
+<p class="idea">Think of a train yard. Every instruction uses the same tracks, and switches along the way decide where the numbers go. This is the inside of a simple processor.</p>
+<details class="words">
+<summary>New words on this page: register, ALU, PC, multiplexer, control signal</summary>
+<dl>
+<dt>register</dt><dd>One of a few very fast boxes that each hold a number.</dd>
+<dt>ALU</dt><dd>The part that does the arithmetic.</dd>
+<dt>PC</dt><dd>The address of the instruction being run.</dd>
+<dt>multiplexer</dt><dd>A switch that lets one of two inputs through.</dd>
+<dt>control signal</dt><dd>The setting of one switch.</dd>
+</dl>
+</details>
 <div data-viz="Datapath"></div>
+<p><a href="quiz.html?topic=datapath">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>For <code>lw</code>, the register being written is rt, not rd. That is why there is a multiplexer in front of the write register.</p>
@@ -30,11 +41,11 @@
 </dl>
 <h2>What this page assumes</h2>
 <ul>
-<li>This is a simplified 32-bit MIPS datapath with only add, lw, sw and beq. Jumps and the control unit's own wiring are left out.</li>
+<li>This is a simplified 32-bit MIPS datapath with nine instructions: add, sub, and, or, slt, addi, lw, sw and beq. Jumps and the control unit's own wiring are left out.</li>
 <li>All of this happens in one clock cycle. The steps show the order in which values become ready, not separate cycles.</li>
 <li>The program starts at address 0. A branch offset counts instructions from the one after the branch.</li>
 <li>A dash means the signal does not matter for that instruction. Real control units still have to output something.</li>
-<li>Data memory holds eight words, at addresses 0 to 28. There is no branch delay slot.</li>
+<li>Data memory holds 64 words, at addresses 0 to 252. There is no branch delay slot.</li>
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
@@ -42,7 +53,10 @@
 <span>Next: <a href="call-stack.html">Functions and the stack</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc258/datapath">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

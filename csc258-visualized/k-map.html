@@ -19,8 +19,17 @@
 <main>
 <h1>Karnaugh maps</h1>
 <p class="question">How do you find the smallest circuit?</p>
-<p class="idea">A truth table drawn so that neighbours differ in one variable. Circle groups of ones, and each group becomes one short term of the formula.</p>
+<p class="idea">It is a puzzle: circle all the 1s with the fewest and biggest boxes you can. Every box becomes one small part of the circuit, so bigger boxes make a cheaper circuit.</p>
+<details class="words">
+<summary>New words on this page: truth table, term, A'</summary>
+<dl>
+<dt>truth table</dt><dd>A list of every input and the output it should give.</dd>
+<dt>term</dt><dd>One box, written as a formula such as AB'.</dd>
+<dt>A'</dt><dd>The opposite of A.</dd>
+</dl>
+</details>
 <div data-viz="KMap"></div>
+<p><a href="quiz.html?topic=k-map">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>Neighbouring cells differ in one variable. A group of 1, 2, 4 or 8 cells drops every variable that changes inside it.</p>
@@ -39,7 +48,10 @@
 <span>Next: <a href="adder.html">Gates to adder</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc258/k-map">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

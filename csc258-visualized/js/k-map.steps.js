@@ -51,11 +51,67 @@ const KMap = (VISUALIZATIONS.KMap = (() => {
         return g.free & b ? "" : v + (g.value & b ? "" : "\u2032");
       })
       .join("") || "1";
+  /**
+   * Fills in the truth table of a typed formula, such as A'B + C or (A + B)C.
+   * Returns { n, ones }, or { error }.
+   */
+  const fromFormula = (text) => {
+    const t = String(text ?? "")
+      .toUpperCase()
+      .replace(/[\u2032\u2019]/g, "'")
+      .replace(/[\s*.\u00b7]/g, "");
+    const example = "Write it like A'B + C. A dash after a letter means not.";
+    if (!t) return { error: `Type a formula first. ${example}` };
+    if (t.length > 200) return { error: Parse.over(t.length, 200, "characters") };
+    const odd = [...t].find((c) => !"ABCD'+()".includes(c));
+    if (odd) return { error: `I cannot read "${odd}". ${example}` };
+    const n = t.includes("D") ? 4 : 3;
+    let at = 0;
+    // sum = product + product..., product = factors side by side, factor = letter or (sum), then dashes
+    const sum = (row) => {
+      let value = product(row);
+      while (t[at] === "+") {
+        at++;
+        value = product(row) || value;
+      }
+      return value;
+    };
+    const product = (row) => {
+      let value = factor(row);
+      while (at < t.length && /[A-D(]/.test(t[at])) value = factor(row) && value;
+      return value;
+    };
+    const factor = (row) => {
+      const c = t[at++];
+      let value;
+      if (c === "(") {
+        value = sum(row);
+        if (t[at++] !== ")") throw new Error("bracket");
+      } else if (/[A-D]/.test(c ?? "")) value = ((row >> (n - 1 - names(n).indexOf(c))) & 1) === 1;
+      else throw new Error("letter");
+      for (; t[at] === "'"; at++) value = !value;
+      return value;
+    };
+    try {
+      const ones = [...Array(1 << n).keys()].filter((row) => {
+        at = 0;
+        const value = sum(row);
+        if (at < t.length) throw new Error("left over");
+        return value;
+      });
+      return ones.length
+        ? { n, ones }
+        : { error: "That formula is always 0, so there is nothing to circle." };
+    } catch {
+      return { error: `I cannot read that formula. ${example}` };
+    }
+  };
   const list = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
   return {
     colours: { active: "The group being circled", done: "Already covered" },
     GRAY,
     primes,
+    fromFormula,
     fields: [
       {
         name: "n",

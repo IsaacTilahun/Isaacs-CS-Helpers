@@ -23,31 +23,47 @@ const Datapath = (VISUALIZATIONS.Datapath = (() => {
   const MEMORY = Array.from({ length: WORDS }, (_, i) => [5, 12, 7, 0, 20, 3, 0, 9][i] ?? 0);
   const MAX_RUN = 100;
 
-  /* Control signals per instruction. null means it does not matter. */
-  const CONTROL = {
-    add: { RegDst: 1, ALUSrc: 0, MemtoReg: 0, RegWrite: 1, MemRead: 0, MemWrite: 0, Branch: 0, ALU: "add" },
-    lw: { RegDst: 0, ALUSrc: 1, MemtoReg: 1, RegWrite: 1, MemRead: 1, MemWrite: 0, Branch: 0, ALU: "add" },
-    sw: {
-      RegDst: null,
-      ALUSrc: 1,
-      MemtoReg: null,
-      RegWrite: 0,
-      MemRead: 0,
-      MemWrite: 1,
-      Branch: 0,
-      ALU: "add",
-    },
-    beq: {
-      RegDst: null,
-      ALUSrc: 0,
-      MemtoReg: null,
-      RegWrite: 0,
-      MemRead: 0,
-      MemWrite: 0,
-      Branch: 1,
-      ALU: "subtract",
-    },
+  /* Instructions that combine two registers: the sign to show, and what the ALU does. */
+  const COMBINE = {
+    add: { sign: "+", alu: "add", run: (a, b) => a + b },
+    sub: { sign: "\u2212", alu: "subtract", run: (a, b) => a - b },
+    and: { sign: "AND", alu: "and", run: (a, b) => a & b },
+    or: { sign: "OR", alu: "or", run: (a, b) => a | b },
+    slt: { sign: "<", alu: "less than", run: (a, b) => (a < b ? 1 : 0) },
   };
+
+  /* Control signals per instruction. null means it does not matter. */
+  const OFF = { RegDst: null, ALUSrc: 0, MemtoReg: null, RegWrite: 0, MemRead: 0, MemWrite: 0, Branch: 0 };
+  const CONTROL = {
+    ...Object.fromEntries(
+      Object.entries(COMBINE).map(([op, { alu }]) => [
+        op,
+        { ...OFF, RegDst: 1, MemtoReg: 0, RegWrite: 1, ALU: alu },
+      ])
+    ),
+    addi: { ...OFF, RegDst: 0, ALUSrc: 1, MemtoReg: 0, RegWrite: 1, ALU: "add" },
+    lw: { ...OFF, RegDst: 0, ALUSrc: 1, MemtoReg: 1, RegWrite: 1, MemRead: 1, ALU: "add" },
+    sw: { ...OFF, ALUSrc: 1, MemWrite: 1, ALU: "add" },
+    beq: { ...OFF, Branch: 1, ALU: "subtract" },
+  };
+
+  /* How each instruction is written, and which part of it is which. */
+  const REG = "(\\$\\w+)";
+  const NUM = "(-?\\d+)";
+  const COMMA = "\\s*,\\s*";
+  const memoryForm = {
+    pattern: `${REG}${COMMA}${NUM}\\(${REG}\\)`,
+    parts: ["rt", "imm", "rs"],
+    like: "$t0, 4($t1)",
+  };
+  const FORMS = {
+    addi: { pattern: [REG, REG, NUM].join(COMMA), parts: ["rt", "rs", "imm"], like: "$t0, $t1, 5" },
+    lw: memoryForm,
+    sw: memoryForm,
+    beq: { pattern: [REG, REG, NUM].join(COMMA), parts: ["rs", "rt", "imm"], like: "$t0, $t1, 2" },
+  };
+  for (const op of Object.keys(COMBINE))
+    FORMS[op] = { pattern: [REG, REG, REG].join(COMMA), parts: ["rd", "rs", "rt"], like: "$t0, $t1, $t2" };
 
   const parseInput = (raw) => {
     const lines = String(raw.program ?? "")
@@ -61,34 +77,14 @@ const Datapath = (VISUALIZATIONS.Datapath = (() => {
     for (const l of lines) {
       const bad = (why) => ({ ok: false, error: `"${l.slice(0, 40)}": ${why}` });
       const op = l.split(/\s+/)[0];
-      if (!CONTROL[op]) return bad("only add, lw, sw and beq are available.");
-      const r = "(\\$\\w+)";
-      const c = "\\s*,\\s*";
-      const m = l.match(
-        {
-          add: RegExp(`^add\\s+${r}${c}${r}${c}${r}$`),
-          lw: RegExp(`^lw\\s+${r}${c}(-?\\d+)\\(${r}\\)$`),
-          sw: RegExp(`^sw\\s+${r}${c}(-?\\d+)\\(${r}\\)$`),
-          beq: RegExp(`^beq\\s+${r}${c}${r}${c}(-?\\d+)$`),
-        }[op]
-      );
-      if (!m)
-        return bad(
-          {
-            add: "write it like add $t0, $t1, $t2.",
-            lw: "write it like lw $t0, 4($t1).",
-            sw: "write it like sw $t0, 4($t1).",
-            beq: "write it like beq $t0, $t1, 2.",
-          }[op]
-        );
+      const form = FORMS[op];
+      if (!form) return bad("this processor knows only add, sub, and, or, slt, addi, lw, sw and beq.");
+      const m = l.match(RegExp(`^${op}\\s+${form.pattern}$`));
+      if (!m) return bad(`write it like ${op} ${form.like}.`);
+      const ins = { op, rd: null, imm: null };
+      form.parts.forEach((part, i) => (ins[part] = part === "imm" ? +m[i + 1] : m[i + 1]));
       const unknown = m.slice(1).find((x) => x.startsWith("$") && !REGS.includes(x));
       if (unknown) return bad(`there is no register ${unknown}. Use $zero, $t0 to $t7 or $s0 to $s7.`);
-      const ins =
-        op === "add"
-          ? { op, rd: m[1], rs: m[2], rt: m[3], imm: null }
-          : op === "beq"
-          ? { op, rs: m[1], rt: m[2], imm: +m[3], rd: null }
-          : { op, rt: m[1], imm: +m[2], rs: m[3], rd: null };
       if (ins.imm !== null && Math.abs(ins.imm) > 999) return bad("keep the constant between -999 and 999.");
       program.push({ ...ins, text: l.replace(/\s*,\s*/g, ", ").replace(/\s+/g, " ") });
     }
@@ -177,34 +173,36 @@ const Datapath = (VISUALIZATIONS.Datapath = (() => {
       );
 
       v = { ...v, a, b, imm };
-      const reads =
-        op === "lw" ? ["im-rs", "im-imm"] : op === "add" ? ["im-rs", "im-rt"] : ["im-rs", "im-rt", "im-imm"];
+      const usesImm = imm !== null;
+      const usesRt = rd !== null || op === "sw" || op === "beq"; // for lw and addi, rt is where the answer goes
       push(
         "decode",
         2,
-        {
-          add: `Read the registers: ${rs} is ${a} and ${rt} is ${b}.`,
-          lw: `Read the base register: ${rs} is ${a}. The constant ${imm} is sign-extended to 32 bits.`,
-          sw: `Read ${rs}, the base address (${a}), and ${rt}, the value to store (${b}). Sign-extend the constant ${imm}.`,
-          beq: `Read the two registers to compare: ${rs} is ${a} and ${rt} is ${b}. Sign-extend the offset ${imm}.`,
-        }[op],
-        reads,
-        ["regs", ...(op === "add" ? [] : ["ext"])]
+        `Look up the values. ${rs} holds ${a}${usesRt ? ` and ${rt} holds ${b}` : ""}.${
+          usesImm ? ` The number ${imm} comes from the instruction itself, stretched to 32 bits.` : ""
+        }`,
+        ["im-rs", ...(usesRt ? ["im-rt"] : []), ...(usesImm ? ["im-imm"] : [])],
+        ["regs", ...(usesImm ? ["ext"] : [])]
       );
 
       const second = c.ALUSrc ? imm : b;
-      const alu = (op === "beq" ? a - second : a + second) | 0; // registers hold 32 bits
+      const { sign, run } = COMBINE[op === "beq" ? "sub" : op] ?? COMBINE.add;
+      const alu = run(a, second) | 0; // registers hold 32 bits
       v = { ...v, second, alu, zero: alu === 0 };
+      const sum = `${a} ${sign} ${second < 0 ? `(${second})` : second} = ${alu}`;
+      const aluSays = {
+        beq: `Are they equal? The ALU subtracts to find out: ${sum}. So ${
+          alu === 0 ? "yes, zero is 1" : "no, zero is 0"
+        }.`,
+        slt: `Is ${a} less than ${b}? ${alu ? "Yes, so the ALU gives 1" : "No, so the ALU gives 0"}.`,
+        lw: `Work out the address. ALUSrc is 1, so the ALU gets the number: ${sum}.`,
+        sw: `Work out the address. ALUSrc is 1, so the ALU gets the number: ${sum}.`,
+        addi: `ALUSrc is 1, so the ALU gets the number from the instruction: ${sum}.`,
+      };
       push(
         "alu",
         3,
-        op === "add"
-          ? `ALUSrc is 0, so the ALU gets both registers and adds them: ${a} + ${b} = ${alu}.`
-          : op === "beq"
-          ? `The ALU subtracts to compare: ${a} \u2212 ${b} = ${alu}. The zero output is ${
-              alu === 0 ? 1 : 0
-            }, so the registers are ${alu === 0 ? "" : "not "}equal.`
-          : `ALUSrc is 1, so the second input is the constant. The ALU adds it to the base address: ${a} + ${imm} = ${alu}.`,
+        aluSays[op] ?? `ALUSrc is 0, so the ALU gets both registers: ${sum}.`,
         ["rd1-alu", ...(c.ALUSrc ? ["ext-mux"] : ["rd2-mux"]), "mux-alu"],
         ["alumux", "alu"]
       );
@@ -241,7 +239,7 @@ const Datapath = (VISUALIZATIONS.Datapath = (() => {
         }
       }
       if (c.RegWrite) {
-        const dest = op === "add" ? rd : rt;
+        const dest = rd ?? rt;
         const value = op === "lw" ? v.loaded : alu;
         if (dest !== "$zero") regs[dest] = value;
         v = { ...v, value, dest };
@@ -253,7 +251,7 @@ const Datapath = (VISUALIZATIONS.Datapath = (() => {
           }. RegDst is ${c.RegDst}, so it goes to ${dest}${
             dest === "$zero" ? ", which ignores writes and stays 0" : `, now ${value}`
           }.`,
-          [op === "lw" ? "mem-wb" : "alu-wb", "wb-regs", op === "add" ? "im-rd" : "im-rt2", "dst-regs"],
+          [op === "lw" ? "mem-wb" : "alu-wb", "wb-regs", rd ? "im-rd" : "im-rt2", "dst-regs"],
           ["wbmux", "dstmux", "regs"],
           { wrote: dest }
         );
@@ -309,7 +307,7 @@ const Datapath = (VISUALIZATIONS.Datapath = (() => {
     pseudocode: [
       "fetch the instruction at PC",
       "read registers, extend the constant",
-      "ALU: add, or subtract to compare",
+      "ALU: do the sum",
       "read or write data memory",
       "write the result to a register",
       "choose the next PC",
@@ -320,7 +318,7 @@ const Datapath = (VISUALIZATIONS.Datapath = (() => {
         label: "Program",
         type: "lines",
         rows: 6,
-        hint: "add $t0, $t1, $t2 / lw $t0, 4($t1) / sw $t0, 4($t1) / beq $t0, $t1, 2.",
+        hint: "One per line: add, sub, and, or, slt, addi, lw, sw or beq. Like add $t0, $t1, $t2 or lw $t0, 4($t1).",
       },
       {
         name: "regs",
@@ -331,6 +329,7 @@ const Datapath = (VISUALIZATIONS.Datapath = (() => {
     ],
     presets: [
       { label: "add", raw: { program: "add $t0, $t1, $t2", regs: "$t1=8 $t2=3" } },
+      { label: "sub", raw: { program: "sub $t0, $t1, $t2", regs: "$t1=8 $t2=3" } },
       { label: "lw", raw: { program: "lw $t0, 4($t1)", regs: "$t1=12" } },
       { label: "sw", raw: { program: "sw $t2, 8($t1)", regs: "$t1=4 $t2=42" } },
       {

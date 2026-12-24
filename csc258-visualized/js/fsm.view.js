@@ -1,7 +1,11 @@
 /* The input, the state diagram, and the flip-flops that hold the state. */
 Fsm.view = (s) => {
-  const m = Fsm.MACHINES[s.machine];
+  const m = s.machine;
   const R = 30;
+  const names = Object.keys(m.next);
+  const gap = Math.max(110, Math.min(170, 510 / (names.length - 1)));
+  const at = (q) => [80 + names.indexOf(q) * gap, 130];
+  const places = (from, to) => Math.abs(names.indexOf(from) - names.indexOf(to));
   const U = 44;
   let tape =
     Draw.text({ x: 0, y: 24, t: "Input", cls: "dim" }) + Draw.text({ x: 0, y: 66, t: "Output", cls: "dim" });
@@ -29,10 +33,10 @@ Fsm.view = (s) => {
   let g = "";
   const b = s.i >= 0 && s.i < s.bits.length ? s.bits[s.i] : null;
   for (const [q, to] of Object.entries(m.next)) {
-    const [x, y] = m.at[q];
+    const [x, y] = at(q);
     [0, 1].forEach((bit) => {
       const t = to[bit];
-      const [x2, y2] = m.at[t];
+      const [x2, y2] = at(t);
       const live = s.next && q === s.state && bit === b;
       const tone = live ? "active" : "";
       if (t === q)
@@ -44,7 +48,7 @@ Fsm.view = (s) => {
           y - R - 46
         }" text-anchor="middle">${bit}</text></g>`;
       else {
-        const far = Math.abs(x2 - x) > 220;
+        const far = places(q, t) > 1;
         const back = x2 < x;
         e += Draw.edge({
           k: `${q}${bit}`,
@@ -55,14 +59,15 @@ Fsm.view = (s) => {
           r1: R,
           r2: R + 2,
           arrow: true,
-          bend: far ? (back ? -110 : 60) : Object.values(m.next[t]).includes(q) ? 26 : 0,
+          bend: far ? (back ? -55 * places(q, t) : 60) : Object.values(m.next[t]).includes(q) ? 26 : 0,
           t: bit,
           tone,
         });
       }
     });
   }
-  for (const [q, [x, y]] of Object.entries(m.at))
+  for (const q of names) {
+    const [x, y] = at(q);
     g += Draw.node({
       k: q,
       x,
@@ -72,6 +77,11 @@ Fsm.view = (s) => {
       ring: m.out.includes(q),
       tone: Draw.tone({ active: q === s.state, done: q === s.next }),
     });
+  }
+  const furthest = Math.max(
+    1,
+    ...names.flatMap((q) => m.next[q].filter((t) => t < q).map((t) => places(q, t)))
+  );
   const code = (q) => [...m.code[q]];
   let reg = "";
   code(s.state).forEach(
@@ -92,7 +102,12 @@ Fsm.view = (s) => {
       k: "tape",
       w: 2000,
     }) +
-    Draw.panel("", Draw.svg(680, 260, e + g, { label: m.name }), { k: "fsm", w: 680 }) +
-    Draw.panel("Flip-flops", Draw.svg(124, 62, reg, { label: "State bits" }), { k: "reg" })
+    Draw.panel("", Draw.svg(160 + (names.length - 1) * gap, 190 + furthest * 30, e + g, { label: m.name }), {
+      k: "fsm",
+      w: 680,
+    }) +
+    Draw.panel("Flip-flops", Draw.svg(4 + m.code.A.length * 60, 62, reg, { label: "State bits" }), {
+      k: "reg",
+    })
   );
 };

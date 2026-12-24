@@ -12,7 +12,16 @@ KMap.live = {
       }),
     },
   ],
+  box: { label: "Formula", value: "A'B + AB + C", size: 9 },
   buttons: [
+    {
+      t: "Simplify it",
+      then: "start",
+      do: (raw, { x }) => {
+        const table = KMap.fromFormula(x);
+        return table.error ?? { ...raw, n: String(table.n), ones: table.ones.join(" ") };
+      },
+    },
     {
       t: "Random map",
       then: "end",
@@ -33,5 +42,5 @@ KMap.live = {
       },
     },
   ],
-  tip: "Click a cell to flip it between 0 and 1. The formula follows.",
+  tip: "Type a formula to make it shorter, or click cells to flip them between 0 and 1.",
 };

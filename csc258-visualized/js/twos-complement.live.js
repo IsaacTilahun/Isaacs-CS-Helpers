@@ -1,26 +1,38 @@
 /* What you can press, click and drag in this topic. Options: kit/controls.js and kit/pointer.js. */
 TwosComplement.live = {
-  picks: ["op"],
-  slides: [
-    { field: "a", label: "First", min: -8, max: 7 },
-    { field: "b", label: "Second", min: -8, max: 7 },
-  ],
-  hits: [
+  types: [{ field: "problem", size: 8, then: "start" }],
+  picks: ["bits"],
+  buttons: [
     {
-      on: /^b([01])-([0-3])$/,
-      says: "Flip this bit",
-      then: "end",
-      when: (raw, m) => m[1] === "0" || raw.op === "add",
-      do: (raw, { m, s }) => {
-        const bits = s.rows[m[1]]?.bits.slice();
-        if (!bits) return null;
-        bits[m[2]] ^= 1;
+      t: "Random problem",
+      then: "start",
+      do: (raw) => {
+        const high = 2 ** (raw.bits - 1) - 1;
+        const [a, b] = [Live.int(-high, high), Live.int(-high, high)];
         return {
           ...raw,
-          [m[1] === "0" ? "a" : "b"]: String(-8 * bits[0] + 4 * bits[1] + 2 * bits[2] + bits[3]),
+          problem: TwosComplement.write({ op: Live.one(["add", "subtract", "write"]), a, b }),
         };
       },
     },
   ],
-  tip: "Click a bit to flip it.",
+  hits: [
+    {
+      on: /^b(\d)-(\d)$/,
+      says: "Flip this bit",
+      then: "end",
+      when: (raw, m, s) => !!s.rows[m[1]]?.from,
+      do: (raw, { m, s }) => {
+        const row = s.rows[m[1]];
+        if (!row?.from || row.bits.includes(null)) return null;
+        const bits = row.bits.map((bit, i) => (i === +m[2] ? 1 - bit : bit));
+        const problem = TwosComplement.read(raw.problem);
+        return {
+          ...raw,
+          problem: TwosComplement.write({ ...problem, [row.from]: TwosComplement.valueOf(bits) }),
+        };
+      },
+    },
+  ],
+  tip: "Type your own problem, like 5 - 3 or -6. The steps show how to do it by hand.",
 };

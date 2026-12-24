@@ -8,7 +8,9 @@ Fsm.live = (() => {
   });
   return {
     picks: ["machine"],
+    types: [{ field: "pattern", size: 5, then: "start" }],
+    slides: [{ field: "group", label: "Group size", min: 2, max: 8, then: "start" }],
     buttons: [feed("0"), feed("1")],
-    tip: "Feed it one bit per clock. Go back to the first step to start over.",
+    tip: "Type a pattern of 0s and 1s, and the machine that finds it is built for you. Then feed it bits.",
   };
 })();
