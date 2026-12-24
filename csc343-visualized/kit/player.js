@@ -54,10 +54,20 @@ const Player = (() => {
     el.append(...kids.filter((x) => x !== null));
     return el;
   };
-  const button = (label, hint, fn, cls) => h("button", { type: "button", title: hint, class: cls, on: { click: fn } }, label);
+  const ICONS = {
+    First: "M2 2h2v12H2zM14 2v12L5 8z", Back: "M10.5 1.5l2 2L8 8l4.5 4.5-2 2L4 8z", Next: "M5.5 1.5l-2 2L8 8l-4.5 4.5 2 2L12 8z", Last: "M12 2h2v12h-2zM2 2v12l9-6z",
+    Play: "M3 1v14l11-7z", Pause: "M3 2h4v12H3zM9 2h4v12H9z",
+  };
+  const setIcon = (b, name, hint) => {
+    b.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
+    b.setAttribute("aria-label", name);
+    b.title = `${name} (${hint})`;
+    return b;
+  };
+  const button = (name, hint, fn, cls) => setIcon(h("button", { type: "button", class: cls, on: { click: fn } }), name, hint);
 
   const mount = (host, viz) => {
-    let steps = [], i = 0, timer = null;
+    let steps = [], i = 0, timer = null, until = Infinity;
 
     const tabs = h("div", { class: "tabs", role: "group", "aria-label": "Examples" });
     const presetButtons = viz.presets.map((p) => {
@@ -66,14 +76,24 @@ const Player = (() => {
       return b;
     });
 
-    const backBtn = button("Back", "Left arrow", () => { stop(); show(i - 1); });
-    const nextBtn = button("Next", "Right arrow", () => { stop(); show(i + 1); }, "next");
-    const playBtn = button("Play", "Space", () => toggle());
-    const scrub = h("input", { type: "range", min: 0, max: 0, value: 0, "aria-label": "Step", on: { input: () => { stop(); show(+scrub.value); } } });
+    const go = (to) => { stop(); show(to); };
+    const firstBtn = button("First", "Home", () => go(0));
+    const backBtn = button("Back", "left arrow", () => go(i - 1));
+    const nextBtn = button("Next", "right arrow", () => go(i + 1), "next");
+    const lastBtn = button("Last", "End", () => go(steps.length - 1));
+    const playBtn = button("Play", "space", () => toggle());
+    let speed = 1;
+    const speedBtn = h("button", { type: "button", class: "speed", title: "Playing speed", "aria-label": "Playing speed", on: { click: () => {
+      speed = { 1: 2, 2: 4, 4: 0.5, 0.5: 1 }[speed];
+      speedBtn.textContent = `${speed}\u00d7`;
+      if (timer) schedule();
+    } } }, "1\u00d7");
+    const scrub = h("input", { class: "scrub", type: "range", min: 0, max: 0, value: 0, "aria-label": "Step", on: { input: () => { stop(); show(+scrub.value); } } });
     const count = h("output", { class: "count" });
     const caption = h("p", { class: "caption", "aria-live": "polite" });
-    const stage = h("div", { class: "stage" });
+    const stage = h("div", { class: "stage" }), view = h("div", { class: "view" }, stage);
     const codeList = h("ol", { class: "code" });
+    const trace = h("ol", { class: "trace" });
 
     const fields = {}, rows = [];
     const error = h("p", { class: "form-error", role: "alert", hidden: true });
@@ -84,32 +104,40 @@ const Player = (() => {
         f.type === "select"
           ? h("select", { id, name: f.name }, ...f.options.map(([v, l]) => h("option", { value: v }, l)))
           : f.type === "lines"
-            ? h("textarea", { id, name: f.name, rows: f.rows || 4, spellcheck: "false" })
+            ? h("textarea", { id, name: f.name, rows: Math.min(4, f.rows || 4), spellcheck: "false" })
             : h("input", { id, name: f.name, type: "text", inputmode: f.numeric ? "decimal" : undefined, autocomplete: "off", spellcheck: "false" });
       if (f.hint) input.setAttribute("aria-describedby", id + "-hint");
       fields[f.name] = input;
-      const row = h("div", { class: "field" }, h("label", { for: id }, f.label), input, f.hint ? h("p", { class: "hint", id: id + "-hint" }, f.hint) : "");
+      const short = f.type === "select" ? f.options.every((o) => o[1].length < 16) : f.type !== "lines" && viz.presets.every((p) => String(p.raw[f.name] ?? "").length < 8) && (f.hint || "").length < 34;
+      const row = h("div", { class: short ? "field" : "field wide" }, h("label", { for: id }, f.label), input, f.hint ? h("p", { class: "hint", id: id + "-hint" }, f.hint) : "");
       if (f.when) rows.push([row, f.when]);
       form.append(row);
     }
     // A field with `when: [name, value]` only shows while that choice is made.
     const showRows = () => rows.forEach(([row, [name, ...values]]) => (row.hidden = !values.includes(fields[name].value)));
-    form.addEventListener("change", showRows);
+    form.addEventListener("change", (e) => { showRows(); if (e.target.matches("select")) runForm(); });
     form.append(error, h("button", { type: "submit", class: "run" }, "Run"));
 
-    host.replaceChildren(tabs, h("div", { class: "controls" }, backBtn, nextBtn, playBtn, scrub, count), caption, stage);
-    // Everything that is not the diagram folds away, above the notes.
-    const extras = document.querySelector(".extras");
-    const fold = (label, body) => h("details", {}, h("summary", {}, label), body);
-    if (viz.pseudocode) extras.prepend(fold(viz.codeTitle || "Code", codeList));
-    if (viz.fields && viz.fields.length) extras.prepend(fold("Try your own", form));
+    let deck;
+    // Drawing on the left with its caption and controls, everything about it on the right.
+    const roomy = matchMedia("(min-width: 961px)").matches;
+    const pane = (label, body, cls = "") => h("details", { class: "pane " + cls, open: roomy }, h("summary", {}, label), body);
+    host.classList.add("bench");
+    host.replaceChildren(
+      h("div", { class: "main" }, tabs, view,
+        deck = h("div", { class: "deck" }, caption, h("div", { class: "controls" }, playBtn, firstBtn, backBtn, nextBtn, lastBtn, speedBtn, scrub, count))),
+      h("div", { class: "side-col" },
+        viz.fields && viz.fields.length ? pane("Input", form) : null,
+        viz.pseudocode ? pane(viz.codeTitle || "Code", codeList) : null,
+        pane("Steps so far", trace, "log"))
+    );
 
     /* On a phone a wide diagram scrolls inside its panel. Keep whatever is
        active in sight. */
     const follow = () => {
       for (const box of stage.querySelectorAll(".scroll")) {
         if (box.scrollWidth <= box.clientWidth + 4) continue;
-        const hot = box.querySelector(":is(.cell, .node):is(.t-active, .t-error)") || box.querySelector(".t-active");
+        const hot = box.querySelector('[data-k="now"]') || box.querySelector(":is(.cell, .node):is(.t-active, .t-error)") || box.querySelector(".t-active");
         if (!hot) continue;
         const a = box.getBoundingClientRect(), b = hot.getBoundingClientRect();
         if (b.left >= a.left && b.right <= a.right) continue;
@@ -118,17 +146,31 @@ const Player = (() => {
       }
     };
 
+    /* The log holds the steps up to this one, so it never gives away the next. */
+    const log = () => {
+      while (trace.children.length > i + 1) trace.lastChild.remove();
+      while (trace.children.length <= i) {
+        const at = trace.children.length, b = h("button", { type: "button", on: { click: () => go(at) } });
+        b.innerHTML = `<i>${at + 1}</i><span>${Draw.rich(steps[at].caption)}</span>`;
+        trace.append(h("li", {}, b));
+      }
+      [...trace.children].forEach((li, j) => (j === i ? li.firstChild.setAttribute("aria-current", "step") : li.firstChild.removeAttribute("aria-current")));
+      trace.scrollTop = trace.scrollHeight;
+    };
+
     const show = (to) => {
       const prev = steps[i];
       i = Math.max(0, Math.min(steps.length - 1, to));
       const s = steps[i];
-      patch(stage, viz.view(s.state, prev && prev.state), true);
-      caption.textContent = s.caption;
+      patch(stage, viz.view(s.state, prev && prev.state), stage.hasChildNodes());
+      caption.innerHTML = Draw.rich(s.caption);
       scrub.value = i;
+      scrub.style.setProperty("--p", i / Math.max(1, steps.length - 1));
+      log();
       scrub.setAttribute("aria-valuetext", `Step ${i + 1} of ${steps.length}`);
-      count.textContent = `${i + 1} of ${steps.length}`;
-      backBtn.disabled = i === 0;
-      nextBtn.disabled = i === steps.length - 1;
+      count.textContent = `${i + 1} / ${steps.length}`;
+      firstBtn.disabled = backBtn.disabled = i === 0;
+      lastBtn.disabled = nextBtn.disabled = i === steps.length - 1;
       [...codeList.children].forEach((li, j) => {
         const on = j + 1 === s.codeLine;
         li.classList.toggle("on", on);
@@ -136,19 +178,46 @@ const Player = (() => {
         else li.removeAttribute("aria-current");
       });
       follow();
-      // Let the stage grow but never shrink mid-run, so the page does not jump.
-      stage.style.minHeight = Math.max(parseFloat(stage.style.minHeight) || 0, stage.offsetHeight) + "px";
     };
+    /* Lay out every step out of sight, then size the drawing so that the
+       tallest one fits between the tabs and the controls. Nothing jumps while
+       stepping, and nothing hides under the controls. */
+    const fit = () => {
+      const wide = matchMedia("(min-width: 961px)").matches, top = (el) => el.getBoundingClientRect().top + scrollY;
+      const probe = h("div", { class: "stage probe" });
+      host.style.minHeight = wide ? Math.max(480, innerHeight - top(host)) + "px" : "";
+      view.after(probe);
+      const across = view.clientWidth;
+      probe.style.width = across + "px";
+      let tall = 0, broad = 1;
+      steps.forEach((s, j) => {
+        probe.innerHTML = viz.view(s.state, j ? steps[j - 1].state : undefined);
+        tall = Math.max(tall, probe.offsetHeight);
+        const r = [...probe.querySelectorAll(".panel")].map((p) => p.getBoundingClientRect());
+        broad = Math.max(broad, Math.max(...r.map((x) => x.right)) - Math.min(...r.map((x) => x.left)));
+      });
+      probe.remove();
+      const room = innerHeight - top(view) - deck.offsetHeight;
+      const z = wide ? Math.max(0.65, Math.min(1.3, room / tall, across / (broad + 52))) : 1;
+      view.style.setProperty("--z", z);
+      view.style.minHeight = tall * z + "px";
+    };
+    let settle;
+    addEventListener("resize", () => { clearTimeout(settle); settle = setTimeout(fit, 120); });
+    document.fonts.ready.then(() => steps.length && fit());
+
     const load = (input) => {
       stop();
       steps = viz.generateSteps(input);
       const code = typeof viz.pseudocode === "function" ? viz.pseudocode(input) : viz.pseudocode || [];
       codeList.replaceChildren(...code.map((l) => h("li", {}, l || " ")));
       i = 0;
+      trace.replaceChildren();
       scrub.max = steps.length - 1;
-      stage.style.minHeight = "";
+      scrub.style.setProperty("--n", Math.max(1, steps.length - 1));
       stage.replaceChildren();
       show(0);
+      fit();
     };
     const usePreset = (p) => {
       presetButtons.forEach((b, j) => b.setAttribute("aria-pressed", String(viz.presets[j] === p)));
@@ -157,11 +226,14 @@ const Player = (() => {
       fail("");
       const r = viz.parseInput(p.raw);
       if (!r.ok) throw new Error(`Preset "${p.label}" does not parse: ${r.error}`);
+      const was = steps[i];
       load(r.input);
+      if (was && viz.resume) show(viz.resume(was.state, steps));
     };
     const fail = (msg) => {
       error.textContent = msg;
       error.hidden = !msg;
+      if (msg) form.closest("details").open = true;
     };
     const runForm = () => {
       const raw = Object.fromEntries(Object.entries(fields).map(([k, el]) => [k, el.value]));
@@ -170,22 +242,24 @@ const Player = (() => {
       fail("");
       presetButtons.forEach((b) => b.setAttribute("aria-pressed", "false"));
       load(r.input);
+      return true;
     };
 
     // Long captions stay up longer.
     const schedule = () => {
       clearTimeout(timer);
-      const ms = Math.max(1100, 600 + steps[i].caption.length * 26);
+      const ms = Math.max(1100, 600 + steps[i].caption.length * 26) / speed;
       timer = setTimeout(() => {
         show(i + 1);
-        if (i >= steps.length - 1) stop();
+        if (i >= Math.min(until, steps.length - 1)) stop();
         else schedule();
       }, ms);
     };
-    const setPlay = (on) => (playBtn.textContent = on ? "Pause" : "Play");
+    const setPlay = (on) => setIcon(playBtn, on ? "Pause" : "Play", "space");
     const stop = () => {
       clearTimeout(timer);
       timer = null;
+      until = Infinity;
       setPlay(false);
     };
     const toggle = () => {
@@ -196,19 +270,30 @@ const Player = (() => {
     };
 
     /* Views can mark something as data-set="field=value". Clicking it changes
-       that input and plays the result, so a diagram can be its own form. */
+       that input and plays the result, so a diagram can be its own form.
+       data-add puts the value on the end of a list instead and plays only what
+       is new. A visualization's resume(oldState, newSteps) picks where to carry
+       on after a data-set, so switching one setting keeps your place. */
     const poke = (e) => {
-      const el = e.target.closest("[data-set]");
+      const el = e.target.closest("[data-set], [data-add]");
       if (!el || (e.type === "keydown" && e.key !== "Enter" && e.key !== " ")) return;
       e.preventDefault();
       e.stopPropagation();
-      const [name, value] = el.dataset.set.split("=");
-      const k = el.dataset.k;
-      fields[name].value = value;
+      const { set, add, k } = el.dataset, [name, value] = (set ?? add).split("=");
+      const before = fields[name].value, was = steps[i], old = steps;
+      fields[name].value = add === undefined ? value : `${before} ${value}`.trim();
       showRows();
-      runForm();
+      if (!runForm()) return void (fields[name].value = before);
       stage.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true });
-      if (steps.length > 1) toggle();
+      const from = viz.resume ? viz.resume(was.state, steps) : 0;
+      if (add !== undefined) {
+        let same = 0;
+        while (same < old.length && same < steps.length && old[same].caption === steps[same].caption) same++;
+        show(Math.max(0, same - 1));
+        toggle();
+        until = steps.length - 2; // leave the closing summary for later
+      } else if (from > 0) show(from);
+      else if (steps.length > 1) toggle();
     };
     stage.addEventListener("click", poke);
     stage.addEventListener("keydown", poke);
@@ -216,13 +301,18 @@ const Player = (() => {
     document.addEventListener("keydown", (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, select, textarea")) return;
       if (e.key === " " && !e.target.closest("button, a, summary")) toggle();
-      else if (e.key === "ArrowRight") { stop(); show(i + 1); }
-      else if (e.key === "ArrowLeft") { stop(); show(i - 1); }
+      else if (e.key === "ArrowRight") go(i + 1);
+      else if (e.key === "ArrowLeft") go(i - 1);
+      else if (e.key === "Home") go(0);
+      else if (e.key === "End") go(steps.length - 1);
       else return;
       e.preventDefault();
     });
 
     usePreset(viz.presets[0]);
+    // If the column is too long for the window, start with the input folded.
+    const col = host.querySelector(".side-col");
+    if (roomy && viz.pseudocode && viz.fields?.length && col.scrollHeight > col.clientHeight + 2) form.closest("details").open = false;
     return { show, get steps() { return steps; }, get index() { return i; } };
   };
 

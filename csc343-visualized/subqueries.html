@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Subqueries, CSC343</title>
 <meta name="description" content="Subqueries: When does the inner query run? A step-by-step diagram for CSC343.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f6b78'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.55 0.18 195)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,16 +17,25 @@
 <body data-page="subqueries">
 <header class="masthead"></header>
 <main>
+<div class="title">
+<div>
 <h1>Subqueries</h1>
 <p class="lead">When does the inner query run?</p>
-<div data-viz="Subqueries"></div>
-<p class="remember"><b>Remember:</b> A correlated subquery mentions the outer row, so it runs again for each one. An uncorrelated one gives the same answer every time.</p>
-<div class="extras">
-<details><summary>Assumptions</summary><ul class="notes">
-<li>This is what the query means. A real database may find a faster way to the same answer.</li>
-</ul></details>
 </div>
-<nav class="pager" aria-label="Topics"></nav>
+<dl class="formal">
+<div><dt>Correlated</dt><dd><math displaystyle="true"><mrow><mo stretchy="false">{</mo><mi>r</mi><mo>∈</mo><mi>R</mi><mo stretchy="false" lspace="0.3em" rspace="0.3em">|</mo><mi mathvariant="normal">cond</mi><mo stretchy="false">(</mo><mi>r</mi><mo>,</mo><mi>Q</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo stretchy="false">}</mo></mrow></math></dd></div>
+</dl>
+</div>
+<div data-viz="Subqueries"></div>
+<div class="after">
+<p class="remember"><b>Remember.</b> A correlated subquery mentions the outer row, so it runs again for each one. An uncorrelated one gives the same answer every time.</p>
+<section>
+<h2>Assumptions</h2>
+<ul class="notes">
+<li>This is what the query means. A real database may find a faster way to the same answer.</li>
+</ul>
+</section>
+</div>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>

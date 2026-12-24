@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BCNF decomposition, CSC343</title>
 <meta name="description" content="BCNF decomposition: How do you split a table so each fact is stored once? A step-by-step diagram for CSC343.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f6b78'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.55 0.18 195)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,19 +17,28 @@
 <body data-page="bcnf">
 <header class="masthead"></header>
 <main>
+<div class="title">
+<div>
 <h1>BCNF decomposition</h1>
 <p class="lead">How do you split a table so each fact is stored once?</p>
+</div>
+<dl class="formal">
+<div><dt>BCNF</dt><dd><math displaystyle="true"><mrow><mi>X</mi><mo>→</mo><mi>Y</mi><mtext>&#160;nontrivial</mtext><mo lspace="0.4em" rspace="0.4em">⟹</mo><mi>X</mi><mtext>&#160;is a superkey</mtext></mrow></math></dd></div>
+</dl>
+</div>
 <div data-viz="Bcnf"></div>
-<p class="remember"><b>Remember:</b> After a split, check the smaller relations again. They can break BCNF through dependencies you were never given directly.</p>
-<div class="extras">
-<details><summary>Assumptions</summary><ul class="notes">
+<div class="after">
+<p class="remember"><b>Remember.</b> After a split, check the smaller relations again. They can break BCNF through dependencies you were never given directly.</p>
+<section>
+<h2>Assumptions</h2>
+<ul class="notes">
 <li>Attributes are single letters. ABC means the set {A, B, C}.</li>
 <li>Given dependencies are tried in the order listed. Only if none applies are other subsets tried, smallest first. A different order can give a different, equally valid, decomposition.</li>
 <li>Splitting on X uses its whole closure within the relation, not just the right side of the dependency.</li>
 <li>BCNF decomposition always lets you rebuild the original data, but it may leave a dependency that no single table can check. The last step says when that happens.</li>
-</ul></details>
+</ul>
+</section>
 </div>
-<nav class="pager" aria-label="Topics"></nav>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>

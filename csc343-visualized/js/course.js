@@ -2,6 +2,7 @@
 const COURSE = {
   "code": "csc343",
   "name": "Introduction to Databases",
+  "math": true,
   "visualizations": [
     {
       "slug": "relational-algebra",
