@@ -13,17 +13,32 @@ const Inodes = (VISUALIZATIONS.Inodes = (() => {
     9: { names: { "todo.txt": 5, "copy.txt": 5 } },
     10: { names: { "cat.jpg": 6 } },
     11: { data: "buy milk" },
-    12: { data: "cat, part 0" }, 13: { data: "cat, part 1" }, 14: { data: "cat, part 2" }, 15: { data: "cat, part 3" },
+    12: { data: "cat, part 0" },
+    13: { data: "cat, part 1" },
+    14: { data: "cat, part 2" },
+    15: { data: "cat, part 3" },
     16: { pointers: [17, 18] },
-    17: { data: "cat, part 4" }, 18: { data: "cat, part 5" },
+    17: { data: "cat, part 4" },
+    18: { data: "cat, part 5" },
   };
   return {
-    id: "inodes",
+    colours: { active: "Being read now", done: "Already read", error: "Not found" },
     INODES,
     BLOCKS,
     fields: [
-      { name: "path", label: "Path", type: "select", options: ["/home/todo.txt", "/home/copy.txt", "/pics/cat.jpg", "/pics/dog.jpg"].map((p) => [p, p]) },
-      { name: "block", label: "Block of the file to read", type: "text", numeric: true, hint: "0 is the first. cat.jpg has six." },
+      {
+        name: "path",
+        label: "Path",
+        type: "select",
+        options: ["/home/todo.txt", "/home/copy.txt", "/pics/cat.jpg", "/pics/dog.jpg"].map((p) => [p, p]),
+      },
+      {
+        name: "block",
+        label: "Block of the file to read",
+        type: "text",
+        numeric: true,
+        hint: "0 is the first. cat.jpg has six.",
+      },
     ],
     presets: [
       { label: "A small file", raw: { path: "/home/todo.txt", block: "0" } },
@@ -33,32 +48,76 @@ const Inodes = (VISUALIZATIONS.Inodes = (() => {
     ],
     parseInput(raw) {
       const b = Parse.whole(raw.block, { name: "Block", lo: 0, hi: 7 });
-      return b.error ? { ok: false, error: b.error } : { ok: true, input: { path: raw.path, block: b.value } };
+      return b.error
+        ? { ok: false, error: b.error }
+        : { ok: true, input: { path: raw.path, block: b.value } };
     },
     generateSteps({ path, block }) {
       const parts = path.split("/").filter(Boolean);
       const reads = [];
-      let ino = 2, at = -1, open = null, blk = null, pick = null, phase = "start", failed = false;
-      const { steps, say } = Track(() => ({ parts, at, reads, ino: open, inode: open && INODES[open], blk, content: blk && BLOCKS[blk], pick, phase, failed }));
-      const inode = (n, why) => { open = n; blk = null; pick = null; phase = "inode"; reads.push("inode " + n); say(why); };
-      const data = (n, why) => { blk = n; pick = null; phase = "block"; reads.push("block " + n); say(why); };
-      say(`Find ${path} and read block ${block} of it. All we know at the start is that the root directory is inode 2.`);
+      let ino = 2;
+      let at = -1;
+      let open = null;
+      let blk = null;
+      let pick = null;
+      let phase = "start";
+      let failed = false;
+      const { steps, say } = Track(() => ({
+        parts,
+        at,
+        reads,
+        ino: open,
+        inode: open && INODES[open],
+        blk,
+        content: blk && BLOCKS[blk],
+        pick,
+        phase,
+        failed,
+      }));
+      const inode = (n, why) => {
+        open = n;
+        blk = null;
+        pick = null;
+        phase = "inode";
+        reads.push("inode " + n);
+        say(why);
+      };
+      const data = (n, why) => {
+        blk = n;
+        pick = null;
+        phase = "block";
+        reads.push("block " + n);
+        say(why);
+      };
+      say(
+        `Find ${path} and read block ${block} of it. All we know at the start is that the root directory is inode 2.`
+      );
       inode(ino, "Read inode 2, the root directory. It says the directory's contents are in block 8.");
       for (const [i, name] of parts.entries()) {
         at = i;
         const from = INODES[ino][1][0];
-        data(from, `Read block ${from}. A directory is just a list of names and inode numbers. Look for "${name}".`);
+        data(
+          from,
+          `Read block ${from}. A directory is just a list of names and inode numbers. Look for "${name}".`
+        );
         const next = BLOCKS[from].names[name];
         if (!next) {
           failed = true;
-          say(`"${name}" is not in the list, so opening the file fails. That took ${reads.length} disk reads.`);
+          say(
+            `"${name}" is not in the list, so opening the file fails. That took ${reads.length} disk reads.`
+          );
           return steps;
         }
         pick = name;
         say(`"${name}" is inode ${next}.`);
         ino = next;
         const last = i === parts.length - 1;
-        inode(next, `Read inode ${next}. It is a ${INODES[next][0]}${last ? ", and it lists where the data is. The name is not in here" : ""}.`);
+        inode(
+          next,
+          `Read inode ${next}. It is a ${INODES[next][0]}${
+            last ? ", and it lists where the data is. The name is not in here" : ""
+          }.`
+        );
       }
       at = parts.length;
       const [, direct, indirect] = INODES[ino];
@@ -81,7 +140,9 @@ const Inodes = (VISUALIZATIONS.Inodes = (() => {
       }
       data(target, `Read block ${target}. This is the data: "${BLOCKS[target].data}".`);
       phase = "end";
-      say(`One block of data cost ${reads.length} disk reads. This is why systems keep recent inodes and directories in memory.`);
+      say(
+        `One block of data cost ${reads.length} disk reads. This is why systems keep recent inodes and directories in memory.`
+      );
       return steps;
     },
   };

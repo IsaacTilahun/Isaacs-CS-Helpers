@@ -1,45 +1,50 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="--hue: 230">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Race conditions and locks, CSC369</title>
-<meta name="description" content="Race conditions and locks: How can two threads count to 2 and get 1? A step-by-step diagram for CSC369.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke-width='2' stroke='oklch(0.6 0.17 230)'%3E%3Cpath d='M10 7v3M4 13v-3h12v3M2 13h5v5H2zM13 13h5v5h-5z'/%3E%3Cpath fill='oklch(0.6 0.17 230)' d='M7 2h6v5H7z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital@1&amp;display=swap">
+<title>Race conditions and locks - CSC369</title>
+<meta name="description" content="How can two threads count to 2 and get 1? A step-by-step diagram for CSC369 Operating Systems.">
+<meta property="og:title" content="Race conditions and locks - CSC369">
+<meta property="og:description" content="How can two threads count to 2 and get 1? A step-by-step diagram for CSC369 Operating Systems.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' fill='hsl(230 65%25 40%25)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="kit/site.css">
-<link rel="stylesheet" href="course.css">
-<script src="js/course.js"></script>
-<script src="kit/site.js"></script>
+<script src="kit/theme.js"></script>
 </head>
-<body data-page="race-condition">
-<header class="masthead"></header>
+<body>
+<header>
+<a href="https://isaactilahun.github.io/cs-visualized/">Isaac's CS Course Helpers</a> / <a href="index.html">CSC369 Operating Systems</a>
+<button type="button" class="theme">Dark</button>
+</header>
 <main>
-<div class="title">
-<div>
 <h1>Race conditions and locks</h1>
-<p class="lead">How can two threads count to 2 and get 1?</p>
-</div>
-<dl class="formal">
-<div><dt>Not atomic</dt><dd><math displaystyle="true"><mrow><mtext class="tt">count++</mtext><mo>=</mo><mtext class="tt">load</mtext><mo>≺</mo><mtext class="tt">add</mtext><mo>≺</mo><mtext class="tt">store</mtext></mrow></math></dd></div>
-</dl>
-</div>
+<p class="question">How can two threads count to 2 and get 1?</p>
+<p class="idea">count++ looks like one action but is really three: read, add, write. If two threads mix their steps, one of the additions can vanish.</p>
 <div data-viz="RaceCondition"></div>
-<div class="after">
-<p class="remember"><b>Remember.</b> <code>count++</code> is three instructions, and a switch can happen between any of them. A lock makes the three act like one.</p>
-<section>
-<h2>Assumptions</h2>
-<ul class="notes">
+<section class="about">
+<h2>Remember</h2>
+<p><code>count++</code> is three instructions, and a switch can happen between any of them. A lock makes the three act like one.</p>
+<h2>In symbols</h2>
+<dl>
+<dt>Not atomic</dt><dd><math displaystyle="true"><mrow><mtext style="font-family:monospace">count++</mtext><mo>=</mo><mtext style="font-family:monospace">load</mtext><mo>≺</mo><mtext style="font-family:monospace">add</mtext><mo>≺</mo><mtext style="font-family:monospace">store</mtext></mrow></math></dd>
+</dl>
+<h2>What this page assumes</h2>
+<ul>
 <li>Each thread has its own register. The order of the steps is fixed by the schedule you pick.</li>
 </ul>
 </section>
-</div>
+<nav class="turn" aria-label="Topics">
+<span>Previous: <a href="page-replacement.html">Page replacement</a></span>
+<span>Next: <a href="bounded-buffer.html">Producer and consumer</a></span>
+</nav>
 </main>
-<footer class="foot"></footer>
+<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
+<script src="kit/dom.js"></script>
+<script src="kit/share.js"></script>
+<script src="kit/controls.js"></script>
+<script src="kit/pointer.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/race-condition.steps.js"></script>
 <script src="js/race-condition.view.js"></script>
