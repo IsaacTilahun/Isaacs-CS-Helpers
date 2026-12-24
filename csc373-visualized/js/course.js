@@ -2,6 +2,7 @@
 const COURSE = {
   "code": "csc373",
   "name": "Algorithm Design, Analysis and Complexity",
+  "math": true,
   "visualizations": [
     {
       "slug": "counting-inversions",

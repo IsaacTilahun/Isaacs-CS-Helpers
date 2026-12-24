@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Counting inversions, CSC373</title>
 <meta name="description" content="Counting inversions: How out of order is a list? A step-by-step diagram for CSC373.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%236b4a2b'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.55 0.18 85)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,16 +17,26 @@
 <body data-page="counting-inversions">
 <header class="masthead"></header>
 <main>
+<div class="title">
+<div>
 <h1>Counting inversions</h1>
 <p class="lead">How out of order is a list?</p>
-<div data-viz="CountingInversions"></div>
-<p class="remember"><b>Remember:</b> When an item from the right half goes first, it jumps over everything still waiting on the left. Count them all at once.</p>
-<div class="extras">
-<details><summary>Assumptions</summary><ul class="notes">
-<li>An inversion is a pair where the larger number comes first. Equal numbers are not an inversion.</li>
-</ul></details>
 </div>
-<nav class="pager" aria-label="Topics"></nav>
+<dl class="formal">
+<div><dt>Inversions</dt><dd><math displaystyle="true"><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mo stretchy="false">{</mo><mo stretchy="false">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0.3em" rspace="0.3em">|</mo><mi>i</mi><mo>&lt;</mo><mi>j</mi><mo>,</mo><mspace width="0.2em"/><msub><mi>a</mi><mi>i</mi></msub><mo>&gt;</mo><msub><mi>a</mi><mi>j</mi></msub><mo stretchy="false">}</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow></math></dd></div>
+<div><dt>Time</dt><dd><math displaystyle="true"><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo lspace="0.2em" rspace="0.2em">log</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></math></dd></div>
+</dl>
+</div>
+<div data-viz="CountingInversions"></div>
+<div class="after">
+<p class="remember"><b>Remember.</b> When an item from the right half goes first, it jumps over everything still waiting on the left. Count them all at once.</p>
+<section>
+<h2>Assumptions</h2>
+<ul class="notes">
+<li>An inversion is a pair where the larger number comes first. Equal numbers are not an inversion.</li>
+</ul>
+</section>
+</div>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>

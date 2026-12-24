@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Max flow, CSC373</title>
 <meta name="description" content="Max flow: How much can a network carry from one end to the other? A step-by-step diagram for CSC373.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%236b4a2b'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.55 0.18 85)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,19 +17,28 @@
 <body data-page="max-flow">
 <header class="masthead"></header>
 <main>
+<div class="title">
+<div>
 <h1>Max flow</h1>
 <p class="lead">How much can a network carry from one end to the other?</p>
+</div>
+<dl class="formal">
+<div><dt>Max-flow min-cut</dt><dd><math displaystyle="true"><mrow><munder><mi mathvariant="normal">max</mi><mi>f</mi></munder><mspace width="0.17em"/><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>f</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><munder><mi mathvariant="normal">min</mi><mrow><mo stretchy="false">(</mo><mi>S</mi><mo>,</mo><mi>T</mi><mo stretchy="false">)</mo></mrow></munder><mspace width="0.17em"/><mi>c</mi><mo stretchy="false">(</mo><mi>S</mi><mo>,</mo><mi>T</mi><mo stretchy="false">)</mo></mrow></math></dd></div>
+</dl>
+</div>
 <div data-viz="MaxFlow"></div>
-<p class="remember"><b>Remember:</b> A backward edge is not a real pipe. Using it cancels flow that was already sent the other way.</p>
-<div class="extras">
-<details><summary>Assumptions</summary><ul class="notes">
+<div class="after">
+<p class="remember"><b>Remember.</b> A backward edge is not a real pipe. Using it cancels flow that was already sent the other way.</p>
+<section>
+<h2>Assumptions</h2>
+<ul class="notes">
 <li>Paths are found with breadth-first search, so each one uses as few edges as possible. This version is usually called Edmonds-Karp.</li>
 <li>Neighbours are tried in alphabetical order, with t before everything else.</li>
 <li>Two edges in opposite directions between the same pair of vertices are not allowed, to keep the residual graph readable.</li>
 <li>The cut shown is the one closest to s. Other cuts may have the same capacity.</li>
-</ul></details>
+</ul>
+</section>
 </div>
-<nav class="pager" aria-label="Topics"></nav>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>

@@ -19,21 +19,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const list = COURSE.visualizations, code = COURSE.code.toUpperCase();
   const i = list.findIndex((v) => v.slug === document.body.dataset.page);
 
+  const link = (v, label) => (v ? `<a class="on" href="${v.slug}.html" title="${v.title}">${label}</a>` : "");
   document.querySelector(".masthead").innerHTML = `
     <div class="wrap">
-      ${i < 0 ? "" : `<a href="index.html">${code} ${COURSE.name}</a>`}
+      ${i < 0 ? "" : `<a class="home" href="index.html"><b>${code}</b><span>${COURSE.name}</span></a>`}
+      <nav class="turn" aria-label="Topics">${i < 0 ? "" : link(list[i - 1], "Previous") + link(list[i + 1], "Next topic")}</nav>
       <button type="button" class="theme"></button>
     </div>`;
   document.querySelector(".foot").innerHTML = `
-    <div class="wrap">
-      <p>Student-made. Not affiliated with or endorsed by the University of Toronto. <a href="${ALL_COURSES}">Other courses</a></p>
-    </div>`;
-
-  const pager = document.querySelector(".pager");
-  if (pager) {
-    const link = (v, label) => (v ? `<a href="${v.slug}.html">${label}: ${v.title}</a>` : "<span></span>");
-    pager.innerHTML = link(list[i - 1], "Previous") + link(list[i + 1], "Next");
-  }
+    <p>Student-made. Not affiliated with or endorsed by the University of Toronto. <a href="${ALL_COURSES}">Other courses</a></p>`;
 
   const btn = document.querySelector(".theme");
   const label = () => { btn.textContent = Theme.isDark() ? "Light" : "Dark"; };

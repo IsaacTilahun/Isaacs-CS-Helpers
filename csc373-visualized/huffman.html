@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Huffman codes, CSC373</title>
 <meta name="description" content="Huffman codes: How do you give common letters short codes? A step-by-step diagram for CSC373.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%236b4a2b'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.55 0.18 85)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,16 +17,25 @@
 <body data-page="huffman">
 <header class="masthead"></header>
 <main>
+<div class="title">
+<div>
 <h1>Huffman codes</h1>
 <p class="lead">How do you give common letters short codes?</p>
-<div data-viz="Huffman"></div>
-<p class="remember"><b>Remember:</b> Join the two rarest over and over. No code is the start of another, because every letter sits at a leaf.</p>
-<div class="extras">
-<details><summary>Assumptions</summary><ul class="notes">
-<li>Ties go to the letter or group that was made first. Other choices give different codes of the same total length.</li>
-</ul></details>
 </div>
-<nav class="pager" aria-label="Topics"></nav>
+<dl class="formal">
+<div><dt>Minimize</dt><dd><math displaystyle="true"><mrow><munder><mo>∑</mo><mi>c</mi></munder><mspace width="0.17em"/><mi mathvariant="normal">freq</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>·</mo><mi mathvariant="normal">depth</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo></mrow></math></dd></div>
+</dl>
+</div>
+<div data-viz="Huffman"></div>
+<div class="after">
+<p class="remember"><b>Remember.</b> Join the two rarest over and over. No code is the start of another, because every letter sits at a leaf.</p>
+<section>
+<h2>Assumptions</h2>
+<ul class="notes">
+<li>Ties go to the letter or group that was made first. Other choices give different codes of the same total length.</li>
+</ul>
+</section>
+</div>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>
