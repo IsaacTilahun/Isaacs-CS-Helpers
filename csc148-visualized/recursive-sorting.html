@@ -1,48 +1,53 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="--hue: 255">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mergesort and quicksort, CSC148</title>
-<meta name="description" content="Mergesort and quicksort: Where does the sorting actually happen? A step-by-step diagram for CSC148.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke-width='2' stroke='oklch(0.6 0.17 255)'%3E%3Cpath d='M10 7v3M4 13v-3h12v3M2 13h5v5H2zM13 13h5v5h-5z'/%3E%3Cpath fill='oklch(0.6 0.17 255)' d='M7 2h6v5H7z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital@1&amp;display=swap">
+<title>Mergesort and quicksort - CSC148</title>
+<meta name="description" content="Where does the sorting actually happen? A step-by-step diagram for CSC148 Introduction to Computer Science.">
+<meta property="og:title" content="Mergesort and quicksort - CSC148">
+<meta property="og:description" content="Where does the sorting actually happen? A step-by-step diagram for CSC148 Introduction to Computer Science.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' fill='hsl(255 65%25 40%25)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="kit/site.css">
-<link rel="stylesheet" href="course.css">
-<script src="js/course.js"></script>
-<script src="kit/site.js"></script>
+<script src="kit/theme.js"></script>
 </head>
-<body data-page="recursive-sorting">
-<header class="masthead"></header>
+<body>
+<header>
+<a href="https://isaactilahun.github.io/cs-visualized/">Isaac's CS Course Helpers</a> / <a href="index.html">CSC148 Introduction to Computer Science</a>
+<button type="button" class="theme">Dark</button>
+</header>
 <main>
-<div class="title">
-<div>
 <h1>Mergesort and quicksort</h1>
-<p class="lead">Where does the sorting actually happen?</p>
-</div>
-<dl class="formal">
-<div><dt>Mergesort</dt><dd><math displaystyle="true"><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mspace width="0.2em"/><mi>T</mi><mo stretchy="false">(</mo><mi>n</mi><mo>/</mo><mn>2</mn><mo stretchy="false">)</mo><mo>+</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo lspace="0.2em" rspace="0.2em">log</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></math></dd></div>
-<div><dt>Quicksort, worst case</dt><dd><math displaystyle="true"><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></math></dd></div>
-</dl>
-</div>
+<p class="question">Where does the sorting actually happen?</p>
+<p class="idea">Split the list, sort the two parts the same way, and put them back together. The two algorithms differ in where the work happens.</p>
 <div data-viz="RecursiveSorting"></div>
-<div class="after">
-<p class="remember"><b>Remember.</b> Mergesort splits without looking and does its work while merging. Quicksort does its work while splitting, then has nothing left to combine.</p>
-<section>
-<h2>Assumptions</h2>
-<ul class="notes">
+<section class="about">
+<h2>Remember</h2>
+<p>Mergesort splits without looking and does its work while merging. Quicksort does its work while splitting, then has nothing left to combine.</p>
+<h2>In symbols</h2>
+<dl>
+<dt>Mergesort</dt><dd><math displaystyle="true"><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mspace width="0.2em"/><mi>T</mi><mo stretchy="false">(</mo><mi>n</mi><mo>/</mo><mn>2</mn><mo stretchy="false">)</mo><mo>+</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo lspace="0.2em" rspace="0.2em">log</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></math></dd>
+<dt>Quicksort, worst case</dt><dd><math displaystyle="true"><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></math></dd>
+</dl>
+<h2>What this page assumes</h2>
+<ul>
 <li>Quicksort uses the first item as the pivot, so a list that is already sorted is its worst case.</li>
 <li>Both versions build new lists instead of sorting in place.</li>
 </ul>
 </section>
-</div>
+<nav class="turn" aria-label="Topics">
+<span>Previous: <a href="bst.html">Binary search trees</a></span>
+<span></span>
+</nav>
 </main>
-<footer class="foot"></footer>
+<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/binary-tree.js"></script>
+<script src="kit/dom.js"></script>
+<script src="kit/share.js"></script>
+<script src="kit/controls.js"></script>
+<script src="kit/pointer.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/recursive-sorting.steps.js"></script>
 <script src="js/recursive-sorting.view.js"></script>

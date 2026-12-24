@@ -1,21 +1,40 @@
 /* The same operations on a stack and on a queue, side by side. */
 const StacksQueues = (VISUALIZATIONS.StacksQueues = (() => ({
-  id: "stacks-queues",
-  fields: [{ name: "ops", label: "Operations", type: "text", hint: "Letters or numbers to add, and - to remove. Up to 24." }],
+  colours: { active: "Being added", done: "Already ran", error: "Being removed" },
+  fields: [
+    { name: "ops", label: "Operations", type: "text", hint: "Letters or numbers to add, and - to remove." },
+  ],
   presets: [
     { label: "Add three, remove three", raw: { ops: "A B C - - -" } },
     { label: "Mixed", raw: { ops: "A B - C D - - E" } },
     { label: "Removing too often", raw: { ops: "A - - B" } },
   ],
   parseInput(raw) {
-    const ops = String(raw.ops ?? "").replace(/\u2212/g, "-").trim().split(/[\s,]+/).filter(Boolean);
+    const ops = String(raw.ops ?? "")
+      .replace(/\u2212/g, "-")
+      .trim()
+      .split(/[\s,]+/)
+      .filter(Boolean);
     const odd = ops.find((o) => !/^(-|[A-Za-z0-9]{1,3})$/.test(o));
-    if (odd) return { ok: false, error: `Cannot read "${odd.slice(0, 12)}". Use up to 3 letters or digits, or - to remove.` };
-    return ops.length && ops.length <= 24 ? { ok: true, input: { ops } } : { ok: false, error: "Enter 1 to 24 operations." };
+    if (odd)
+      return {
+        ok: false,
+        error: `Cannot read "${odd.slice(0, 12)}". Use up to 3 letters or digits, or - to remove.`,
+      };
+    if (!ops.length) return { ok: false, error: "Enter at least one operation, such as A or -." };
+    const over = Parse.over(ops.length, 200, "operations");
+    return over ? { ok: false, error: over } : { ok: true, input: { ops } };
   },
   generateSteps({ ops }) {
-    const stack = [], queue = [], outS = [], outQ = [];
-    let i = -1, id = 0, hot = null, took = null, fail = false;
+    const stack = [];
+    const queue = [];
+    const outS = [];
+    const outQ = [];
+    let i = -1;
+    let id = 0;
+    let hot = null;
+    let took = null;
+    let fail = false;
     const { steps, say } = Track(() => ({ ops, i, stack, queue, outS, outQ, hot, took, fail }));
     say("Both get the same items in the same order. The difference is which one comes out.");
     ops.forEach((op, j) => {
@@ -36,7 +55,11 @@ const StacksQueues = (VISUALIZATIONS.StacksQueues = (() => ({
       }
       took = [stack.at(-1).id, queue[0].id];
       const [a, b] = [stack.at(-1), queue[0]];
-      say(a === b ? `Remove. Only ${a.t} is left, so both give the same one.` : `Remove. The stack gives ${a.t}, the newest. The queue gives ${b.t}, the oldest.`);
+      say(
+        a === b
+          ? `Remove. Only ${a.t} is left, so both give the same one.`
+          : `Remove. The stack gives ${a.t}, the newest. The queue gives ${b.t}, the oldest.`
+      );
       outS.push(stack.pop());
       outQ.push(queue.shift());
       took = null;
@@ -44,7 +67,11 @@ const StacksQueues = (VISUALIZATIONS.StacksQueues = (() => ({
     i = ops.length;
     hot = null;
     fail = false;
-    const show = (o) => o.map((x) => x.t).join(", ") || "nothing";
+    const show = (o) =>
+      Draw.some(
+        o.map((x) => x.t),
+        8
+      ) || "nothing";
     say(`Out of the stack: ${show(outS)}. Out of the queue: ${show(outQ)}.`);
     return steps;
   },

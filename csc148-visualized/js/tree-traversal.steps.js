@@ -2,36 +2,86 @@
 const TreeTraversal = (VISUALIZATIONS.TreeTraversal = (() => {
   const ORDERS = { pre: "Preorder", in: "Inorder", post: "Postorder", level: "Level order" };
   const CODE = {
-    pre: ["def preorder(t):", "    if t is None: return", "    visit(t)", "    preorder(t.left)", "    preorder(t.right)"],
-    in: ["def inorder(t):", "    if t is None: return", "    inorder(t.left)", "    visit(t)", "    inorder(t.right)"],
-    post: ["def postorder(t):", "    if t is None: return", "    postorder(t.left)", "    postorder(t.right)", "    visit(t)"],
-    level: ["def level_order(t):", "    queue = [t]", "    while queue:", "        t = queue.pop(0)", "        visit(t)", "        add t's children to queue"],
+    pre: [
+      "def preorder(t):",
+      "    if t is None: return",
+      "    visit(t)",
+      "    preorder(t.left)",
+      "    preorder(t.right)",
+    ],
+    in: [
+      "def inorder(t):",
+      "    if t is None: return",
+      "    inorder(t.left)",
+      "    visit(t)",
+      "    inorder(t.right)",
+    ],
+    post: [
+      "def postorder(t):",
+      "    if t is None: return",
+      "    postorder(t.left)",
+      "    postorder(t.right)",
+      "    visit(t)",
+    ],
+    level: [
+      "def level_order(t):",
+      "    queue = [t]",
+      "    while queue:",
+      "        t = queue.pop(0)",
+      "        visit(t)",
+      "        add t's children to queue",
+    ],
   };
   return {
-    id: "tree-traversal",
+    colours: { active: "Being visited, or still open", done: "Visited" },
     ORDERS,
     pseudocode: ({ order }) => CODE[order],
     fields: [
-      { name: "tree", label: "Tree, level by level", type: "text", hint: "Up to 15 places. Use - for a missing node, such as A B C - D." },
+      {
+        name: "tree",
+        label: "Tree, level by level",
+        type: "text",
+        hint: "Use - for a missing node, such as A B C - D.",
+      },
       { name: "order", label: "Order", type: "select", options: Object.entries(ORDERS) },
     ],
     presets: [
-      ...Object.entries(ORDERS).map(([k, l]) => ({ label: l, raw: { tree: "F B G A D - I - - C E - - H", order: k } })),
+      ...Object.entries(ORDERS).map(([k, l]) => ({
+        label: l,
+        raw: { tree: "F B G A D - I - - C E - - H", order: k },
+      })),
       { label: "Lopsided", raw: { tree: "A B - C - - - D", order: "in" } },
     ],
     parseInput(raw) {
-      const t = String(raw.tree ?? "").replace(/\u2212/g, "-").trim().split(/[\s,]+/).filter(Boolean);
-      if (!t.length || t.length > 15) return { ok: false, error: "Enter 1 to 15 places." };
+      const t = String(raw.tree ?? "")
+        .replace(/\u2212/g, "-")
+        .trim()
+        .split(/[\s,]+/)
+        .filter(Boolean);
+      if (!t.length) return { ok: false, error: "Enter at least one node, the root." };
+      const over =
+        Parse.over(t.length, 1023, "places") || Parse.over(t.filter((x) => x !== "-").length, 100, "nodes");
+      if (over) return { ok: false, error: over };
       const odd = t.find((x) => !/^(-|\w{1,3})$/.test(x));
-      if (odd) return { ok: false, error: `Cannot read "${odd.slice(0, 12)}". Use up to 3 letters or digits, or - for a missing node.` };
+      if (odd)
+        return {
+          ok: false,
+          error: `Cannot read "${odd.slice(0, 12)}". Use up to 3 letters or digits, or - for a missing node.`,
+        };
       const slots = t.map((x) => (x === "-" ? null : x));
       if (!slots[0]) return { ok: false, error: "The first place is the root, so it cannot be empty." };
       const orphan = slots.findIndex((x, i) => i && x && !slots[(i - 1) >> 1]);
-      return orphan > 0 ? { ok: false, error: `${slots[orphan]} has no parent. The place above it is empty.` } : { ok: true, input: { slots, order: raw.order } };
+      return orphan > 0
+        ? { ok: false, error: `${slots[orphan]} has no parent. The place above it is empty.` }
+        : { ok: true, input: { slots, order: raw.order } };
     },
     generateSteps({ slots, order }) {
-      const out = [], open = [], done = [];
-      let now = null, queue = null, visiting = false;
+      const out = [];
+      const open = [];
+      const done = [];
+      let now = null;
+      let queue = null;
+      let visiting = false;
       const { steps, say } = Track(() => ({ slots, order, out, open, done, now, queue, visiting }));
       const kids = (i) => [2 * i + 1, 2 * i + 2].map((c) => (slots[c] ? c : null));
       if (order === "level") {
@@ -43,19 +93,43 @@ const TreeTraversal = (VISUALIZATIONS.TreeTraversal = (() => {
           visiting = true;
           const add = kids(now).filter((c) => c !== null);
           queue.push(...add);
-          say(`Visit ${slots[now]}.${add.length ? ` Its ${add.length > 1 ? "children" : "child"} ${add.map((c) => slots[c]).join(" and ")} join${add.length > 1 ? "" : "s"} the back of the queue.` : " It has no children."}`, {}, 5);
+          say(
+            `Visit ${slots[now]}.${
+              add.length
+                ? ` Its ${add.length > 1 ? "children" : "child"} ${add
+                    .map((c) => slots[c])
+                    .join(" and ")} join${add.length > 1 ? "" : "s"} the back of the queue.`
+                : " It has no children."
+            }`,
+            {},
+            5
+          );
           done.push(now);
         }
       } else {
-        const rule = { pre: "before going into its subtrees", in: "after its left subtree and before its right one", post: "after both of its subtrees" }[order];
+        const rule = {
+          pre: "before going into its subtrees",
+          in: "after its left subtree and before its right one",
+          post: "after both of its subtrees",
+        }[order];
         say(`Visit each node ${rule}. The walk itself always goes left first.`, {}, 1);
+        const whyNow = (left, right) => {
+          if (order === "pre") return "We see it first, so visit it now.";
+          const isDone = order === "in" ? left === null : left === null && right === null;
+          if (order === "in")
+            return isDone
+              ? "Nothing on its left, so visit it now."
+              : "Its left side is finished, so visit it now.";
+          return isDone
+            ? "Nothing below it, so visit it now."
+            : "Everything below it is finished, so visit it now.";
+        };
         const visit = (i) => {
           visiting = true;
           now = i;
           out.push(i);
           const [l, r] = kids(i);
-          const why = order === "pre" ? "We see it first, so visit it now." : order === "in" ? (l === null ? "Nothing on its left, so visit it now." : "Its left side is finished, so visit it now.") : l === null && r === null ? "Nothing below it, so visit it now." : "Everything below it is finished, so visit it now.";
-          say(`${slots[i]}: ${why}`, {}, { pre: 3, in: 4, post: 5 }[order]);
+          say(`${slots[i]}: ${whyNow(l, r)}`, {}, { pre: 3, in: 4, post: 5 }[order]);
           visiting = false;
         };
         const walk = (i) => {
@@ -63,7 +137,12 @@ const TreeTraversal = (VISUALIZATIONS.TreeTraversal = (() => {
           now = i;
           const [l, r] = kids(i);
           if (order === "pre") visit(i);
-          else if ((order === "in" && l !== null) || (order === "post" && (l !== null || r !== null))) say(`Reach ${slots[i]}, but do not visit it yet. Go ${l !== null ? "left" : "right"} first.`, {}, l !== null ? 3 : 4);
+          else if ((order === "in" && l !== null) || (order === "post" && (l !== null || r !== null)))
+            say(
+              `Reach ${slots[i]}, but do not visit it yet. Go ${l !== null ? "left" : "right"} first.`,
+              {},
+              l !== null ? 3 : 4
+            );
           if (l !== null) walk(l);
           if (order === "in") visit(i);
           if (r !== null) walk(r);
@@ -75,7 +154,13 @@ const TreeTraversal = (VISUALIZATIONS.TreeTraversal = (() => {
       }
       now = null;
       visiting = false;
-      say(`${ORDERS[order]}: ${out.map((i) => slots[i]).join(" ")}.`);
+      say(
+        `${ORDERS[order]}: ${Draw.some(
+          out.map((i) => slots[i]),
+          20,
+          " "
+        )}.`
+      );
       return steps;
     },
   };
