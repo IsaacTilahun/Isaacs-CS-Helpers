@@ -1,5 +1,11 @@
 /* Run a loop and test its invariant before the loop and after every pass. */
 const LoopInvariant = (VISUALIZATIONS.LoopInvariant = (() => {
+  const larger = (x, old, v) => (v === old ? `best stays ${v}.` : `It is larger, so best becomes ${v}.`);
+  /*
+   * step works out the new value from the old one and the item x.
+   * want is the right answer, worked out from the whole list.
+   * look says in words what happened to x. Loops that add something every time leave it out.
+   */
   const LOOPS = {
     sum: {
       name: "total",
@@ -18,7 +24,29 @@ const LoopInvariant = (VISUALIZATIONS.LoopInvariant = (() => {
       from: 1,
       init: (a) => a[0],
       step: Math.max,
+      look: larger,
       want: (a) => Math.max(...a),
+    },
+    min: {
+      name: "best",
+      start: "best = A[0]",
+      body: "best = min(best, A[i])",
+      claim: "best is the smallest of the first i items",
+      from: 1,
+      init: (a) => a[0],
+      step: Math.min,
+      look: (x, old, v) => (v === old ? `best stays ${v}.` : `It is smaller, so best becomes ${v}.`),
+      want: (a) => Math.min(...a),
+    },
+    evens: {
+      name: "count",
+      start: "count = 0",
+      body: "if A[i] is even: count = count + 1",
+      claim: "count is how many of the first i items are even",
+      init: () => 0,
+      step: (v, x) => (x % 2 ? v : v + 1),
+      look: (x, old, v) => (x % 2 ? `It is odd, so count stays ${v}.` : `It is even, so count becomes ${v}.`),
+      want: (a) => a.filter((x) => x % 2 === 0).length,
     },
     bug: {
       name: "best",
@@ -27,6 +55,7 @@ const LoopInvariant = (VISUALIZATIONS.LoopInvariant = (() => {
       claim: "best is the largest of the first i items",
       init: () => 0,
       step: Math.max,
+      look: larger,
       want: (a) => Math.max(...a),
     },
   };
@@ -51,6 +80,8 @@ const LoopInvariant = (VISUALIZATIONS.LoopInvariant = (() => {
         options: [
           ["sum", "Sum"],
           ["max", "Largest"],
+          ["min", "Smallest"],
+          ["evens", "How many are even"],
           ["bug", "Largest, with a mistake"],
         ],
       },
@@ -58,6 +89,7 @@ const LoopInvariant = (VISUALIZATIONS.LoopInvariant = (() => {
     presets: [
       { label: "Sum", raw: { list: "4 7 1 6", loop: "sum" } },
       { label: "Largest", raw: { list: "3 8 5 9 2", loop: "max" } },
+      { label: "Count the even ones", raw: { list: "4 7 1 6", loop: "evens" } },
       { label: "A bug", raw: { list: "-4 -2 -7", loop: "bug" } },
     ],
     parseInput(raw) {
@@ -105,13 +137,13 @@ const LoopInvariant = (VISUALIZATIONS.LoopInvariant = (() => {
         when = `In the middle of pass ${pass}`;
         ok = claim();
         say(
-          loop === "sum"
+          !L.look
             ? `Add ${x}. ${
                 ok
                   ? "It is 0, so the claim is still true."
                   : "i has not moved yet, so right now the claim is false. That is allowed in the middle."
               }`
-            : `Look at ${x}. ${v === old ? `best stays ${v}.` : `It is larger, so best becomes ${v}.`}`,
+            : `Look at ${x}. ${L.look(x, old, v)}`,
           { mid: true },
           4
         );

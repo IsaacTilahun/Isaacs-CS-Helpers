@@ -56,6 +56,8 @@ const PumpingLemma = (VISUALIZATIONS.PumpingLemma = (() => {
           ["0", "0 times"],
           ["2", "2 times"],
           ["3", "3 times"],
+          ["4", "4 times"],
+          ["5", "5 times"],
         ],
       },
     ],
@@ -66,7 +68,7 @@ const PumpingLemma = (VISUALIZATIONS.PumpingLemma = (() => {
       { label: "One that counts", raw: { machine: "count", times: "2" } },
     ],
     parseInput: (raw) =>
-      MACHINES[raw.machine] && /^[023]$/.test(raw.times)
+      MACHINES[raw.machine] && /^[02345]$/.test(raw.times)
         ? { ok: true, input: { machine: raw.machine, times: +raw.times } }
         : { ok: false, error: "Pick a machine and a number." },
     generateSteps({ machine, times }) {

@@ -45,7 +45,7 @@ const RecursionTree = (VISUALIZATIONS.RecursionTree = (() => {
         rule: "a < b\u1d4f",
         theta,
         line: 7,
-        caption: `${a} < ${above}: the root's work outweighs everything below it combined, up to a constant. T(n) is ${theta}.`,
+        caption: `${a} < ${above}: the rows shrink so fast that the top one decides. This is the root's case. T(n) is ${theta}.`,
       };
     }
     if (a === above) {
@@ -55,7 +55,7 @@ const RecursionTree = (VISUALIZATIONS.RecursionTree = (() => {
         rule: "a = b\u1d4f",
         theta,
         line: 8,
-        caption: `${a} = ${above}: there are log n levels (plus one) and each costs ${
+        caption: `${a} = ${above}: every row costs the same. There are about log n rows, and each costs ${
           isConstant ? "the same constant" : work
         }. T(n) is ${theta}.`,
       };
@@ -70,9 +70,9 @@ const RecursionTree = (VISUALIZATIONS.RecursionTree = (() => {
       rule: "a > b\u1d4f",
       theta,
       line: 9,
-      caption: `${a} > ${above}: the leaves dominate, and there are n to the power log base ${b} of ${a}, ${
-        isWhole ? "which is" : "about"
-      } ${shownExponent}. T(n) is ${theta}.`,
+      caption: `${a} > ${above}: the rows grow, so the bottom one decides. It has n^${shownExponent} leaves, and ${shownExponent} is ${
+        isWhole ? "" : "about "
+      }log base ${b} of ${a}. T(n) is ${theta}.`,
     };
   };
 
@@ -110,19 +110,19 @@ const RecursionTree = (VISUALIZATIONS.RecursionTree = (() => {
     push(
       "start",
       1,
-      `T(n) = ${a === 1 ? "" : a}T(n/${b}) + ${pow("n", k)}: solve ${calls}, and spend ${
-        k === 0 ? "constant time" : pow("n", k)
-      } splitting and combining. Here n = ${n}.`
+      `T(n) = ${a === 1 ? "" : a}T(n/${b}) + ${pow("n", k)}: a problem of size n makes ${calls}, and costs ${
+        k === 0 ? "1" : pow("n", k)
+      } itself. Here n = ${n}.`
     );
     const describe = (level) => {
       if (level.i === 0) {
-        const work = k === 0 ? "1 unit" : `${pow(String(n), k)} = ${s(level.each, "unit")}`;
-        return `The first call has size ${n} and does ${work} of work itself. The rest is left to its subproblems.`;
+        const work = k < 2 ? s(level.each, "unit") : `${pow(String(n), k)} = ${s(level.each, "unit")}`;
+        return `The first problem has size ${n} and costs ${work}. The rest of the work is done by the smaller problems below.`;
       }
       const count = level.count.toLocaleString("en");
       if (level.i === L) {
         const leaves = level.count === 1 ? "is 1 leaf" : `are ${count} leaves`;
-        return `The problems now have size 1, so the recursion stops. There ${leaves}, costing 1 each: ${s(
+        return `The problems now have size 1, so stop splitting. There ${leaves}, costing 1 each: ${s(
           level.total,
           "unit"
         )}.`;
@@ -130,28 +130,28 @@ const RecursionTree = (VISUALIZATIONS.RecursionTree = (() => {
       const each = level.each.toLocaleString("en");
       return `Level ${level.i} has ${s(level.count, "problem")} of size ${
         level.size
-      }, each costing ${each}. The level adds up to ${s(level.total, "unit")}.`;
+      }, each costing ${each}. This row adds up to ${s(level.total, "unit")}.`;
     };
     for (const level of levels) {
       shown++;
       push("expand", level.i === L ? 4 : 3, describe(level));
     }
     const sum = levels.reduce((t, l) => t + l.total, 0);
-    push("sum", 5, `Add the levels together: T(${n}) = ${sum.toLocaleString("en")}.`);
+    push("sum", 5, `Add all the rows together: T(${n}) = ${sum.toLocaleString("en")}.`);
 
     // Compare one level with the one above it. There are only three cases.
     const above = b ** k;
     const change = {
-      [-1]: "That is less than 1, so the levels shrink.",
-      0: "That is exactly 1, so every level costs the same.",
-      1: "That is more than 1, so the levels grow.",
+      [-1]: "That is less than 1, so the rows shrink.",
+      0: "That is exactly 1, so every row costs the same.",
+      1: "That is more than 1, so the rows grow.",
     }[compare(a, b, k)];
     push(
       "ratio",
       6,
-      `Each level costs a/b\u1d4f = ${a}/${above} times the one above, because there are ${a} times as many problems and each costs ${above} time${
-        above === 1 ? "" : "s"
-      } less. ${change}`
+      `Go down one row: ${a === 1 ? "just as many" : `${a} times as many`} problems, ${
+        above === 1 ? "at the same cost each" : `each ${above} times cheaper`
+      }. So a row costs ${a}/${above} of the one above. ${change}`
     );
     const { line, caption, ...verdict } = conclude(a, b, k);
     push("end", line, caption, { verdict });

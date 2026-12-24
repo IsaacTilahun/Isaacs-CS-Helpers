@@ -19,8 +19,19 @@
 <main>
 <h1>Finite automata</h1>
 <p class="question">What does it mean to be in several states at once?</p>
-<p class="idea">A machine with a few states reads a word one letter at a time and follows the arrows. If it stops in a double ring, it accepts the word.</p>
+<p class="idea">It is like a board game. You start on one circle, and each letter tells you which arrow to follow. If you finish on a double circle, the word is accepted.</p>
+<details class="words">
+<summary>New words on this page: state, accept, DFA, NFA, ε</summary>
+<dl>
+<dt>state</dt><dd>A circle: where you are now.</dd>
+<dt>accept</dt><dd>Say yes to the word.</dd>
+<dt>DFA</dt><dd>A machine with exactly one arrow for every letter, so there is never a choice.</dd>
+<dt>NFA</dt><dd>A machine that may have several choices, and tries them all at once.</dd>
+<dt>ε</dt><dd>An arrow you may follow without reading a letter.</dd>
+</dl>
+</details>
 <div data-viz="Automata"></div>
+<p><a href="quiz.html?topic=automata">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>An NFA accepts if at least one of its states is accepting when the input ends. Passing through one earlier does not count.</p>
@@ -41,7 +52,10 @@
 <span>Next: <a href="subset-construction.html">From NFA to DFA</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc236/automata">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

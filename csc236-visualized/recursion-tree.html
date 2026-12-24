@@ -19,8 +19,17 @@
 <main>
 <h1>Recursion trees</h1>
 <p class="question">Where does a divide-and-conquer algorithm spend its time?</p>
-<p class="idea">A recursive algorithm does some work and calls itself on smaller parts. Draw every call as a tree, add up each level, and you have the running time.</p>
+<p class="idea">A big job is split into smaller jobs, which are split again. Draw all the jobs as a tree, add up the work on each row, and you know how long the whole thing takes.</p>
+<details class="words">
+<summary>New words on this page: a, b, level</summary>
+<dl>
+<dt>a</dt><dd>How many smaller problems each problem makes.</dd>
+<dt>b</dt><dd>How many times smaller each of them is.</dd>
+<dt>level</dt><dd>One row of the tree.</dd>
+</dl>
+</details>
 <div data-viz="RecursionTree"></div>
+<p><a href="quiz.html?topic=recursion-tree">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>Compare a with bᵏ, not a with b. That tells you whether the work grows, shrinks or stays level as you go down.</p>
@@ -41,7 +50,10 @@
 <span>Next: <a href="automata.html">Finite automata</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc236/recursion-tree">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

@@ -1,6 +1,8 @@
 /* Runs a string through a DFA or NFA by tracking the set of active states. */
 const Automata = (VISUALIZATIONS.Automata = (() => {
   const EPS = "\u03b5";
+  /* The machine people start from when they build their own: an even number of a's. */
+  const OWN = { arrows: "even a odd\nodd a even\neven b even\nodd b odd", accept: "even" };
   /* edges are [from, to, symbols, bend]. Positions are for a 480 by 250 view. */
   const MACHINES = {
     thirds: {
@@ -68,26 +70,93 @@ const Automata = (VISUALIZATIONS.Automata = (() => {
     },
   };
 
+  /** Puts the states of a typed machine in a row, or in a circle if there are more than three. */
+  const layOut = (names) =>
+    Object.fromEntries(
+      names.map((q, i) => {
+        if (names.length <= 3) return [q, [90 + i * 150, 130]];
+        const turn = Math.PI + (i * 2 * Math.PI) / names.length;
+        return [q, [260 + Math.cos(turn) * 170, 190 + Math.sin(turn) * 110]];
+      })
+    );
+
+  /** Builds a machine from lines like "A a B": from A, reading a, go to B. */
+  const buildOwn = (raw) => {
+    const lines = String(raw.arrows ?? "")
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
+    if (!lines.length) return { error: "Write at least one arrow, like A a B." };
+    if (lines.length > 40) return { error: Parse.over(lines.length, 40, "arrows") };
+    const arrows = [];
+    for (const line of lines) {
+      const m = line.match(/^(\w{1,4})\s+(\S+)\s+(\w{1,4})$/);
+      const symbol = m && (/^(eps|epsilon|-)$/i.test(m[2]) ? EPS : m[2]);
+      if (!m || symbol.length > 1)
+        return {
+          error: `"${line.slice(0, 20)}": write an arrow like A a B. For an ${EPS} arrow, write A eps B.`,
+        };
+      arrows.push([m[1], m[3], symbol]);
+    }
+    const names = [...new Set(arrows.flatMap(([from, to]) => [from, to]))];
+    if (names.length > 8) return { error: Parse.over(names.length, 8, "states") };
+    const accept = String(raw.accept ?? "")
+      .split(/[\s,]+/)
+      .filter(Boolean);
+    const odd = accept.find((q) => !names.includes(q));
+    if (odd)
+      return { error: `No arrow touches a state called "${odd.slice(0, 10)}", so it cannot be accepting.` };
+
+    const alphabet = [...new Set(arrows.map((a) => a[2]))].filter((c) => c !== EPS).join("");
+    const edges = []; // arrows between the same two states share one line
+    for (const [from, to, symbol] of arrows) {
+      const same = edges.find((e) => e[0] === from && e[1] === to && (e[2] === EPS) === (symbol === EPS));
+      if (!same) edges.push([from, to, symbol]);
+      else if (!same[2].includes(symbol)) same[2] += symbol;
+    }
+    for (const e of edges)
+      if (
+        edges.some((f) => f !== e && ((f[0] === e[1] && f[1] === e[0]) || (f[0] === e[0] && f[1] === e[1])))
+      )
+        e[3] = e[2] === EPS ? 52 : 24;
+    const isSure = names.every((q) =>
+      [...alphabet].every((c) => edges.filter((e) => e[0] === q && e[2].includes(c)).length === 1)
+    );
+    const kind = isSure && !edges.some((e) => e[2] === EPS) ? "DFA" : "NFA";
+    return {
+      name: `Your own ${kind}`,
+      kind,
+      alphabet,
+      start: names[0],
+      accept,
+      states: layOut(names),
+      edges,
+    };
+  };
+  const machineFor = (raw) => (raw.machine === "own" ? buildOwn(raw) : MACHINES[raw.machine]);
+
   const parseInput = (raw) => {
-    const m = MACHINES[raw.machine];
+    const m = machineFor(raw);
     if (!m) return { ok: false, error: "Pick a machine." };
+    if (m.error) return { ok: false, error: m.error };
     const text = String(raw.text ?? "").trim();
     const bad = [...text].find((c) => !m.alphabet.includes(c));
     if (bad)
       return {
         ok: false,
-        error: `This machine reads only ${[...m.alphabet].join(" and ")}, so "${bad}" is not allowed.`,
+        error: `This machine reads only ${
+          [...m.alphabet].join(" and ") || "the empty string"
+        }, so "${bad}" is not allowed.`,
       };
     if (text.length > 200) return { ok: false, error: Parse.over(text.length, 200, "symbols") };
-    return { ok: true, input: { machine: raw.machine, text } };
+    return { ok: true, input: { machine: m, text } };
   };
 
   const names = (set) => (set.length ? `{${set.join(", ")}}` : "no states");
   const list = (items) =>
     items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 
-  const generateSteps = ({ machine, text }) => {
-    const m = MACHINES[machine];
+  const generateSteps = ({ machine: m, text }) => {
     const sort = (set) => Object.keys(m.states).filter((q) => set.has(q));
     const steps = [];
     let active = [];
@@ -97,7 +166,7 @@ const Automata = (VISUALIZATIONS.Automata = (() => {
         caption,
         codeLine,
         state: {
-          machine,
+          machine: m,
           text,
           phase,
           active: active.slice(),
@@ -216,26 +285,37 @@ const Automata = (VISUALIZATIONS.Automata = (() => {
         name: "machine",
         label: "Machine",
         type: "select",
-        options: Object.entries(MACHINES).map(([k, m]) => [k, m.name]),
+        options: [...Object.entries(MACHINES).map(([k, m]) => [k, m.name]), ["own", "Your own machine"]],
       },
+      {
+        name: "arrows",
+        label: "Arrows",
+        type: "lines",
+        rows: 6,
+        hint: `One per line. A a B means: from A, reading a, go to B. Write eps for ${EPS}. The first state is the start.`,
+        when: ["machine", "own"],
+      },
+      { name: "accept", label: "Accepting states", type: "text", when: ["machine", "own"] },
       {
         name: "text",
         label: "Input string",
         type: "text",
-        hint: "The first machine reads 0 and 1, the others read a and b. May be empty.",
+        hint: "Only letters the machine knows. May be empty.",
       },
     ],
     presets: [
-      { label: "NFA: third from the end", raw: { machine: "thirdLast", text: "babba" } },
-      { label: "NFA with \u03b5 arrows", raw: { machine: "union", text: "abab" } },
-      { label: "Every possibility dies", raw: { machine: "union", text: "aba" } },
-      { label: "DFA: divisible by 3", raw: { machine: "thirds", text: "10101" } },
-      { label: "DFA: ends in ab", raw: { machine: "endsAb", text: "aabba" } },
-      { label: "Empty string", raw: { machine: "union", text: "" } },
+      { label: "NFA: third from the end", raw: { machine: "thirdLast", text: "babba", ...OWN } },
+      { label: "NFA with \u03b5 arrows", raw: { machine: "union", text: "abab", ...OWN } },
+      { label: "Every possibility dies", raw: { machine: "union", text: "aba", ...OWN } },
+      { label: "DFA: divisible by 3", raw: { machine: "thirds", text: "10101", ...OWN } },
+      { label: "DFA: ends in ab", raw: { machine: "endsAb", text: "aabba", ...OWN } },
+      { label: "Empty string", raw: { machine: "union", text: "", ...OWN } },
+      { label: "Your own machine", raw: { machine: "own", text: "abba", ...OWN } },
     ],
     parseInput,
     generateSteps,
     MACHINES,
+    machineFor,
     EPS,
   };
 })());

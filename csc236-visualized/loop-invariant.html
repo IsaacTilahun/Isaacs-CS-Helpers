@@ -19,8 +19,16 @@
 <main>
 <h1>Loop invariants</h1>
 <p class="question">How do you prove that a loop works?</p>
-<p class="idea">A claim that is true before a loop and stays true after every pass must still be true when the loop ends. That is how you prove a loop works.</p>
+<p class="idea">You sort a hand of cards one at a time and make one promise: the cards in my left hand are always sorted. If you keep that promise at every step, the whole hand is sorted at the end.</p>
+<details class="words">
+<summary>New words on this page: invariant, pass</summary>
+<dl>
+<dt>invariant</dt><dd>A promise that is true before the loop and after every pass.</dd>
+<dt>pass</dt><dd>One trip through the loop.</dd>
+</dl>
+</details>
 <div data-viz="LoopInvariant"></div>
+<p><a href="quiz.html?topic=loop-invariant">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>An invariant is true before the loop and after every pass. When the loop ends, the invariant and the exit condition together give the answer.</p>
@@ -38,7 +46,10 @@
 <span>Next: <a href="recursion-tree.html">Recursion trees</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc236/loop-invariant">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>

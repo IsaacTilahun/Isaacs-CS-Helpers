@@ -19,8 +19,17 @@
 <main>
 <h1>From NFA to DFA</h1>
 <p class="question">How can a DFA copy a machine that guesses?</p>
-<p class="idea">An NFA can be in several states at once. Treat each such group as one state of a new machine, and that machine never has to guess.</p>
+<p class="idea">Imagine a maze where you may be in several rooms at once. List every group of rooms you could be in, treat each group as one big room, and there is no guessing left.</p>
+<details class="words">
+<summary>New words on this page: NFA, DFA, ∅</summary>
+<dl>
+<dt>NFA</dt><dd>A machine that can be in several states at once.</dd>
+<dt>DFA</dt><dd>A machine that is always in exactly one state.</dd>
+<dt>∅</dt><dd>The empty group: nowhere left to go.</dd>
+</dl>
+</details>
 <div data-viz="SubsetConstruction"></div>
+<p><a href="quiz.html?topic=subset-construction">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>Each DFA state is a set of NFA states: every place the NFA could be. The set accepts if anything in it accepts.</p>
@@ -39,7 +48,10 @@
 <span>Next: <a href="pumping-lemma.html">The pumping lemma</a></span>
 </nav>
 </main>
-<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/cs-visualized/feedback.html?page=csc236/subset-construction">Send feedback</a>.</p>
+<p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/dom.js"></script>
