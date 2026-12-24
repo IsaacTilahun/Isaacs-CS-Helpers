@@ -20,8 +20,9 @@
 <h1>Single-cycle datapath</h1>
 <p class="question">What lights up when a processor runs one instruction?</p>
 <p class="idea">Think of a train yard. Every instruction uses the same tracks, and switches along the way decide where the numbers go. This is the inside of a simple processor.</p>
-<details class="words">
-<summary>New words on this page: register, ALU, PC, multiplexer, control signal</summary>
+<div data-viz="Datapath">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>register</dt><dd>One of a few very fast boxes that each hold a number.</dd>
 <dt>ALU</dt><dd>The part that does the arithmetic.</dd>
@@ -29,8 +30,8 @@
 <dt>multiplexer</dt><dd>A switch that lets one of two inputs through.</dd>
 <dt>control signal</dt><dd>The setting of one switch.</dd>
 </dl>
-</details>
-<div data-viz="Datapath"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=datapath">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -63,9 +64,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/datapath.steps.js"></script>
 <script src="js/datapath.view.js"></script>
 <script src="js/datapath.live.js"></script>
+<script src="js/datapath.guess.js"></script>
 </body>
 </html>

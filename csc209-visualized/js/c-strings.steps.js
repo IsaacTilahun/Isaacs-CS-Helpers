@@ -33,14 +33,14 @@ const CStrings = (VISUALIZATIONS.CStrings = (() => {
     ],
     presets: [
       { label: "It fits", raw: { text: "cat", size: "6", call: "strcpy" } },
-      { label: "One byte short", raw: { text: "kitten", size: "6", call: "strcpy" } },
+      { label: "One byte short", raw: { text: "cat", size: "3", call: "strcpy" } },
       { label: "strncpy, no ending", raw: { text: "kitten", size: "6", call: "strncpy" } },
       { label: "strncpy, done right", raw: { text: "kitten", size: "6", call: "safe" } },
     ],
     parseInput(raw) {
       const text = String(raw.text ?? "").trim();
-      if (!/^[A-Za-z0-9]+$/.test(text))
-        return { ok: false, error: "Use letters and digits, and at least one of them." };
+      if (!/^[A-Za-z0-9 ]+$/.test(text))
+        return { ok: false, error: "Use letters, digits and spaces, and at least one letter or digit." };
       if (text.length > 60) return { ok: false, error: Parse.over(text.length, 60, "characters") };
       const n = Parse.whole(raw.size, { name: "The size", lo: 3, hi: 64 });
       if (n.error) return { ok: false, error: n.error };

@@ -53,7 +53,12 @@ Joins.view = (s) => {
     Draw.panel(
       "Result",
       Draw.table({
-        cols: ["title", "book.author_id", "author.author_id", "name"],
+        cols: [
+          "title",
+          "book.\u200bauthor_id",
+          "author.\u200bauthor_id",
+          "name",
+        ] /* may break after the dot */,
         rows: out,
         empty: "No rows yet",
       }),

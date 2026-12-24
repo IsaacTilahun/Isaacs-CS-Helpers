@@ -19,9 +19,10 @@
 <main>
 <h1>Page replacement</h1>
 <p class="question">When memory is full, which page should go?</p>
-<p class="idea">Your desk has room for three books. When you need a fourth, one has to go back to the shelf. Send back the wrong one and you will soon have to fetch it again.</p>
-<details class="words">
-<summary>New words on this page: page, frame, hit, fault, evict</summary>
+<p class="idea">Your desk has room for four books. When you need a fifth, one has to go back to the shelf. Send back the wrong one and you will soon have to fetch it again.</p>
+<div data-viz="PageReplacement">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>page</dt><dd>A block of memory: the book.</dd>
 <dt>frame</dt><dd>A place for one page: a spot on the desk.</dd>
@@ -29,8 +30,8 @@
 <dt>fault</dt><dd>It is not there and has to be fetched.</dd>
 <dt>evict</dt><dd>Send a page away to make room.</dd>
 </dl>
-</details>
-<div data-viz="PageReplacement"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=page-replacement">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -49,7 +50,7 @@
 </section>
 <nav class="turn" aria-label="Topics">
 <span>Previous: <a href="page-table.html">Page table walk</a></span>
-<span>Next: <a href="race-condition.html">Race conditions and locks</a></span>
+<span>Next: <a href="inodes.html">Inodes and file blocks</a></span>
 </nav>
 </main>
 <footer>
@@ -62,9 +63,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/page-replacement.steps.js"></script>
 <script src="js/page-replacement.view.js"></script>
 <script src="js/page-replacement.live.js"></script>
+<script src="js/page-replacement.guess.js"></script>
 </body>
 </html>

@@ -84,6 +84,8 @@ const RelationalAlgebra = (VISUALIZATIONS.RelationalAlgebra = (() => {
       .replace(/\u03c3/g, " select ")
       .replace(/\u22c8/g, " join ")
       .replace(/\u222a/g, " union ")
+      .replace(/\u2227|&&/g, " and ")
+      .replace(/(^|[\s)])-(?=[\s(]|$)/g, "$1 minus ")
       .replace(/!=|<>/g, " \u2260 ")
       .replace(/>=/g, " \u2265 ")
       .replace(/<=/g, " \u2264 ")
@@ -115,9 +117,10 @@ const RelationalAlgebra = (VISUALIZATIONS.RelationalAlgebra = (() => {
     /** Columns come before the table they belong to, so read past them and come back. */
     const withColumns = (read) => {
       const from = at;
-      while (at < words.length && next() !== "(") at++;
+      while (at < words.length && !["(", "project", "select"].includes(next())) at++;
       if (at === words.length) fail(`Put what "${words[from - 1]}" works on in brackets, like (Student).`);
-      const kid = inBrackets();
+      const start = at;
+      const kid = term();
       const end = at;
       at = from;
       const list = [read(kid.cols)];
@@ -125,7 +128,7 @@ const RelationalAlgebra = (VISUALIZATIONS.RelationalAlgebra = (() => {
         at++;
         list.push(read(kid.cols));
       }
-      if (next() !== "(") fail(`I did not expect "${words[at]}" there.`);
+      if (at !== start) fail(`I did not expect "${words[at]}" there.`);
       at = end;
       return { list, kid };
     };
@@ -216,14 +219,16 @@ const RelationalAlgebra = (VISUALIZATIONS.RelationalAlgebra = (() => {
       /** Puts the chosen pass mark into a query that says 80. */
       const mark = (x) => (Array.isArray(x) ? x.map(mark) : typeof x === "string" ? x.replace("80", min) : x);
       const known = QUERIES[raw.query];
+      // Filtering last is worth comparing with filtering first.
+      const rival = raw.query === "late" ? mark(QUERIES.best.tree) : null;
       const { tree, error } = known ? { tree: mark(known.tree) } : readQuery(raw.own);
       if (error) return { ok: false, error };
       const gone = String(raw.gone ?? "")
         .split(" ")
         .filter(Boolean);
-      return { ok: true, input: { tree, label: known ? mark(known.label) : "Your query", gone } };
+      return { ok: true, input: { tree, label: known ? mark(known.label) : "Your query", gone, rival } };
     },
-    generateSteps({ tree, label, gone = [] }) {
+    generateSteps({ tree, label, gone = [], rival }) {
       const nodes = [];
       const build = ([op, arg, ...kids]) => {
         const node = { id: nodes.length, op, arg, kids: [], rows: null };
@@ -238,8 +243,8 @@ const RelationalAlgebra = (VISUALIZATIONS.RelationalAlgebra = (() => {
       let inputs = [];
       let result = null;
       let marks = [];
-      let biggest = 0;
-      const { steps, say } = Track(() => ({ nodes, now, inputs, result, marks }));
+      let pairs = 0; // how many pairs of rows the joins looked at
+      const { steps, say } = Track(() => ({ nodes, now, inputs, result, marks, pairs }));
       say(`${label}. Start at the bottom of the tree, where the tables are.`);
       const run = (id) => {
         const nd = nodes[id];
@@ -288,10 +293,11 @@ const RelationalAlgebra = (VISUALIZATIONS.RelationalAlgebra = (() => {
             for (const q of b.rows)
               if (on.every((c) => r[a.cols.indexOf(c)] === q[b.cols.indexOf(c)]))
                 out.rows.push([...r, ...extra.map((c) => q[b.cols.indexOf(c)])]);
-          biggest = a.rows.length * b.rows.length;
+          const looked = a.rows.length * b.rows.length;
+          pairs += looked;
           text = `\u22c8 pairs up rows with the same ${on.join(", ")}. It looked at ${a.rows.length} \u00d7 ${
             b.rows.length
-          } = ${biggest} pairs and kept ${out.rows.length}.`;
+          } = ${looked} pairs and kept ${out.rows.length}.`;
         } else if (nd.op === "union") {
           const [a, b] = ins;
           const all = [...a.rows, ...b.rows];
@@ -315,9 +321,14 @@ const RelationalAlgebra = (VISUALIZATIONS.RelationalAlgebra = (() => {
       run(root.id);
       now = null;
       inputs = [];
+      const other = rival && this.generateSteps({ tree: rival, label, gone }).at(-1).state.pairs;
       say(
         `The table at the top of the tree is the answer.${
-          biggest ? ` The join looked at ${biggest} pairs of rows.` : ""
+          other !== null && other < pairs
+            ? ` It is the same answer as filtering first, but the join looked at ${pairs} pairs instead of ${other}.`
+            : pairs
+            ? ` Joining looked at ${pairs} pairs of rows.`
+            : ""
         }`
       );
       return steps;

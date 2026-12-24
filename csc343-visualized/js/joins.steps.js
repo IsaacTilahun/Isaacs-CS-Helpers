@@ -152,7 +152,10 @@ const Joins = (VISUALIZATIONS.Joins = (() => {
 
   const books = "Tides 1\nGlass Harbour 3\nSalt 1\nUnsigned NULL\nNorthbound 7";
   const authors = "1 Okafor\n2 Lindqvist\n3 Moreau\nNULL Anonymous";
-  const preset = (label, type, left = books, right = authors) => ({ label, raw: { type, left, right } });
+  const preset = (label, type, left = "Tides 1\nSalt 3\nUnsigned NULL", right = "1 Okafor\n2 Lindqvist") => ({
+    label,
+    raw: { type, left, right },
+  });
   return {
     colours: { active: "Being compared", done: "Matched", error: "No match" },
     pseudocode: ({ type }) => [
@@ -172,21 +175,21 @@ const Joins = (VISUALIZATIONS.Joins = (() => {
         label: "book: title, author_id",
         type: "lines",
         rows: 5,
-        hint: "One row per line. The last word is the key: a number or NULL.",
+        hint: "One row per line. The last word is the author_id: a number or NULL.",
       },
       {
         name: "right",
         label: "author: author_id, name",
         type: "lines",
         rows: 5,
-        hint: "One row per line. The first word is the key.",
+        hint: "One row per line. The first word is the author_id.",
       },
     ],
     presets: [
       preset("Inner", "inner"),
       preset("Left outer", "left"),
       preset("Right outer", "right"),
-      preset("Full outer, with NULL keys", "full"),
+      preset("Full outer, with NULL keys", "full", books, authors),
       preset("Duplicate keys", "left", "Tides 1\nSalt 1\nEmber 4", "1 Okafor\n1 Okafor Jr\n2 Lindqvist"),
     ],
     parseInput,

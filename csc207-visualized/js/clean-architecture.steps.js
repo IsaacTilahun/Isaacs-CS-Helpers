@@ -224,6 +224,7 @@ const CleanArchitecture = (VISUALIZATIONS.CleanArchitecture = (() => {
     ],
     presets: [
       { label: "Successful sign-up", raw: base },
+      { label: "Same sign-up, who mentions whom", raw: { ...base, show: "names" } },
       { label: "Name already taken", raw: { ...base, username: "lena" } },
       { label: "Passwords differ", raw: { ...base, repeat: "maple8" } },
     ],

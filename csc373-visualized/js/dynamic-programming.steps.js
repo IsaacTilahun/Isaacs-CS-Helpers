@@ -124,6 +124,7 @@ const DynamicProgramming = (VISUALIZATIONS.DynamicProgramming = (() => {
       { cur: [i, j], path, solution }
     );
     while (i || j) {
+      const cur = [i, j]; // the cell being explained, before the move
       const same = i && j && from[i - 1] === to[j - 1];
       let text;
       if (i && j && table[i][j] === table[i - 1][j - 1] + (same ? 0 : 1)) {
@@ -143,7 +144,7 @@ const DynamicProgramming = (VISUALIZATIONS.DynamicProgramming = (() => {
         text = `This value came from the left plus one: insert "${to[j]}".`;
       }
       path.push([i, j]);
-      push("trace", 6, text, { cur: [i, j], path, solution });
+      push("trace", 6, text, { cur, path, solution });
     }
     const n = table[from.length][to.length];
     push(
@@ -225,6 +226,7 @@ const DynamicProgramming = (VISUALIZATIONS.DynamicProgramming = (() => {
       { cur: [items.length, c], path, solution }
     );
     for (let i = items.length; i > 0; i--) {
+      const cur = [i, c]; // the cell being explained, before the move
       let text;
       if (table[i][c] !== table[i - 1][c]) {
         solution.unshift(i);
@@ -234,16 +236,30 @@ const DynamicProgramming = (VISUALIZATIONS.DynamicProgramming = (() => {
         c -= items[i - 1].weight;
       } else text = `The value is the same without item ${i}, so it is not packed.`;
       path.push([i - 1, c]);
-      push("trace", 6, text, { cur: [i - 1, c], path, solution });
+      push("trace", 6, text, { cur, path, solution });
     }
+    // Greedy, for comparison: the best value per unit of weight first.
+    let room = capacity;
+    let greedy = 0;
+    const first = items.reduce((b, it) => (it.value / it.weight > b.value / b.weight ? it : b));
+    for (const it of [...items].sort((a, b) => b.value / b.weight - a.value / a.weight))
+      if (it.weight <= room) {
+        room -= it.weight;
+        greedy += it.value;
+      }
+    const most = table[items.length][capacity];
     push(
       "end",
       undefined,
       `Done. ${
         solution.length
-          ? `Pack item${solution.length > 1 ? "s" : ""} ${Draw.some(solution)} for a value of ${
-              table[items.length][capacity]
-            }.`
+          ? `Pack item${solution.length > 1 ? "s" : ""} ${Draw.some(solution)} for a value of ${most}.${
+              greedy < most && first.weight <= capacity
+                ? ` Greedy starts with item ${
+                    items.indexOf(first) + 1
+                  }, the best value per weight, and ends with only ${greedy}.`
+                : ""
+            }`
           : "Nothing fits, so the bag stays empty."
       }`,
       { path, solution }
@@ -308,7 +324,7 @@ const DynamicProgramming = (VISUALIZATIONS.DynamicProgramming = (() => {
       },
     ],
     presets: [
-      { label: "Edit distance", raw: { ...blank, problem: "edit", from: "flour", to: "flower" } },
+      { label: "Edit distance", raw: { ...blank, problem: "edit", from: "cat", to: "cart" } },
       { label: "Shifted by one letter", raw: { ...blank, problem: "edit", from: "stone", to: "tones" } },
       { label: "From nothing", raw: { ...blank, problem: "edit", from: "", to: "graph" } },
       {

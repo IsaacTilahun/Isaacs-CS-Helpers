@@ -1,6 +1,5 @@
 /* What you can press, click and drag in this topic. Options: kit/controls.js and kit/pointer.js. */
 LinkedList.live = (() => {
-  // The list as it stands at the end of the run on screen.
   const now = (raw, end) =>
     raw.op === "wrong" || end.loop
       ? Live.words(raw.items).map((v, id) => ({ id, v }))

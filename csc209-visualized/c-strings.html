@@ -20,15 +20,16 @@
 <h1>Strings in C</h1>
 <p class="question">How does C know where a string ends?</p>
 <p class="idea">C does not write down how long a word is. It puts a stop sign after the last letter and trusts everyone to look for it. Forget the sign, and C keeps on reading.</p>
-<details class="words">
-<summary>New words on this page: char, '\0', overflow</summary>
+<div data-viz="CStrings">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>char</dt><dd>One letter. It takes one byte.</dd>
 <dt>'\0'</dt><dd>The stop sign: a byte with the value 0.</dd>
 <dt>overflow</dt><dd>Writing past the end of the space you have.</dd>
 </dl>
-</details>
-<div data-viz="CStrings"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=c-strings">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -58,9 +59,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/c-strings.steps.js"></script>
 <script src="js/c-strings.view.js"></script>
 <script src="js/c-strings.live.js"></script>
+<script src="js/c-strings.guess.js"></script>
 </body>
 </html>

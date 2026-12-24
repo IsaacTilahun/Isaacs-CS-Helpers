@@ -2,10 +2,10 @@
 Pointers.view = (s) => {
   const { hex } = Pointers;
   const RH = 32;
-  const SX = 122;
-  const CW = 100;
-  const HX = 356;
-  const W = 536;
+  const SX = 114;
+  const CW = 90;
+  const HX = 332;
+  const W = 490;
   const spot = {}; // address -> {x, y, side}
   const tone = (c, base = "") =>
     s.bad.includes(c.addr) ? "error" : s.active.includes(c.addr) ? "active" : base;

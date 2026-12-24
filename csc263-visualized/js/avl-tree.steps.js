@@ -42,12 +42,15 @@ const AvlTree = (VISUALIZATIONS.AvlTree = (() => {
   const clone = (t) =>
     t && { id: t.id, key: t.key, height: t.height, left: clone(t.left), right: clone(t.right) };
 
+  const minus = (number) => String(number).replace("-", "\u2212");
+
   const generateSteps = ({ start, insert }) => {
     const steps = [];
     let root = null;
     let quiet = true;
     let key = null;
     let done = [];
+    let stale = []; // ids of nodes whose balance factor has not been worked out again yet
     const push = (phase, codeLine, caption, marks = {}) => {
       if (quiet) return;
       steps.push({
@@ -61,6 +64,7 @@ const AvlTree = (VISUALIZATIONS.AvlTree = (() => {
           pending: insert.slice(done.length + (key === null ? 0 : 1)),
           marks: { active: [], done: [], error: [], edges: [], ...marks },
           kind: marks.kind || "",
+          stale,
         },
       });
     };
@@ -90,6 +94,7 @@ const AvlTree = (VISUALIZATIONS.AvlTree = (() => {
       const leaf = { id: k, key: k, height: 1, left: null, right: null };
       if (path.length) path[path.length - 1][0][path[path.length - 1][1]] = leaf;
       else root = leaf;
+      stale = ids();
       push(
         "insert",
         1,
@@ -105,19 +110,23 @@ const AvlTree = (VISUALIZATIONS.AvlTree = (() => {
         const [z, side] = path[i];
         const old = z.height;
         update(z);
+        stale = ids().slice(0, i);
         const b = balance(z);
+        const heights = [h(z.left), h(z.right)];
+        const why = `left height ${heights[0]}, right height ${heights[1]}, so ${heights[0]} \u2212 ${
+          heights[1]
+        } = ${minus(b)}`;
         const replace = (sub) => {
           if (i === 0) root = sub;
           else path[i - 1][0][path[i - 1][1]] = sub;
         };
         if (Math.abs(b) <= 1) {
           const same = old === z.height;
+          if (same) stale = [];
           push(
             "walk",
             3,
-            `Back up at ${z.key}: its height is ${
-              z.height
-            } and its balance factor is ${b}, which is allowed.${
+            `Back up at ${z.key}: ${why}. That is allowed.${
               same ? " Its height did not change, so nothing above it can change either." : ""
             }`,
             { active: [z.id] }
@@ -133,7 +142,7 @@ const AvlTree = (VISUALIZATIONS.AvlTree = (() => {
         push(
           "unbalanced",
           4,
-          `${z.key} has balance factor ${b}, so it leans too far. The path to ${k} goes ${side} then ${inner} from here: the ${kind} case.`,
+          `At ${z.key}: ${why}. It leans too far. The path to ${k} goes ${side} then ${inner}: the ${kind} case.`,
           trio
         );
         const turn = (nd, dir) => (dir === "right" ? rotateRight(nd) : rotateLeft(nd));
@@ -147,12 +156,13 @@ const AvlTree = (VISUALIZATIONS.AvlTree = (() => {
             6,
             `First rotate ${y.key} ${side}, so ${x.key} moves above it.${
               moved ? ` ${moved.key}, which was between them, becomes a child of ${y.key}.` : ""
-            } The path is straight now.`,
+            } The path is straight now, so one more rotation fixes it.`,
             { ...trio, active: [x.id, y.id], done: [], edges: [x.id, y.id] }
           );
         }
         const top = z[side];
         const moved = top[away];
+        stale = [];
         replace(turn(z, away));
         push(
           "rotate",
@@ -223,6 +233,7 @@ const AvlTree = (VISUALIZATIONS.AvlTree = (() => {
       },
     ],
     presets: [
+      { label: "The smallest case", raw: { start: "30 20", insert: "10" } },
       { label: "Left-left", raw: { start: "50 30 70 20 40", insert: "10" } },
       { label: "Right-right", raw: { start: "30 10 50 40 60", insert: "70" } },
       { label: "Left-right", raw: { start: "50 20 70 10 40", insert: "30" } },

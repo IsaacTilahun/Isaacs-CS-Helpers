@@ -156,7 +156,14 @@ const Inodes = (VISUALIZATIONS.Inodes = (() => {
           return steps;
         }
         pick = name;
-        say(`"${name}" is inode ${next}.`);
+        const twin = Object.keys(blocks[from].names).find(
+          (n) => n !== name && blocks[from].names[n] === next
+        );
+        say(
+          twin && !twin.startsWith(".") && !name.startsWith(".")
+            ? `"${name}" is inode ${next}, the same inode as "${twin}". Two names, one file. This is a hard link.`
+            : `"${name}" is inode ${next}.`
+        );
         ino = next;
         const last = i === parts.length - 1;
         inode(

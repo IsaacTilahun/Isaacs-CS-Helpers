@@ -61,16 +61,16 @@ const PageReplacement = (VISUALIZATIONS.PageReplacement = (() => {
         if (policy === "clock") {
           while (frames[hand].bit) {
             victim = hand;
+            frames[hand].bit = 0;
             say(
               `Fault on page ${page}. The hand is at page ${frames[hand].page}. Its bit is 1, so it gets a second chance: clear the bit and move on.`,
               { sweep: true }
             );
-            frames[hand].bit = 0;
             hand = (hand + 1) % size;
           }
           i = hand;
           victim = i;
-          say(`The hand is at page ${frames[i].page}. Its bit is 0, so it goes.`);
+          say(`Fault on page ${page}. The hand is at page ${frames[i].page}. Its bit is 0, so it goes.`);
           hand = (hand + 1) % size;
         } else {
           const rank = (f) =>
@@ -107,7 +107,7 @@ const PageReplacement = (VISUALIZATIONS.PageReplacement = (() => {
     };
   };
 
-  /* ARC, after Megiddo and Modha (2003), with their case numbers. Lists are
+  /* ARC, after Megiddo and Modha (2003). Lists are
      oldest first. T1, T2: in memory, seen once or more often. B1, B2: page
      numbers of what T1 and T2 lately gave up. p is the target size of T1. */
   const runArc = (refs, c) => {
@@ -161,7 +161,7 @@ const PageReplacement = (VISUALIZATIONS.PageReplacement = (() => {
         drop(home, x);
         L.t2.push(x);
         return say(
-          `Case 1. Page ${x} is in ${home.toUpperCase()}, so it is a hit. ${
+          `Page ${x} is in ${home.toUpperCase()}, so it is a hit. ${
             home === "t1"
               ? "It has now been seen twice and moves to the front of T2."
               : "It moves to the front of T2."
@@ -179,9 +179,7 @@ const PageReplacement = (VISUALIZATIONS.PageReplacement = (() => {
         p = top ? Math.min(c, p + by) : Math.max(0, p - by);
         phase = "ghost";
         say(
-          `Case ${top ? 2 : 3}. Fault, but ${home.toUpperCase()} remembers page ${x}: ${
-            top ? "T1" : "T2"
-          } gave it up too soon. ${
+          `Fault, but ${home.toUpperCase()} remembers page ${x}: ${top ? "T1" : "T2"} gave it up too soon. ${
             p === old
               ? `The target p stays at ${show(p)}.`
               : `${p > old ? "Raise" : "Lower"} the target p to ${show(p)}.`
@@ -200,13 +198,13 @@ const PageReplacement = (VISUALIZATIONS.PageReplacement = (() => {
         hot = L.t1[0];
         phase = "evict";
         say(
-          `Case 4. Page ${x} is new, a fault. T1 fills all of memory, so its oldest page, ${hot}, goes and is not remembered.`
+          `Page ${x} is new, a fault. T1 fills all of memory, so its oldest page, ${hot}, goes and is not remembered.`
         );
         L.t1.shift();
       } else if (all >= c) {
         if (l1 === c) L.b1.shift();
         else if (all === 2 * c) L.b2.shift();
-        replace(false, `Case 4. Page ${x} is new, a fault. `);
+        replace(false, `Page ${x} is new, a fault. `);
       }
       L.t1.push(x);
       hot = x;
@@ -214,7 +212,7 @@ const PageReplacement = (VISUALIZATIONS.PageReplacement = (() => {
       say(
         all >= c
           ? `Load page ${x} at the front of T1.`
-          : `Case 4. Page ${x} is new, a fault. Load it at the front of T1.`
+          : `Page ${x} is new, a fault. Load it at the front of T1.`
       );
     });
     return {
@@ -253,8 +251,8 @@ const PageReplacement = (VISUALIZATIONS.PageReplacement = (() => {
         label: POLICIES[policy],
         raw: { refs: stream, frames: "4", policy },
       })),
-      { label: "FIFO, 3 frames", raw: { refs: belady, frames: "3", policy: "fifo" } },
-      { label: "FIFO, 4 frames", raw: { refs: belady, frames: "4", policy: "fifo" } },
+      { label: "Belady: 3 frames", raw: { refs: belady, frames: "3", policy: "fifo" } },
+      { label: "Belady: 4 frames", raw: { refs: belady, frames: "4", policy: "fifo" } },
       { label: "Blank", raw: { refs: "", frames: "3", policy: "lru" } },
     ],
     parseInput(raw) {
@@ -279,7 +277,14 @@ const PageReplacement = (VISUALIZATIONS.PageReplacement = (() => {
       const least = count("opt");
       const s = r.faults === 1 ? "" : "s";
       r.end();
+      const smaller = policy === "fifo" && size > 1 ? run("fifo", refs, size - 1).faults : Infinity;
       if (!refs.length) r.say("Every first use of a page is a fault, whatever the policy.");
+      else if (smaller < r.faults)
+        r.say(
+          `${r.faults} faults with ${size} frames, but only ${smaller} with ${
+            size - 1
+          } on the same requests. More memory made FIFO worse. This is Belady's anomaly.`
+        );
       else
         r.say(
           `${POLICIES[policy]} had ${r.faults} fault${s}. ${

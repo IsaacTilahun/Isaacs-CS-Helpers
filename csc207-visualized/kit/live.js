@@ -40,6 +40,7 @@ const Live = {
   /**
    * Add one more item to a list of moves, after the ones already on screen.
    * Stepping back first and then adding starts a new branch from that step.
+   * While steps are still playing, quick presses all count.
    * make(raw, items) puts the list into the input. tail is the number of
    * closing steps after the last move. idle is said when the move does nothing.
    */
@@ -49,7 +50,7 @@ const Live = {
       return r.ok ? viz.generateSteps(r.input).length : list.length ? 0 : tail + 1;
     };
     let kept = items;
-    if (ctx.i < ctx.steps.length - 1 - tail) {
+    if (!ctx.playing && ctx.i < ctx.steps.length - 1 - tail) {
       // The fewest moves that reach the step on screen.
       let lo = 0;
       let hi = items.length;
@@ -62,6 +63,13 @@ const Live = {
     }
     const next = [...kept, item];
     return idle && kept.length && len(next) === len(kept) ? idle : make(raw, next);
+  },
+  /** Up to n answers to choose from: the right one and some from the pool, in natural order. */
+  choices(right, pool, n = 4) {
+    const wrong = [...new Set(pool.map(String))].filter((option) => option !== String(right));
+    return [String(right), ...wrong.slice(0, n - 1)].sort((a, b) =>
+      a.localeCompare(b, "en", { numeric: true })
+    );
   },
   /** The first of T1, T2, T3... that is not taken yet. */
   fresh(prefix, taken) {

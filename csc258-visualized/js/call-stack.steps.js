@@ -60,9 +60,17 @@ const CallStack = (VISUALIZATIONS.CallStack = (() => {
       let wrote = [];
       const { steps, say } = Track(() => ({ code: listing({ n, save }), lines, r, stack, stuck, wrote, n }));
       const at = (from, to = from) => (lines = Array.from({ length: to - from + 1 }, (_, i) => from + i));
+      const meaning =
+        n > 1
+          ? `fact(${n}) means ${
+              n > 4
+                ? `${n} \u00d7 ${n - 1} \u00d7 \u2026 \u00d7 1`
+                : Array.from({ length: n }, (_, i) => n - i).join(" \u00d7 ")
+            }.`
+          : `fact(${n}) is 1.`;
       const name = (l) => (l === 3 ? "main" : `line ${l}`);
       say(
-        `fact(${n}) calls itself, but there is only one $a0 and one $ra. Each call has to keep its own copies on the stack.`
+        `${meaning} It calls itself, but there is only one $a0 and one $ra, so each call saves its own copies on the stack.`
       );
       at(1);
       r.a0 = n;
@@ -103,7 +111,7 @@ const CallStack = (VISUALIZATIONS.CallStack = (() => {
       wrote = ["v0", "sp"];
       say(`$a0 is 0, so the answer is 1. Give back the stack space and return to line ${r.ra}.`);
       while (r.ra !== 3) {
-        const f = stack.pop();
+        const f = stack.at(-1);
         if (!f) {
           stuck = true;
           at(13, 17);
@@ -113,18 +121,22 @@ const CallStack = (VISUALIZATIONS.CallStack = (() => {
           );
           return steps;
         }
-        at(13, 17);
+        at(13, 14);
         r.a0 = f.a0;
         if (save) r.ra = f.ra;
+        wrote = save ? ["a0", "ra"] : ["a0"];
+        say(
+          `Back in fact(${f.a0}). Load $a0 = ${f.a0}${
+            save ? ` and $ra = line ${f.ra}` : ""
+          } from its frame on the stack.`
+        );
+        at(15, 17);
+        stack.pop();
         r.sp += 8;
         const before = r.v0;
         r.v0 = r.a0 * before;
-        wrote = ["a0", "v0", "sp", ...(save ? ["ra"] : [])];
-        say(
-          `Back in fact(${f.a0}). Restore ${save ? "$a0 and $ra" : "$a0"}, multiply ${
-            f.a0
-          } \u00d7 ${before} = ${r.v0}, and return to ${name(r.ra)}.`
-        );
+        wrote = ["v0", "sp"];
+        say(`Free the frame, multiply ${f.a0} \u00d7 ${before} = ${r.v0}, and return to ${name(r.ra)}.`);
       }
       at(3);
       wrote = [];

@@ -20,14 +20,15 @@
 <h1>Approximating vertex cover</h1>
 <p class="question">How do you know you are close when you cannot find the best?</p>
 <p class="idea">You want guards at street corners so that every street has a guard at one end. The fewest guards is very hard to find, but a simple rule never needs more than twice as many.</p>
-<details class="words">
-<summary>New words on this page: cover, approximation</summary>
+<div data-viz="VertexCover">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>cover</dt><dd>A choice of corners that touches every street.</dd>
 <dt>approximation</dt><dd>An answer that is not the best but is proven to be close.</dd>
 </dl>
-</details>
-<div data-viz="VertexCover"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=vertex-cover">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -57,9 +58,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/vertex-cover.steps.js"></script>
 <script src="js/vertex-cover.view.js"></script>
 <script src="js/vertex-cover.live.js"></script>
+<script src="js/vertex-cover.guess.js"></script>
 </body>
 </html>

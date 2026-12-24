@@ -158,7 +158,13 @@ const KMeans = (VISUALIZATIONS.KMeans = (() => {
       "end",
       5,
       mine - best < 0.05
-        ? `Finished with a cost of ${f(mine)}. No other starting choice tried on this data does better.`
+        ? `Finished with a cost of ${f(mine)}. No other start tried with ${k} centre${
+            k === 1 ? "" : "s"
+          } does better.${
+            k < 4 && points.length > 2 * k
+              ? ` With ${k + 1} centres the cost could be ${f(bestKnown(points, k + 1))}.`
+              : ""
+          }`
         : `Finished with a cost of ${f(mine)}, but a different start reaches ${f(
             best
           )}. The centres have settled into a poor local optimum.`,
@@ -195,10 +201,10 @@ const KMeans = (VISUALIZATIONS.KMeans = (() => {
       },
     ],
     presets: [
-      { label: "Clear clusters", raw: { points: blobs, centres: "3 5\n6 5\n5 4" } },
+      { label: "Clear clusters", raw: { points: blobs, centres: "2 2\n5 5\n8 4" } },
       { label: "Bad start", raw: { points: pairs, centres: "1.5 5\n8 8\n8 2" } },
       { label: "Same points, good start", raw: { points: pairs, centres: "3 8\n3 2\n7 5" } },
-      { label: "Too few centres", raw: { points: blobs, centres: "2 2\n8 5" } },
+      { label: "Too few centres", raw: { points: blobs, centres: "5 2\n5 8" } },
     ],
     parseInput,
     generateSteps,

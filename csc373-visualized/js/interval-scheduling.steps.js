@@ -76,12 +76,18 @@ const IntervalScheduling = (VISUALIZATIONS.IntervalScheduling = (() => {
         say(
           hit
             ? `${a.name} overlaps ${hit.name}, which is already chosen. Skip it.`
+            : rule === "finish"
+            ? `${a.name} fits. Of what is left it finishes earliest, at ${a.f}, so it leaves the most time for the rest. Take it.`
             : `${a.name} ${verb} ${key(a)}, and it fits. Take it.`
         );
       }
       now = clash = null;
       const got = acts.filter((a) => a.st === "in").length;
       const best = most(list);
+      // A better choice, found with the rule that works.
+      const better = [];
+      for (const a of [...acts].sort((x, y) => x.f - y.f))
+        if (!better.length || a.s >= better.at(-1).f) better.push(a);
       say(
         got === best
           ? `${got} chosen. ${
@@ -89,8 +95,10 @@ const IntervalScheduling = (VISUALIZATIONS.IntervalScheduling = (() => {
                 ? "No other choice can do better."
                 : `That is the best possible here, but this rule does not always manage it.`
             }`
-          : `Only ${got} chosen, but ${best} are possible. This rule does not work.`,
-        { bad: got < best }
+          : `Only ${Draw.some(acts.filter((a) => a.st === "in").map((a) => a.name))} chosen, but ${Draw.some(
+              better.map((a) => a.name)
+            )} would give ${best}. One counterexample is enough: this rule is wrong.`,
+        { bad: got < best, better: got < best ? better.map((a) => a.name) : [] }
       );
       return steps;
     },

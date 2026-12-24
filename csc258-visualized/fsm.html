@@ -20,15 +20,16 @@
 <h1>Finite state machines</h1>
 <p class="question">How does a circuit remember what it has seen?</p>
 <p class="idea">A traffic light knows which colour comes next because it remembers which colour it shows now. That one thing it remembers is its state.</p>
-<details class="words">
-<summary>New words on this page: state, clock tick, output</summary>
+<div data-viz="Fsm">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>state</dt><dd>What the machine remembers right now.</dd>
 <dt>clock tick</dt><dd>The moment when it moves to the next state.</dd>
 <dt>output</dt><dd>What the machine shows. Here it depends only on the state.</dd>
 </dl>
-</details>
-<div data-viz="Fsm"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=fsm">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -57,9 +58,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/fsm.steps.js"></script>
 <script src="js/fsm.view.js"></script>
 <script src="js/fsm.live.js"></script>
+<script src="js/fsm.guess.js"></script>
 </body>
 </html>

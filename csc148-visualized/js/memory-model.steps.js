@@ -97,71 +97,90 @@ const MemoryModel = (VISUALIZATIONS.MemoryModel = (() => {
     };
     return m;
   };
-  /* One line of Python to [code, effect, caption]. Knows only what the buttons need. */
-  const read = (line, known) => {
-    const nums = (t) =>
-      t
+  /*
+   * One line of Python to [code, effect, caption]. Knows only what the buttons
+   * need. m is the model as it stands before the line runs.
+   */
+  const read = (line, m) => {
+    const code = line.replace(/\s+/g, "");
+    if (/\d{4}/.test(code)) return { error: "Use numbers up to 999." };
+    const missing = (name) => (m.get(name) ? null : { error: `${name} has no value yet.` });
+    let match;
+    if ((match = line.match(/^([a-d])\s*=\s*\[(.*)\]$/))) {
+      const [, name, inside] = match;
+      if (inside.trim() && !/^\s*\d+\s*(,\s*\d+\s*)*,?\s*$/.test(inside))
+        return { error: "Use whole numbers in the list, with commas between them, such as a = [1, 2]." };
+      const items = inside
         .split(",")
-        .map((x) => x.trim())
-        .filter(Boolean)
+        .filter((x) => x.trim())
         .map(Number);
-    const need = (v) => (known.has(v) ? null : { error: `${v} has no value yet.` });
-    let m;
-    if (/\d{4}/.test(line)) return { error: "Use numbers up to 999." };
-    if ((m = line.match(/^([a-d]) = \[([\d, ]*)\]$/)))
+      return [line, (k) => k.bind(name, k.list(items)), `Make a new list and call it ${name}.`];
+    }
+    if ((match = code.match(/^([a-d])=([a-d])$/))) {
+      const [, name, other] = match;
       return (
-        known.add(m[1]),
-        [line, (k) => k.bind(m[1], k.list(nums(m[2]))), `Make a new list and call it ${m[1]}.`]
-      );
-    if ((m = line.match(/^([a-d]) = ([a-d])$/)))
-      return (
-        need(m[2]) ||
-        (known.add(m[1]),
-        [
+        missing(other) || [
           line,
-          (k) => k.bind(m[1], k.get(m[2])),
-          `${m[1]} now refers to the same list as ${m[2]}. No list is copied.`,
-        ])
-      );
-    if ((m = line.match(/^([a-d]) = ([a-d])\[:\]$/)))
-      return (
-        need(m[2]) ||
-        (known.add(m[1]),
-        [
-          line,
-          (k) => k.bind(m[1], k.list(k.obj(m[2]).items)),
-          `The slice makes a new list with the same items. ${m[1]} refers to the new one.`,
-        ])
-      );
-    if ((m = line.match(/^([a-d])\.append\((\d+)\)$/)))
-      return (
-        need(m[1]) || [
-          line,
-          (k) => k.obj(m[1]).items.push(+m[2]),
-          `Change the list that ${m[1]} refers to. Every name for that list sees the ${m[2]}.`,
+          (k) => k.bind(name, k.get(other)),
+          `${name} now refers to the same list as ${other}. No list is copied.`,
         ]
       );
-    if ((m = line.match(/^([a-d])\[0\] = (\d+)$/)))
+    }
+    if ((match = code.match(/^([a-d])=([a-d])\[:\]$/))) {
+      const [, name, other] = match;
       return (
-        need(m[1]) || [
+        missing(other) || [
           line,
-          (k) => (k.obj(m[1]).items[0] = +m[2]),
-          `Set the first item of the list that ${m[1]} refers to.`,
+          (k) => k.bind(name, k.list(k.obj(other).items)),
+          `The slice makes a new list with the same items. ${name} refers to the new one.`,
         ]
       );
+    }
+    if ((match = code.match(/^([a-d])\.append\((\d+)\)$/))) {
+      const [, name, item] = match;
+      return (
+        missing(name) || [
+          line,
+          (k) => k.obj(name).items.push(+item),
+          `Change the list that ${name} refers to. Every name for that list sees the ${+item}.`,
+        ]
+      );
+    }
+    if ((match = code.match(/^([a-d])\[0\]=(\d+)$/))) {
+      const [, name, item] = match;
+      if (m.get(name) && !m.obj(name).items.length)
+        return { error: `${name} is empty, so it has no item 0. Python would stop with an IndexError.` };
+      return (
+        missing(name) || [
+          line,
+          (k) => (k.obj(name).items[0] = +item),
+          `Set the first item of the list that ${name} refers to.`,
+        ]
+      );
+    }
+    if ((match = code.match(/^print\(([a-d])\)$/))) {
+      const [, name] = match;
+      return missing(name) || [line, (k) => k.print(name), `Print the list that ${name} refers to.`];
+    }
     return { error: `Cannot read "${line.slice(0, 24)}". Try a = [1, 2], b = a, b = a[:], or b.append(3).` };
   };
   const own = (text) => {
-    const known = new Set();
-    const lines = String(text ?? "")
+    const typed = String(text ?? "")
       .split("\n")
-      .map((l) => l.trim())
-      .filter(Boolean)
-      .map((l) => read(l, known));
-    const bad = lines.find((l) => l.error);
-    const over = Parse.over(lines.length, 100, "lines");
+      .map((line) => line.trim())
+      .filter(Boolean);
+    const over = Parse.over(typed.length, 100, "lines");
     if (over) return { error: over };
-    return bad || (lines.length ? { lines } : { error: "Enter at least one line, such as a = [1, 2]." });
+    if (!typed.length) return { error: "Enter at least one line, such as a = [1, 2]." };
+    const m = model();
+    const lines = [];
+    for (const line of typed) {
+      const result = read(line, m);
+      if (result.error) return result;
+      result[1](m);
+      lines.push(result);
+    }
+    return { lines };
   };
   return {
     colours: { active: "Used by this line", done: "Printed" },
@@ -174,7 +193,7 @@ const MemoryModel = (VISUALIZATIONS.MemoryModel = (() => {
         label: "Your own program",
         type: "lines",
         rows: 6,
-        hint: "a = [1, 2], b = a, b = a[:], b.append(3) or a[0] = 5.",
+        hint: "a = [1, 2], b = a, b = a[:], b.append(3), a[0] = 5 or print(a).",
       },
     ],
     presets: Object.entries(PROGRAMS).map(([k, p]) => ({ label: p.label, raw: { program: k, lines: "" } })),

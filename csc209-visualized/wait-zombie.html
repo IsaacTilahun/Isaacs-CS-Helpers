@@ -20,16 +20,17 @@
 <h1>exit, wait and zombies</h1>
 <p class="question">What is left of a process after it exits?</p>
 <p class="idea">A child process finishes and leaves a note saying how it went. The note stays on the fridge until the parent reads it. Until then the finished child is called a zombie.</p>
-<details class="words">
-<summary>New words on this page: process, exit code, wait, orphan</summary>
+<div data-viz="WaitZombie">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>process</dt><dd>A program that is running.</dd>
 <dt>exit code</dt><dd>The number a process leaves behind to say how it went.</dd>
-<dt>wait</dt><dd>The call a parent uses to read that number.</dd>
+<dt>wait</dt><dd>The call a parent uses to collect it. WEXITSTATUS(status) then gives the number.</dd>
 <dt>orphan</dt><dd>A process whose parent ended first.</dd>
 </dl>
-</details>
-<div data-viz="WaitZombie"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=wait-zombie">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -58,9 +59,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/wait-zombie.steps.js"></script>
 <script src="js/wait-zombie.view.js"></script>
 <script src="js/wait-zombie.live.js"></script>
+<script src="js/wait-zombie.guess.js"></script>
 </body>
 </html>

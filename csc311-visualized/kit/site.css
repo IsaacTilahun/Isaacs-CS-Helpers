@@ -32,7 +32,7 @@
 /* ---- the page */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { max-width: 1200px; margin: 0 auto; padding: 0 24px 40px; background: var(--page); color: var(--ink); font: 16px/1.5 Arial, Helvetica, sans-serif; }
+body { max-width: 1360px; margin: 0 auto; padding: 0 24px 40px; background: var(--page); color: var(--ink); font: 16px/1.5 Arial, Helvetica, sans-serif; }
 h1 { font-size: 28px; line-height: 1.25; margin: 16px 0 2px; }
 h2 { font-size: 16px; margin: 0 0 4px; }
 p { margin: 0 0 12px; }
@@ -47,9 +47,11 @@ footer p { margin: 0 0 4px; }
 footer { margin-top: 40px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 14px; }
 .question { font-size: 18px; margin-bottom: 4px; }
 .idea { max-width: 85ch; }
-.words dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; max-width: 85ch; margin: 8px 0 0; padding: 12px; border: 1px solid var(--line); }
-.words dt { font-weight: bold; }
-.words dd { margin: 0; }
+.words dl { margin: 0; }
+.words dt { display: inline; font-weight: bold; }
+.words dt::after { content: ": "; }
+.words dd { display: inline; margin: 0; }
+.words dd::after { content: ""; display: block; height: 4px; }
 
 /* ---- boxes that link to a course or a topic */
 .boxes { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 16px; }
@@ -68,19 +70,26 @@ footer { margin-top: 40px; padding-top: 10px; border-top: 1px solid var(--line);
 .options button:enabled:hover { border-color: var(--ink); outline: 1px solid var(--ink); }
 .options .t-done { background: var(--done); border-color: var(--done-line); }
 .options .t-error { background: var(--error); border: 1px dashed var(--error-line); }
-#quiz { max-width: 75ch; margin-top: 12px; }
+#quiz { margin-top: 12px; }
+#quiz > :not(.stage) { max-width: 75ch; }
 #quiz section { margin-top: 24px; }
-#quiz td { padding: 4px 24px 4px 0; }
+#quiz section td { padding: 4px 24px 4px 0; }
 #quiz .mine { font-weight: bold; }
 .feedback { max-width: 640px; }
 .feedback textarea, .feedback input[type="text"] { display: block; width: 100%; }
 .feedback fieldset { border: 0; margin: 0 0 12px; padding: 0; }
 .feedback fieldset label { display: block; }
 
-/* ---- setting up a topic */
-.setup, .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
-.setup { margin-bottom: 12px; }
+/* ---- a topic: the drawing, and beside it (below it on a phone) everything else */
+.lesson { display: grid; gap: 16px 32px; margin: 0 0 16px; }
+.lesson > * { min-width: 0; }
+.beside { display: grid; gap: 20px; align-content: start; }
+.beside > * { min-width: 0; margin: 0; }
+.setup, .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.setup > :is(h2, .tip, .own) { flex-basis: 100%; margin: 0; }
+.setup > .control, .controls { flex-basis: 100%; }
 .controls { min-width: 0; max-width: 100%; }
+.asks input { margin: 0 6px 0 0; vertical-align: -1px; }
 .control { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
 .control legend { float: left; padding: 0; margin-right: 8px; }
 .control > :is(span, label):first-child:not(:only-child)::after, .control legend::after { content: ":"; }
@@ -90,32 +99,35 @@ footer { margin-top: 40px; padding-top: 10px; border-top: 1px solid var(--line);
 .controls input[type="radio"] { margin: 0 4px 0 0; vertical-align: -1px; }
 details { margin-bottom: 12px; }
 summary { cursor: pointer; width: fit-content; }
-.own { max-width: 480px; margin-bottom: 12px; padding: 12px; border: 1px solid var(--line); }
+.own { max-width: 480px; padding: 12px; border: 1px solid var(--line); }
 .own label { display: block; }
 .own :is(input, select, textarea) { width: 100%; font-family: Consolas, Menlo, monospace; }
-.error { padding: 6px 12px; border: 1px dashed var(--error-line); background: var(--error); }
+.error { margin: 6px 0 0; padding: 6px 12px; border: 1px dashed var(--error-line); background: var(--error); }
 
 /* ---- the explanation, which stays in view above its drawing */
-.reading { position: sticky; top: 0; z-index: 1; padding: 10px 0 8px; background: var(--page); border-block: 1px solid var(--line); }
+.reading { position: sticky; top: 0; z-index: 1; padding: 8px 0; background: var(--page); border-block: 1px solid var(--line); }
 .playback { display: flex; align-items: center; gap: 8px; }
 .playback button { min-width: 72px; }
 .count { margin-left: 8px; white-space: nowrap; min-width: 8em; }
 .scrub { flex: 1; min-width: 40px; }
 .caption { font-size: 18px; line-height: 1.4; min-height: 2.8em; margin: 8px 0 0; max-width: 85ch; }
 
-.work { display: grid; gap: 24px; margin: 10px 0 16px; }
-.work > * { min-width: 0; }
-.tip { color: var(--ink-2); margin: 0; }
+.guess { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-height: 36px; margin-top: 4px; }
+.guess b { margin-right: 4px; }
+.tally { color: var(--ink-2); font-size: 14px; }
+.tip { color: var(--ink-2); }
 .key { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0; padding: 0; font-size: 14px; }
 .key li::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; border: 1px solid var(--border); }
 .key .t-active::before { background: var(--active); border-color: var(--active-line); }
 .key .t-done::before { background: var(--done); border-color: var(--done-line); }
 .key .t-error::before { background: var(--error); border: 1px dashed var(--error-line); }
 .key .t-b::before { background: var(--b); border-color: var(--b-line); }
+.key .t-mute { opacity: 0.55; }
+.key .t-ring::before { border: 3px double var(--ink); border-radius: 50%; }
 .key .t-bsoft::before { border: 1px dashed var(--b-line); }
 
 .code, .log { margin: 0; padding-left: 2.2em; }
-.code { font: 14px/1.6 Consolas, Menlo, monospace; }
+.code { font: 13px/1.6 Consolas, Menlo, monospace; }
 .code li { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 6px; }
 .code .on { background: var(--active); }
 .log { max-height: 300px; overflow-y: auto; }
@@ -158,6 +170,8 @@ summary { cursor: pointer; width: fit-content; }
 
 .cell rect, .node circle { fill: var(--page); stroke: var(--border); }
 .loose rect { stroke-dasharray: 4 3; }
+.next circle { stroke: var(--done-line); stroke-width: 4; }
+.here rect { stroke: var(--ink); stroke-width: 3; }
 .dep rect { stroke: var(--ink); stroke-width: 2; }
 .stage .plain rect, .stage .flat rect { stroke: none; }
 .stage .plain rect { fill: none; }
@@ -198,9 +212,13 @@ summary { cursor: pointer; width: fit-content; }
 .stage :is(tr.t-done td, td.t-done, .chip.t-done, .facts .t-done dd) { background: var(--done); }
 .stage :is(tr.t-error td, td.t-error, .chip.t-error, .facts .t-error dd) { background: var(--error); }
 .stage :is(tr.t-error, td.t-error, .chip.t-error) { outline: 1px dashed var(--error-line); outline-offset: -1px; }
+.stage :is(td.t-b, .chip.t-b) { background: var(--b); outline: 1px solid var(--b-line); outline-offset: -1px; }
+.stage :is(td.t-bsoft, .chip.t-bsoft) { outline: 1px dashed var(--b-line); outline-offset: -1px; }
 .stage tr td.t-active { background: var(--active); }
 
 /* ---- parts of a drawing that respond */
+.answer { cursor: pointer; }
+.answer:is(g, tr) :is(rect, circle):first-child { stroke: var(--ink); stroke-width: 2.5; }
 .hit { cursor: pointer; }
 .grab { cursor: grab; touch-action: none; }
 .join { cursor: crosshair; touch-action: none; }
@@ -217,7 +235,9 @@ summary { cursor: pointer; width: fit-content; }
   .stage.dragging * { transition: none; }
 }
 @media (min-width: 1000px) {
-  .work.with-code { grid-template-columns: minmax(0, 1fr) 360px; }
+  .lesson { grid-template-columns: minmax(0, 1fr) 370px; }
+  /* The controls and the code stay in view beside a tall drawing. */
+  .beside { position: sticky; top: 0; align-self: start; max-height: 100vh; padding: 8px 0; overflow-y: auto; }
 }
 @media (max-width: 640px) {
   .on-phone { display: block; }
@@ -231,4 +251,5 @@ summary { cursor: pointer; width: fit-content; }
   .playback button { flex: 1; }
   .share { display: none; } /* phones have their own */
   .caption { font-size: 16px; min-height: 4.2em; }
+  .stage :is(th, td) { padding: 4px 6px; font-size: 15px; }
 }

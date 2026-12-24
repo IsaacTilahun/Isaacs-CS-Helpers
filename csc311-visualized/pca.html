@@ -20,15 +20,16 @@
 <h1>Principal component analysis</h1>
 <p class="question">Which direction keeps the most information?</p>
 <p class="idea">You want to photograph a flat, stretched-out crowd from the side that shows the most. Pick the direction in which the points spread out furthest, and little is lost.</p>
-<details class="words">
-<summary>New words on this page: variance, project, component</summary>
+<div data-viz="Pca">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>variance</dt><dd>How spread out numbers are.</dd>
 <dt>project</dt><dd>Drop a point straight onto a line.</dd>
 <dt>component</dt><dd>One of the directions you keep.</dd>
 </dl>
-</details>
-<div data-viz="Pca"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=pca">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -40,6 +41,7 @@
 <h2>What this page assumes</h2>
 <ul>
 <li>Variance is divided by the number of points.</li>
+<li>In the formula, Σ is the covariance matrix. The best direction u is its eigenvector with the largest eigenvalue. That is how a computer finds it, not by turning a line.</li>
 <li>The gap between a point and the line is measured at a right angle to the line.</li>
 </ul>
 </section>
@@ -58,9 +60,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/pca.steps.js"></script>
 <script src="js/pca.view.js"></script>
 <script src="js/pca.live.js"></script>
+<script src="js/pca.guess.js"></script>
 </body>
 </html>

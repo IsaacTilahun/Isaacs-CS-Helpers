@@ -11,7 +11,8 @@ AvlTree.live = (() => {
     }
     return out;
   };
-  const run = (raw, ctx, x) => ({ ...raw, start: keys(ctx.end.tree).join(" "), insert: String(x) });
+  const now = (ctx) => keys(ctx.end.tree);
+  const run = (raw, ctx, x) => ({ ...raw, start: now(ctx).join(" "), insert: String(x) });
   return {
     box: {
       label: "Key",
@@ -23,7 +24,7 @@ AvlTree.live = (() => {
       {
         t: "Insert the next one up",
         do: (raw, ctx) => {
-          const big = Math.max(0, ...keys(ctx.end.tree));
+          const big = Math.max(0, ...now(ctx));
           return big > 998 ? "999 is the largest key allowed." : run(raw, ctx, big + 1);
         },
       },

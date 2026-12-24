@@ -1,8 +1,8 @@
 /* Kruskal and Prim on the same weighted graph. */
 const Mst = (VISUALIZATIONS.Mst = (() => {
-  const G = "A-B 4, A-C 7, B-C 2, B-D 5, C-E 8, D-E 3, D-F 9, E-F 6";
+  const G = "A-B 3, A-C 4, B-C 2, B-D 6, C-E 8, D-E 5, D-F 9, E-F 7";
   return {
-    colours: { active: "Being considered", done: "In the tree", error: "Would close a loop" },
+    colours: { active: "Being considered", done: "In the tree", error: "Would close a cycle" },
     pseudocode: ({ algo }) =>
       algo === "kruskal"
         ? [
@@ -35,41 +35,20 @@ const Mst = (VISUALIZATIONS.Mst = (() => {
       { label: "Equal weights", raw: { edges: "A-B 1, B-C 1, C-D 1, A-D 1, A-C 1", algo: "kruskal" } },
     ],
     parseInput(raw) {
-      const parts = String(raw.edges ?? "")
-        .toUpperCase()
-        .split(/[,\n]+/)
-        .map((x) => x.trim())
-        .filter(Boolean);
-      const edges = [];
-      const seen = new Set();
-      const vs = new Set();
-      for (const p of parts) {
-        const m = p.match(/^([A-Z])\s*-\s*([A-Z])\s+(\d{1,3})$/);
-        if (!m)
-          return {
-            ok: false,
-            error: `Cannot read "${p.slice(0, 16)}". Write edges like A-B 4, with commas between them.`,
-          };
-        const [u, v] = [m[1], m[2]].sort();
-        if (u === v) return { ok: false, error: `${u}-${v} joins ${u} to itself. Remove it.` };
-        if (seen.has(u + v)) return { ok: false, error: `The edge ${u}-${v} is listed twice.` };
-        seen.add(u + v);
-        vs.add(u).add(v);
-        edges.push([u, v, +m[3]]);
-      }
-      if (!edges.length) return { ok: false, error: "Enter at least one edge, such as A-B 4." };
-      if (edges.length > 150) return { ok: false, error: Parse.over(edges.length, 150, "edges") };
+      const graph = WeightedGraph.parse(raw.edges);
+      if (graph.error) return { ok: false, error: graph.error };
+      const { edges, vertices } = graph;
       const reach = new Set([edges[0][0]]);
-      for (let i = 0; i < vs.size; i++)
+      for (let i = 0; i < vertices.length; i++)
         for (const [u, v] of edges) if (reach.has(u) || reach.has(v)) reach.add(u).add(v);
-      if (reach.size < vs.size)
+      if (reach.size < vertices.length)
         return {
           ok: false,
           error: `The graph is in separate pieces: ${Draw.some(
-            [...vs].filter((v) => !reach.has(v)).sort()
+            vertices.filter((v) => !reach.has(v))
           )} cannot be reached from ${edges[0][0]}.`,
         };
-      return { ok: true, input: { edges, vertices: [...vs].sort(), algo: raw.algo } };
+      return { ok: true, input: { edges, vertices, algo: raw.algo } };
     },
     generateSteps({ edges, vertices, algo }) {
       const order = edges
@@ -83,12 +62,19 @@ const Mst = (VISUALIZATIONS.Mst = (() => {
       const kept = () => order.filter((e) => e.s === "in").length;
       if (algo === "kruskal") {
         const group = Object.fromEntries(vertices.map((v) => [v, v]));
+        const piece = (name) => {
+          const members = vertices.filter((v) => group[v] === name);
+          return members.length === 1
+            ? members[0]
+            : members.length > 4
+            ? `${members.length} others`
+            : `{${members.join(", ")}}`;
+        };
         say("List the edges from cheapest to most expensive, then go down the list.", {}, 1);
         for (const e of order) {
           if (kept() === vertices.length - 1) break;
           look = e.id;
           const [a, b] = [group[e.u], group[e.v]];
-          tree = [];
           if (a === b) {
             e.s = "out";
             say(
@@ -97,11 +83,12 @@ const Mst = (VISUALIZATIONS.Mst = (() => {
               4
             );
           } else {
+            const pieces = `${piece(a)} and ${piece(b)}`;
             for (const v of vertices) if (group[v] === b) group[v] = a;
             e.s = "in";
             total += e.w;
-            tree = vertices.filter((v) => group[v] === a);
-            say(`${e.u}-${e.v} costs ${e.w} and connects two separate pieces. Take it.`, {}, 3);
+            tree = vertices.filter((v) => tree.includes(v) || v === e.u || v === e.v);
+            say(`${e.u}-${e.v} costs ${e.w}. ${pieces} are separate pieces so far, so take it.`, {}, 3);
           }
         }
       } else {

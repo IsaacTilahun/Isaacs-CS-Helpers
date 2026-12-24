@@ -1,8 +1,8 @@
 /* The journal on top, the real places underneath. */
 Journaling.view = (s) => {
-  const W = 700;
-  const w = 124;
-  const gap = 12;
+  const W = 490;
+  const w = 90;
+  const gap = 8;
   const NEW = { inode: "a, b, 7", bitmap: "7 used", data: "new text" };
   const OLD = { inode: "a, b", bitmap: "7 free", data: "junk" };
   const hot = (where, k) => s.hot && s.hot[0] === where && s.hot[1] === k;
@@ -53,7 +53,7 @@ Journaling.view = (s) => {
     Draw.panel(
       "",
       Draw.facts([
-        ["Power", s.end ? "back on" : s.down ? { t: "crashed", tone: "error" } : "on"],
+        ["Power", s.down ? { t: "crashed", tone: "error" } : s.crashed ? "back on" : "on"],
         ...(s.end
           ? [["File system", { t: s.ok ? "consistent" : "broken", tone: s.ok ? "done" : "error" }]]
           : []),

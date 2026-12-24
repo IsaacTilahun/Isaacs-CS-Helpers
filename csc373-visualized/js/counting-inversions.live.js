@@ -26,5 +26,5 @@ CountingInversions.live = {
       },
     },
   ],
-  tip: "Click a number to swap it with the one after it. That changes the count by exactly one.",
+  tip: "Click a number to swap it with the one after it. That changes the count by exactly one, unless the two are equal.",
 };

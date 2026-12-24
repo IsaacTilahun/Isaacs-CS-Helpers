@@ -15,7 +15,7 @@ const DynamicDispatch = (VISUALIZATIONS.DynamicDispatch = (() => {
   return {
     colours: {
       active: "The call and the method it finds",
-      done: "Checked, and it has the method",
+      done: "Where the compiler finds the method",
       error: "Not allowed",
     },
     CLASSES,
@@ -88,6 +88,15 @@ const DynamicDispatch = (VISUALIZATIONS.DynamicDispatch = (() => {
         return fail(
           `First, is ${an(made)} a kind of ${type}? No, so this line does not compile. Nothing runs.`
         );
+      if (!chain(type).some(writes)) {
+        at = type;
+        const above = chain(type).length > 1 ? ", or anything above it," : "";
+        return fail(
+          `The compiler looks only at the variable's type. ${type}${above} has no ${method}(), so this does not compile${
+            type === made ? "" : `, even though the object is ${an(made)}`
+          }.`
+        );
+      }
       for (const c of chain(type)) {
         at = c;
         if (writes(c)) {
@@ -96,12 +105,6 @@ const DynamicDispatch = (VISUALIZATIONS.DynamicDispatch = (() => {
         }
         say(`The compiler only looks at the variable's type. ${c} has no ${method}() of its own.`);
       }
-      if (!found)
-        return fail(
-          `Nothing from ${type} upwards has ${method}(), so this does not compile, even though the object is ${an(
-            made
-          )}.`
-        );
       say(
         `The compiler looks at the variable's type: ${type} ${found === type ? "has" : `gets`} ${method}()${
           found === type ? "" : ` from ${found}`

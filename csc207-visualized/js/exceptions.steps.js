@@ -13,10 +13,31 @@ const Exceptions = (VISUALIZATIONS.Exceptions = (() => {
     c,
     c === "none" ? "Nothing" : c,
   ]);
+  /** The Java for these choices, as [name of the line, code]. */
+  const listing = ({ thrown, load, main }) => [
+    ["main", "void main() {"],
+    ...(main === "none"
+      ? [["callLoad", "  load();"]]
+      : [
+          ["callLoad", "  try { load(); }"],
+          ["catch main", `  catch (${main} e) { sorry(e); }`],
+        ]),
+    ["", "}"],
+    ["load", "void load() {"],
+    ["callParse", "  try { parse(); }"],
+    ...(load === "none" ? [] : [["catch load", `  catch (${load} e) { log(e); }`]]),
+    ["finally", "  finally { file.close(); }"],
+    ["", "}"],
+    ["parse", "void parse() {"],
+    thrown === "none" ? ["throw", "  read(file);"] : ["throw", `  throw new ${thrown}();`],
+    ["", "}"],
+  ];
   return {
+    codeTitle: "Java",
+    pseudocode: (input) => listing(input).map(([, code]) => code),
     colours: {
       active: "Running now",
-      done: "Caught, or finished normally",
+      done: "Its finally block has run",
       error: "The exception is passing through",
     },
     isA,
@@ -64,20 +85,32 @@ const Exceptions = (VISUALIZATIONS.Exceptions = (() => {
       let crashed = false;
       let handled = null;
       const { steps, say } = Track(() => ({ rule, frames, ran, flying, at, phase, crashed, handled }));
+      const names = listing({ thrown, load, main }).map(([name]) => name);
+      const line = (...wanted) => names.findIndex((name) => wanted.includes(name)) + 1 || undefined;
       say("main will call load, and load will call parse. load also has a finally block.");
-      const call = (f, t) => {
+      const call = (f, t, l) => {
         frames.push(f);
         at = f;
         phase = "call";
-        say(t);
+        say(t, {}, line(l));
       };
-      call("main", "main starts.");
-      call("load", "main calls load, from inside a try.");
-      call("parse", "load calls parse, from inside a try.");
+      call("main", "main starts.", "main");
+      call(
+        "load",
+        `main calls load, ${main === "none" ? "with no try around it" : "from inside a try"}.`,
+        "callLoad"
+      );
+      call("parse", "load calls parse, from inside a try.", "callParse");
       const cleanup = () => {
         phase = "finally";
         ran.push("finally");
-        say("Leaving load, so its finally block runs. It always does.");
+        say(
+          flying
+            ? "Before the exception leaves load, its finally block runs. It always does."
+            : "Before load returns, its finally block runs. It always does.",
+          {},
+          line("finally")
+        );
       };
       if (thrown === "none") {
         frames.pop();
@@ -93,7 +126,11 @@ const Exceptions = (VISUALIZATIONS.Exceptions = (() => {
       }
       flying = thrown;
       phase = "throw";
-      say(`parse throws ${an(thrown)}. It stops right there, and so does everything after it.`);
+      say(
+        `parse throws ${an(thrown)}. It stops right there, and so does everything after it.`,
+        {},
+        line("throw")
+      );
       frames.pop();
       for (const f of ["load", "main"]) {
         at = f;
@@ -105,7 +142,9 @@ const Exceptions = (VISUALIZATIONS.Exceptions = (() => {
           say(
             `${f} catches ${c}. ${
               thrown === c ? "That is an exact match" : `${thrown} is a kind of ${c}`
-            }, so the catch block runs.`
+            }, so the catch block runs.`,
+            {},
+            line(`catch ${f}`)
           );
           flying = null;
           if (f === "load") {
@@ -122,8 +161,10 @@ const Exceptions = (VISUALIZATIONS.Exceptions = (() => {
         }
         say(
           c === "none"
-            ? `${f} has no catch block, so the exception keeps going up.`
-            : `${f} catches ${c}, but ${thrown} is not one of those. The exception keeps going up.`
+            ? `${f} has no catch block, so it cannot stop the exception.`
+            : `${f} catches ${c}, but ${thrown} is not one of those. It cannot stop the exception.`,
+          {},
+          line(`catch ${f}`, f === "load" ? "callParse" : "callLoad")
         );
         if (f === "load") cleanup();
         frames.pop();

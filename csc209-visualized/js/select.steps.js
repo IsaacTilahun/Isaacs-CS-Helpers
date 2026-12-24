@@ -9,7 +9,7 @@ const Select = (VISUALIZATIONS.Select = (() => {
       "while (1) {",
       rebuild ? "    ready = all;  // fresh copy" : "    // forgot: ready = all;",
       "    select(max + 1, &ready, NULL, NULL, NULL);",
-      "    if (FD_ISSET(listen, &ready)) accept(...);",
+      "    if (FD_ISSET(listen, &ready)) accept(...), add the new fd;",
       "    for each client: if (FD_ISSET(fd, &ready)) read(fd, ...);",
       "}",
     ],
@@ -35,7 +35,7 @@ const Select = (VISUALIZATIONS.Select = (() => {
       {
         label: "Two clients",
         raw: {
-          events: "Ana joins\nBo joins\nBo says hi\nAna says yo, Bo says ok\nAna leaves",
+          events: "Ana joins\nBo joins\nBo says hi",
           rebuild: "yes",
         },
       },
@@ -91,37 +91,49 @@ const Select = (VISUALIZATIONS.Select = (() => {
       const fdOf = (e) => (e.kind === "joins" ? LISTEN : fds.find((f) => f.who === e.who)?.fd);
       say("One process, many connections. Reading from one of them would block and ignore all the others.");
       let set = [LISTEN];
+      let asleep = false; // select has not returned yet
       for (const now of moments) {
         waiting.push(...now);
         hot = null;
         ready = [];
-        if (rebuild) set = fds.map((f) => f.fd);
-        watch = set.slice();
-        phase = "ask";
-        say(
-          rebuild
-            ? `Rebuild the set with every descriptor: ${and(set)}. Then call select and sleep.`
-            : `Call select with what is left in the set: ${and(set)}.`,
-          { waiting: [] },
-          rebuild ? 2 : 3
-        );
+        if (!asleep) {
+          if (rebuild) set = fds.map((f) => f.fd);
+          watch = set.slice();
+          phase = "ask";
+          say(
+            rebuild
+              ? `Rebuild the set with every descriptor: ${and(set)}. Then call select and sleep.`
+              : set.length
+              ? `Call select with what is left in the set: ${and(set)}.`
+              : "The set is empty now, so select watches nobody.",
+            { waiting: [] },
+            rebuild ? 2 : 3
+          );
+        }
         ready = [...new Set(waiting.map(fdOf))].filter((fd) => watch.includes(fd)).sort((a, b) => a - b);
         missed = [...new Set(waiting.map(fdOf))].filter((fd) => fd && !watch.includes(fd));
         if (!ready.length) {
           phase = "stuck";
+          asleep = true;
+          const news = now.map((e) =>
+            e.kind === "joins"
+              ? `${e.who} tries to connect on descriptor ${LISTEN}`
+              : fdOf(e)
+              ? `${e.who} is active on descriptor ${fdOf(e)}`
+              : `${e.who} is still waiting to be accepted`
+          );
           say(
             `${
-              now.length > 3
-                ? `${now.length} clients are active`
-                : now
-                    .map((e) => (e.kind === "joins" ? `${e.who} tries to connect` : `${e.who} is active`))
-                    .join(" and ")
-            } on descriptor ${and(missed)}, but select is not watching it. The server sleeps on.`,
+              now.length > 2 ? `${now.length} clients want something` : news.join(" and ")
+            }, but select is not watching ${
+              missed.length > 1 ? "those descriptors" : `descriptor ${and(missed)}`
+            }. The server sleeps on.`,
             {},
             3
           );
           continue;
         }
+        asleep = false;
         set = ready.slice();
         phase = "ready";
         say(`select returns. It cut the set down to the descriptors that are ready: ${and(ready)}.`, {}, 3);

@@ -3,7 +3,7 @@ Decorator.view = (s) => {
   // P is the gap at the sides, T above and U below. Many layers sit closer together.
   const n = s.layers.length;
   const max = Math.max(5, s.most);
-  const [P, T, U] = max > 5 ? [14, 32, 8] : [34, 34, 34];
+  const [P, T, U] = max > 5 ? [14, 32, 8] : [24, 34, 34];
   const w0 = 150;
   const h0 = 62;
   const W = w0 + (max - 1) * 2 * P + 150;
@@ -29,7 +29,15 @@ Decorator.view = (s) => {
     });
   }
   const answer = s.at === null ? n - 1 : s.at;
-  if (s.totals[answer] !== undefined)
+  if (s.totals[answer] !== undefined) {
+    if (s.at !== null)
+      g += Draw.text({
+        k: "who",
+        x: cx + w0 / 2 + (n - 1) * P + 20,
+        y: cy - 24,
+        t: `${s.layers[answer]} answers`,
+        cls: "dim",
+      });
     g += Draw.text({
       k: "price",
       x: cx + w0 / 2 + (n - 1) * P + 20,
@@ -38,7 +46,7 @@ Decorator.view = (s) => {
       cls: "big",
       tone: "active",
     });
-  else if (s.dir === "in")
+  } else if (s.dir === "in")
     g += Draw.text({
       k: "price",
       x: cx + w0 / 2 + (n - 1) * P + 20,

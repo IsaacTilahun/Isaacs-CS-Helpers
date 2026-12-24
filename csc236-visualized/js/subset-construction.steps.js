@@ -4,29 +4,29 @@ const SubsetConstruction = (VISUALIZATIONS.SubsetConstruction = (() => {
   // place: where each DFA state goes in its picture. bends: curved arrows, "from>to".
   const NFAS = {
     ends: {
-      label: "Ends in 01",
-      alphabet: "01",
+      label: "Ends in ab",
+      alphabet: "ab",
       start: "0",
       accept: ["2"],
       states: { 0: [70, 74], 1: [200, 74], 2: [330, 74] },
       edges: [
-        ["0", "0", "01"],
-        ["0", "1", "0"],
-        ["1", "2", "1"],
+        ["0", "0", "ab"],
+        ["0", "1", "a"],
+        ["1", "2", "b"],
       ],
       place: { 0: [80, 74], "01": [250, 74], "02": [420, 74] },
       bends: { "01>02": -34, "02>01": -34, "02>0": -110 },
     },
     second: {
-      label: "Second from the end is 1",
-      alphabet: "01",
+      label: "Second from the end is a",
+      alphabet: "ab",
       start: "0",
       accept: ["2"],
       states: { 0: [70, 74], 1: [200, 74], 2: [330, 74] },
       edges: [
-        ["0", "0", "01"],
-        ["0", "1", "1"],
-        ["1", "2", "01"],
+        ["0", "0", "ab"],
+        ["0", "1", "a"],
+        ["1", "2", "ab"],
       ],
       place: { 0: [80, 74], "01": [260, 74], "02": [80, 230], "012": [260, 230] },
       bends: { "01>02": 34, "02>01": 34 },
@@ -80,7 +80,9 @@ const SubsetConstruction = (VISUALIZATIONS.SubsetConstruction = (() => {
       alphabet: "ab",
       start: "0",
       accept: [...String(accept ?? "")],
-      states: Object.fromEntries(names.map((q, i) => [q, [70 + 140 * i, mid]])),
+      states: Object.fromEntries(
+        names.map((q, i) => [q, [70 + Math.min(140, 380 / (names.length - 1)) * i, mid]])
+      ),
       edges: Object.entries(by).map(([uv, l]) => [uv[0], uv[1], [...l].sort().join("")]),
       place: {},
       bends: {},
@@ -89,8 +91,8 @@ const SubsetConstruction = (VISUALIZATIONS.SubsetConstruction = (() => {
     // Around an ellipse no arrow has to cross a state. With three states every set keeps a fixed place.
     const sets = small ? ["0", "01", "012", "02", "2", "12", "1", ""] : explore(m).found;
     const c = sets.length;
-    const rx = Math.max(270, c * 19);
-    const ry = Math.max(118, c * 11);
+    const rx = Math.max(190, c * 19);
+    const ry = Math.max(140, c * 11);
     sets.forEach(
       (k, i) =>
         (m.place[k] = [
@@ -131,7 +133,7 @@ const SubsetConstruction = (VISUALIZATIONS.SubsetConstruction = (() => {
   };
   const show = (set) => (set.length ? `{${[...set].join(", ")}}` : "\u2205");
   return {
-    colours: { active: "The set being worked on", done: "Accepting, or where it leads" },
+    colours: { active: "The set being worked on", done: "Where it leads (green edge)" },
     NFAS,
     EPS,
     show,
@@ -187,6 +189,23 @@ const SubsetConstruction = (VISUALIZATIONS.SubsetConstruction = (() => {
             )}, thanks to the \u03b5 move. That set is the first DFA state.`
           : `The NFA starts in ${m.start}. So the first DFA state is the set ${show(first)}.`
       );
+      /** Where each state of the set goes on c, in words. */
+      const reasons = (set, c) => {
+        if (!set) return `From ${"\u2205"}, read ${c}. From nowhere you can only get nowhere.`;
+        const goes = (from) => [
+          ...new Set(m.edges.filter(([u, , l]) => from.includes(u) && l.includes(c)).map((e) => e[1])),
+        ];
+        const added = [...step(m, set, c)].filter((q) => !goes(set).includes(q));
+        const each =
+          set.length > 3
+            ? `Together its states reach ${show(goes(set).sort())}.`
+            : `${[...set]
+                .map((q) => `${q} goes to ${goes(q).sort().join(" and ") || "nothing"}`)
+                .join(", ")}.`;
+        return `From ${show(set)}, read ${c}: ${each}${
+          added.length ? ` The ${EPS} move adds ${added.join(" and ")}.` : ""
+        }`;
+      };
       for (let i = 0; i < found.length; i++) {
         now = found[i];
         for (const c of m.alphabet) {
@@ -195,17 +214,14 @@ const SubsetConstruction = (VISUALIZATIONS.SubsetConstruction = (() => {
           const fresh = !found.includes(target);
           if (fresh) found.push(target);
           (trans[now] ??= {})[c] = target;
-          const lead =
-            now === ""
-              ? "From nowhere you can only get nowhere"
-              : `From ${show(now)}, reading ${c} can lead to ${target ? show(target) : "nothing at all"}`;
+          const result = target ? show(target) : "\u2205";
           say(
-            `${lead}. ${
+            `${reasons(now, c)} ${
               fresh
-                ? `That is ${target ? "a new set, so it becomes a new DFA state" : "the dead state, \u2205"}.`
+                ? `${result} is new, so it becomes a new DFA state.`
                 : now === target
-                ? "It stays where it is."
-                : "We have that one already."
+                ? `That is ${result} again, so it stays where it is.`
+                : `That is ${result}, which we have already.`
             }`
           );
         }

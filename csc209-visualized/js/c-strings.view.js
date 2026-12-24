@@ -1,8 +1,8 @@
 /* src on top, dest and its neighbour underneath. */
 CStrings.view = (s) => {
-  const B = 48;
+  const B = 44;
   const W = Math.max(s.src.length, s.mem.length) * B + 40;
-  const ch = (c) => (c === null ? "?" : c === 0 ? "\\0" : c);
+  const ch = (c) => (c === null ? "?" : c === 0 ? "\\0" : c === " " ? "\u2423" : c);
   let g = Draw.text({ x: 2, y: 10, t: "src", cls: "mono big" });
   s.src.forEach(
     (c, i) =>

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BFS and DFS - CSC263</title>
-<meta name="description" content="What changes when a queue becomes a stack? A step-by-step diagram for CSC263 Data Structures and Analysis.">
+<meta name="description" content="Go wide first, or go deep first? A step-by-step diagram for CSC263 Data Structures and Analysis.">
 <meta property="og:title" content="BFS and DFS - CSC263">
-<meta property="og:description" content="What changes when a queue becomes a stack? A step-by-step diagram for CSC263 Data Structures and Analysis.">
+<meta property="og:description" content="Go wide first, or go deep first? A step-by-step diagram for CSC263 Data Structures and Analysis.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' fill='hsl(155 65%25 40%25)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="kit/site.css">
 <script src="kit/theme.js"></script>
@@ -18,18 +18,19 @@
 </header>
 <main>
 <h1>BFS and DFS</h1>
-<p class="question">What changes when a queue becomes a stack?</p>
+<p class="question">Go wide first, or go deep first?</p>
 <p class="idea">You explore a maze. Breadth-first checks everything one step away, then two steps away, and so on. Depth-first follows one path to its end, then goes back and tries another.</p>
-<details class="words">
-<summary>New words on this page: vertex, edge, neighbour, queue, stack</summary>
+<div data-viz="GraphSearch">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>vertex</dt><dd>A point in the graph. The plural is vertices.</dd>
 <dt>edge</dt><dd>A line that joins two vertices.</dd>
 <dt>neighbour</dt><dd>A vertex you can reach in one step.</dd>
 <dt>queue, stack</dt><dd>A line of people, and a pile of plates.</dd>
 </dl>
-</details>
-<div data-viz="GraphSearch"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=graph-search">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -47,8 +48,8 @@
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
-<span>Previous: <a href="dynamic-array.html">Growing an array</a></span>
-<span>Next: <a href="union-find.html">Disjoint sets</a></span>
+<span></span>
+<span>Next: <a href="shortest-paths.html">Shortest paths</a></span>
 </nav>
 </main>
 <footer>
@@ -58,13 +59,16 @@
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/binary-tree.js"></script>
+<script src="kit/weighted-graph.js"></script>
 <script src="kit/dom.js"></script>
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/graph-search.steps.js"></script>
 <script src="js/graph-search.view.js"></script>
 <script src="js/graph-search.live.js"></script>
+<script src="js/graph-search.guess.js"></script>
 </body>
 </html>

@@ -103,7 +103,8 @@ const LoopInvariant = (VISUALIZATIONS.LoopInvariant = (() => {
       let when = "Before the loop";
       let ok = true;
       let failed = null;
-      const claim = () => (i ? v === L.want(list.slice(0, i)) : true);
+      // With no items yet, the claim is about the starting value.
+      const claim = () => v === (i ? L.want(list.slice(0, i)) : L.init(list));
       const { steps, say } = Track(() => ({
         list,
         loop,
@@ -115,7 +116,7 @@ const LoopInvariant = (VISUALIZATIONS.LoopInvariant = (() => {
         ok,
         done: false,
       }));
-      const seen = () => (i === 1 ? "The first item is" : `The first ${i} items give`);
+      const seen = () => (i === 1 ? "The first item gives" : `The first ${i} items give`);
       ok = claim();
       say(
         i
@@ -152,7 +153,11 @@ const LoopInvariant = (VISUALIZATIONS.LoopInvariant = (() => {
         ok = claim();
         if (!ok && failed === null) failed = pass;
         say(
-          ok
+          ok && failed === null && i > 1
+            ? `Move i to ${i}. ${L.name} was right for the first ${
+                i - 1
+              }, and ${x} has now been handled too. So it is right for the first ${i}: ${v}. True again.`
+            : ok
             ? `Move i to ${i}. ${seen()} ${L.want(list.slice(0, i))}, and ${L.name} is ${v}. True again.`
             : `Move i to ${i}. ${seen()} ${L.want(list.slice(0, i))}, but ${
                 L.name

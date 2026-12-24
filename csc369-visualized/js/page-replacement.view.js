@@ -5,19 +5,19 @@
 PageReplacement.view = (() => {
   const { cell, text, svg, panel } = Draw;
   const { POLICIES } = PageReplacement;
-  const BOX = 44;
-  const GAP = 6;
-  const ROW_LABELS = 104; // room on the left for the name of each row
+  const BOX = 40;
+  const GAP = 4;
+  const ROW_LABELS = 94; // room on the left for the name of each row
 
   /** What just happened to the page in question. */
   const PHASE_TONE = { hit: "done", load: "active", evict: "error", ghost: "active" };
 
   /* ---- the chart: one row per policy, a square for a fault, a circle for a hit */
   const drawChart = (s) => {
-    const NAMES = 78;
+    const NAMES = 66;
     const HEIGHT = 158;
     const count = Math.max(s.refs.length, 1);
-    const column = Math.max(26, Math.min(40, 660 / count));
+    const column = Math.max(17, Math.min(40, 380 / count));
     const middleOf = (i) => NAMES + i * column + column / 2 - 2;
     const right = NAMES + s.refs.length * column;
 
@@ -65,9 +65,8 @@ PageReplacement.view = (() => {
     const drawing = highlight + requests.join("") + rows.join("") + total;
     return panel(
       "Requests",
-      svg(NAMES + count * column + 50, HEIGHT, drawing, {
+      svg(NAMES + count * column + 44, HEIGHT, drawing, {
         label: "Hits and faults of every policy",
-        min: 0.72,
       }),
       { k: "chart", w: 2000, note: "square: fault, circle: hit. Click a policy to switch to it." }
     );
@@ -142,7 +141,7 @@ PageReplacement.view = (() => {
           y: y + 34,
           w: BOX,
           h: 19,
-          t: frame ? frame.bit : "",
+          t: !frame ? "" : s.sweep && i === s.victim ? "1 \u2192 0" : frame.bit,
           cls: "small" + empty,
           tone: frame?.bit ? "done" : "",
         })
@@ -174,7 +173,7 @@ PageReplacement.view = (() => {
     const inMemory = s.lists[list].slice().reverse(); // newest first
     const remembered = s.lists[ghosts].slice().reverse();
     const left = (i) => ROW_LABELS + i * (BOX + GAP);
-    const ghostLeft = left(inMemory.length) + (inMemory.length ? 28 : 0);
+    const ghostLeft = left(inMemory.length) + (inMemory.length ? 16 : 0);
     const isEvicted = (page) => page === s.hot && s.phase === "evict";
 
     const pages = inMemory.map((page, i) =>
@@ -233,7 +232,7 @@ PageReplacement.view = (() => {
         cls: "small",
       }) +
       `</g>`;
-    const width = Math.max(ROW_LABELS + 2 * s.size * (BOX + GAP) + 34, 420);
+    const width = Math.max(ROW_LABELS + 2 * s.size * (BOX + GAP) + 16, 420);
     const rows = ARC_ROWS.map((row) => drawArcRow(s, row)).join("");
     return panel("Lists", svg(width, 166, rows + target, { label: "The four lists of ARC" }), {
       k: "memory",

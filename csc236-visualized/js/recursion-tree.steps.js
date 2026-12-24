@@ -64,15 +64,19 @@ const RecursionTree = (VISUALIZATIONS.RecursionTree = (() => {
     const rounded = Math.round(exponent);
     const isWhole = Math.abs(exponent - rounded) < 1e-9;
     const shownExponent = isWhole ? String(rounded) : exponent.toFixed(2);
-    const theta = shownExponent === "1" ? "\u0398(n)" : `\u0398(n^${shownExponent})`;
+    const small = [...String(b)]
+      .map((digit) => "\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089"[digit])
+      .join("");
+    const power = isWhole ? (rounded > 3 ? `n^${rounded}` : pow("n", rounded)) : `n^(log${small} ${a})`;
+    const theta = `\u0398(${power})`;
     return {
       name: "Leaves dominate",
       rule: "a > b\u1d4f",
       theta,
       line: 9,
-      caption: `${a} > ${above}: the rows grow, so the bottom one decides. It has n^${shownExponent} leaves, and ${shownExponent} is ${
-        isWhole ? "" : "about "
-      }log base ${b} of ${a}. T(n) is ${theta}.`,
+      caption: `${a} > ${above}: the rows grow, so the bottom one decides. It has ${power} leaves. T(n) is ${theta}${
+        isWhole ? "" : `, about n^${shownExponent}`
+      }.`,
     };
   };
 

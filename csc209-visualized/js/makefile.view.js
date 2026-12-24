@@ -20,7 +20,7 @@ Makefile.view = (s) => {
   const h = 44;
   const gap = 24;
   const rows = Makefile.rows(s);
-  const W = Math.max(500, Math.max(...rows.map((row) => row.length)) * (w + gap));
+  const W = Math.max(490, Math.max(...rows.map((row) => row.length)) * (w + gap));
   const at = {};
   rows.forEach((row, r) =>
     row.forEach((file, i) => (at[file] = { x: ((i + 0.5) * W) / row.length - w / 2, y: 6 + r * 106 }))

@@ -3,9 +3,12 @@ RelationalAlgebra.view = (s) => {
   const { pos, width, depth } = Draw.layoutTree(s.nodes[0], (nd) => nd.kids.map((i) => s.nodes[i]));
   const W = Math.max(380, width * 138);
   const GX = W / width;
-  const GY = 84;
+  const GY = 100;
   const w = 128;
   const at = (nd) => ({ x: GX * (pos.get(nd).x + 0.5), y: 30 + pos.get(nd).depth * GY });
+  const linesOf = (nd) =>
+    nd.note ? [nd.t, ...(nd.op === "select" ? nd.note.split(", ") : [nd.note])] : nd.t;
+  const heightOf = (nd) => (nd.note ? 16 + linesOf(nd).length * 17 : 38);
   let e = "";
   let g = "";
   for (const nd of s.nodes) {
@@ -16,18 +19,23 @@ RelationalAlgebra.view = (s) => {
       e += Draw.edge({
         k: "e" + k,
         x1: q.x,
-        y1: q.y - 24,
+        y1: q.y - 26,
         x2: p.x,
-        y2: p.y + 28,
+        y2: p.y - 22 + heightOf(nd),
         arrow: true,
         tone: nd.id === s.now ? "active" : "",
       });
     }
-    const lines = nd.note
-      ? [nd.t, ...(nd.note.split(", ").length > 1 && nd.op === "select" ? nd.note.split(", ") : [nd.note])]
-      : nd.t;
-    const h = Array.isArray(lines) ? 16 + lines.length * 17 : 38;
-    g += Draw.cell({ k: "n" + nd.id, x: p.x - w / 2, y: p.y - 24, w, h, t: lines, cls: "round", tone });
+    g += Draw.cell({
+      k: "n" + nd.id,
+      x: p.x - w / 2,
+      y: p.y - 24,
+      w,
+      h: heightOf(nd),
+      t: linesOf(nd),
+      cls: "round",
+      tone,
+    });
   }
   const table = (t, k, title, marks) =>
     Draw.panel(

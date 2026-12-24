@@ -10,7 +10,7 @@ RecursiveSorting.live = {
       do: (raw) => ({ ...raw, list: Live.shuffle(Live.words(raw.list)).join(" ") }),
     },
     {
-      t: "Sort first",
+      t: "Use a sorted list",
       then: "start",
       do: (raw) => ({
         ...raw,

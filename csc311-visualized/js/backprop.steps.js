@@ -7,7 +7,7 @@ const Backprop = (VISUALIZATIONS.Backprop = (() => {
     colours: {
       active: "Being computed",
       done: "Adjustable, or finished",
-      error: "Slope is 0, so nothing flows back",
+      error: "Gradient (grad) is 0, so nothing flows back",
     },
     loss,
     f,
@@ -147,11 +147,15 @@ const Backprop = (VISUALIZATIONS.Backprop = (() => {
       say(
         dead
           ? L
-            ? "Every gradient is 0, so nothing can change, although the answer is wrong. This is called a dead ReLU."
+            ? "Every gradient is 0 for this input, so nothing changes. If that happens for every input, it is called a dead ReLU."
             : "Every gradient is 0, and the loss is 0 as well. Training is finished for this example."
-          : `Move each one a little against its gradient. The loss ${after.L < L ? "falls" : "goes"} from ${f(
-              L
-            )} to ${f(after.L)}.`
+          : `Subtract ${RATE} \u00d7 gradient from each: w = ${f(w)} \u2212 ${RATE} \u00b7 ${f(grad.w)} = ${f(
+              next.w
+            )}. ${
+              f(L) === f(after.L)
+                ? `The loss is already almost ${f(L)}.`
+                : `The loss ${after.L < L ? "falls" : "goes"} from ${f(L)} to ${f(after.L)}.`
+            }`
       );
       return steps;
     },

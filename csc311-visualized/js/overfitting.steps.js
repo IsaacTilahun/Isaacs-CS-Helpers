@@ -86,7 +86,7 @@ const Overfitting = (VISUALIZATIONS.Overfitting = (() => {
       },
     ],
     presets: [
-      { label: "10 points", raw: { n: "10", seed: "7", extra: "" } },
+      { label: "10 points", raw: { n: "10", seed: "69", extra: "" } },
       { label: "40 points", raw: { n: "40", seed: "7", extra: "" } },
       { label: "10 other points", raw: { n: "10", seed: "3", extra: "" } },
       { label: "One wild point", raw: { n: "10", seed: "7", extra: "0.2 -1.5" } },
@@ -118,7 +118,9 @@ const Overfitting = (VISUALIZATIONS.Overfitting = (() => {
         const pv = d > 1 ? errors.at(-2)[1] : null;
         say(
           d === 1
-            ? `Degree 1 is a straight line. It cannot follow the curve, so it is wrong everywhere: this is underfitting.`
+            ? `Degree 1 is a straight line. Training error ${show(t)}, validation error ${show(
+                v
+              )}. Both are high, because a line cannot follow the curve. This is underfitting.`
             : `Degree ${d}. Training error ${show(t)}, validation error ${show(v)}. ${
                 v < pv
                   ? "Both kinds of points agree that this is better."
@@ -134,9 +136,13 @@ const Overfitting = (VISUALIZATIONS.Overfitting = (() => {
       best = errors.reduce((b, e, i) => (e[1] < errors[b][1] ? i : b), 0) + 1;
       w = fit(train, best);
       say(
-        `Choose degree ${best}, where the validation error is lowest.${
-          best < 9 ? " Going by training error alone, you would have picked degree 9." : ""
-        }`
+        `Choose degree ${best}, where the validation error is lowest. ${
+          n >= 40 && !extra.length && errors[8][1] < 2 * errors[best - 1][1]
+            ? "With this many points, even degree 9 stays close. More data is a cure for overfitting."
+            : best < 9
+            ? "Going by training error alone, you would have picked degree 9."
+            : ""
+        }`.trim()
       );
       return steps;
     },

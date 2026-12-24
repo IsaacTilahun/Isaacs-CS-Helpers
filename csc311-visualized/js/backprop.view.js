@@ -1,17 +1,17 @@
-/* Values above the line going right, gradients below it coming back. */
+/* Values in the circles going right, gradients beside them coming back. */
 Backprop.view = (s) => {
   const R = 30;
   const { f } = Backprop;
   const at = {
-    x: [44, 60],
-    w: [44, 160],
-    b: [160, 260],
-    z: [160, 110],
-    h: [300, 110],
-    v: [300, 230],
-    y: [440, 110],
-    t: [440, 230],
-    L: [580, 110],
+    x: [36, 60],
+    w: [36, 160],
+    b: [136, 250],
+    z: [136, 110],
+    h: [236, 110],
+    v: [236, 230],
+    y: [336, 110],
+    t: [336, 230],
+    L: [436, 110],
   };
   const E = [
     ["x", "z"],
@@ -39,7 +39,7 @@ Backprop.view = (s) => {
             r1: R,
             r2: R + 2,
             arrow: true,
-            tone: lit ? (s.grad[u] ? "active" : "error") : "done",
+            tone: !s.grad[u] ? "error" : lit ? "active" : "done",
           })
         : Draw.edge({
             k: u + v,
@@ -69,7 +69,7 @@ Backprop.view = (s) => {
         k: "g" + k,
         x,
         y: "zhy".includes(k) ? y - R - 14 : y + R + 16,
-        t: `slope ${f(s.grad[k])}`,
+        t: `grad ${f(s.grad[k])}`,
         anchor: "middle",
         tone: s.grad[k] ? "active" : "error",
       });
@@ -90,9 +90,9 @@ Backprop.view = (s) => {
       ),
       { k: "sum", w: 2000 }
     ) +
-    Draw.pic(630, 324, e + g, "Network") +
+    Draw.pic(470, 312, e + g, "Network") +
     (s.after
-      ? Draw.panel("One small step", Draw.table({ cols: ["", "before", "slope", "after"], rows }), {
+      ? Draw.panel("One small step", Draw.table({ cols: ["", "before", "gradient", "after"], rows }), {
           k: "after",
         })
       : "")

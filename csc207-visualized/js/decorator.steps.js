@@ -19,6 +19,18 @@ const Decorator = (VISUALIZATIONS.Decorator = (() => {
   const money = (c) => "$" + (c / 100).toFixed(2);
   return {
     colours: { active: "Answering now", done: "Has answered" },
+    codeTitle: "One wrapper in Java",
+    pseudocode: ({ extras }) => {
+      const { name, price } = extras.at(-1) ?? { name: "Milk", price: PRICE.Milk };
+      return [
+        `class ${name} implements Drink {`,
+        "  Drink inside;",
+        "  double cost() {",
+        `    return inside.cost() + ${(price / 100).toFixed(2)};`,
+        "  }",
+        "}",
+      ];
+    },
     PRICE,
     money,
     fields: [
@@ -63,7 +75,11 @@ const Decorator = (VISUALIZATIONS.Decorator = (() => {
       for (const { name } of extras) {
         layers.push(name);
         at = layers.length - 1;
-        say(`Wrap it: ${code()}. The ${name} object holds the drink inside it, and is a drink itself.`);
+        say(
+          `Wrap it: ${code()}. The ${name} object holds the drink inside it, and is a drink itself.`,
+          {},
+          2
+        );
       }
       const top = layers.length - 1;
       dir = "in";
@@ -72,7 +88,9 @@ const Decorator = (VISUALIZATIONS.Decorator = (() => {
         say(
           i === top
             ? `Call cost() on the outside. ${layers[i]} does not know the full price, so it asks the drink inside.`
-            : `${layers[i]} asks the drink inside it.`
+            : `${layers[i]} asks the drink inside it.`,
+          {},
+          4
         );
       }
       dir = "out";
@@ -87,7 +105,7 @@ const Decorator = (VISUALIZATIONS.Decorator = (() => {
         at = i;
         const { price } = extras[i - 1];
         totals[i] = totals[i - 1] + price;
-        say(`${layers[i]} adds ${money(price)} and passes on ${money(totals[i])}.`);
+        say(`${layers[i]} adds ${money(price)} and passes on ${money(totals[i])}.`, {}, 4);
       }
       at = null;
       dir = null;

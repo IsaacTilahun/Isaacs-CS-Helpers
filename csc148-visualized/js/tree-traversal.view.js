@@ -14,7 +14,7 @@ TreeTraversal.view = (s) => {
   };
   let count = 0;
   walk(0);
-  const W = [120, 220, 380, 640][depth] || count * 50 + 20;
+  const W = [120, 220, 380, 488][depth] || count * 50 + 20;
   const at = (i) => {
     const d = Math.floor(Math.log2(i + 1));
     const n = 1 << d;
@@ -52,7 +52,7 @@ TreeTraversal.view = (s) => {
     tone: j === s.out.length - 1 && s.now !== null && s.visiting ? "active" : "done",
   }));
   return (
-    Draw.pic(W, 64 + depth * 78, e + g, "Binary tree", 0.55) +
+    Draw.pic(W, 64 + depth * 78, e + g, "Binary tree") +
     (s.queue
       ? Draw.panel("Queue", Draw.chips(s.queue.map((i) => ({ k: "q" + i, t: s.slots[i] }))), {
           k: "queue",

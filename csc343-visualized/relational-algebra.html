@@ -20,15 +20,16 @@
 <h1>Relational algebra</h1>
 <p class="question">In what order does a query tree run?</p>
 <p class="idea">Think of a kitchen with stations: one picks, one chops, one mixes. Each station takes in a table and hands on a new one. The picture shows which station feeds which.</p>
-<details class="words">
-<summary>New words on this page: select (σ), project (π), join (⋈)</summary>
+<div data-viz="RelationalAlgebra">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>select (σ)</dt><dd>Keep only some of the rows.</dd>
 <dt>project (π)</dt><dd>Keep only some of the columns.</dd>
 <dt>join (⋈)</dt><dd>Put matching rows of two tables side by side.</dd>
 </dl>
-</details>
-<div data-viz="RelationalAlgebra"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=relational-algebra">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -57,9 +58,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/relational-algebra.steps.js"></script>
 <script src="js/relational-algebra.view.js"></script>
 <script src="js/relational-algebra.live.js"></script>
+<script src="js/relational-algebra.guess.js"></script>
 </body>
 </html>

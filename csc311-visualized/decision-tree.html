@@ -20,15 +20,16 @@
 <h1>Decision trees</h1>
 <p class="question">Which question should the tree ask first?</p>
 <p class="idea">It is the game of twenty questions. A good first question splits the possibilities so well that you are nearly done. The computer tries them all and keeps the best.</p>
-<details class="words">
-<summary>New words on this page: split, entropy, leaf</summary>
+<div data-viz="DecisionTree">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>split</dt><dd>A yes or no question that divides the points into two groups.</dd>
 <dt>entropy</dt><dd>How mixed a group is. 0 means everyone has the same label.</dd>
 <dt>leaf</dt><dd>The end of the questions, where you give an answer.</dd>
 </dl>
-</details>
-<div data-viz="DecisionTree"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=decision-tree">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -58,9 +59,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/decision-tree.steps.js"></script>
 <script src="js/decision-tree.view.js"></script>
 <script src="js/decision-tree.live.js"></script>
+<script src="js/decision-tree.guess.js"></script>
 </body>
 </html>

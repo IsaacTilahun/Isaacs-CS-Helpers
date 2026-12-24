@@ -20,15 +20,16 @@
 <h1>select</h1>
 <p class="question">How can one process listen to many clients?</p>
 <p class="idea">A waiter with ten tables does not stand at one table until it orders. They watch all of them and go to whoever has a hand up. select does that for a server.</p>
-<details class="words">
-<summary>New words on this page: descriptor, ready, set</summary>
+<div data-viz="Select">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>descriptor</dt><dd>A small number that stands for one connection.</dd>
 <dt>ready</dt><dd>It has something to read, so reading will not make you wait.</dd>
 <dt>set</dt><dd>The list of connections you ask select to watch.</dd>
 </dl>
-</details>
-<div data-viz="Select"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=select">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -58,9 +59,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/select.steps.js"></script>
 <script src="js/select.view.js"></script>
 <script src="js/select.live.js"></script>
+<script src="js/select.guess.js"></script>
 </body>
 </html>

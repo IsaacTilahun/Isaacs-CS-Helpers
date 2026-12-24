@@ -18,6 +18,7 @@ const Fsm = (VISUALIZATIONS.Fsm = (() => {
     };
     return {
       name: `Finds ${pattern}`,
+      goal: `This machine outputs 1 whenever the last ${pattern.length} bits were ${pattern}.`,
       next: Object.fromEntries(
         states(n).map((q, i) => [q, ["0", "1"].map((bit) => longestMatch(pattern.slice(0, i) + bit))])
       ),
@@ -32,6 +33,7 @@ const Fsm = (VISUALIZATIONS.Fsm = (() => {
   /** Counts ones, going back to the start after every n of them. */
   const counter = (n) => ({
     name: `Counts ones in groups of ${n}`,
+    goal: `This machine outputs 1 whenever the number of ones so far is a multiple of ${n}.`,
     next: Object.fromEntries(states(n).map((q, i) => [q, [q, LETTERS[(i + 1) % n]]])),
     code: codes(n),
     out: ["A"],
@@ -43,7 +45,11 @@ const Fsm = (VISUALIZATIONS.Fsm = (() => {
   const build = ({ machine, pattern, group }) => (machine === "count" ? counter(group) : finder(pattern));
 
   return {
-    colours: { active: "The current state and bit", done: "The next state, or bits already read" },
+    colours: {
+      active: "The current state and bit",
+      done: "The next state, or bits already read",
+      ring: "Double circle: the output is 1",
+    },
     build,
     fields: [
       {
@@ -98,7 +104,7 @@ const Fsm = (VISUALIZATIONS.Fsm = (() => {
       const { steps, say } = Track(() => ({ machine: m, bits, state, next, i, outs, out: out(state) }));
       const size = m.code.A.length;
       const memory = `${size} flip-flop${size > 1 ? "s" : ""}`;
-      say(`Start in state A, stored in ${memory} as ${m.code.A}. It means: ${m.means.A}.`);
+      say(`${m.goal} Start in state A, stored in ${memory} as ${m.code.A}.`);
       bits.forEach((b, j) => {
         i = j;
         next = m.next[state][b];

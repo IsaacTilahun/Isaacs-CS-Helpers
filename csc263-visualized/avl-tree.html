@@ -20,15 +20,16 @@
 <h1>AVL trees</h1>
 <p class="question">How does an AVL tree fix itself after an insertion?</p>
 <p class="idea">A search tree is quick only while it is not lopsided. An AVL tree is like a mobile hanging from the ceiling: when one side gets too heavy, it turns a piece until it balances again.</p>
-<details class="words">
-<summary>New words on this page: height, balance factor, rotation</summary>
+<div data-viz="AvlTree">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>height</dt><dd>How many levels a tree has.</dd>
 <dt>balance factor</dt><dd>Height of the left side minus height of the right side.</dd>
 <dt>rotation</dt><dd>Turning two or three nodes so the deep side comes up.</dd>
 </dl>
-</details>
-<div data-viz="AvlTree"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=avl-tree">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -45,8 +46,8 @@
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
-<span>Previous: <a href="heap.html">Heaps</a></span>
-<span>Next: <a href="hash-table.html">Hash tables</a></span>
+<span>Previous: <a href="hash-table.html">Hash tables</a></span>
+<span>Next: <a href="heap.html">Heaps</a></span>
 </nav>
 </main>
 <footer>
@@ -56,13 +57,16 @@
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/binary-tree.js"></script>
+<script src="kit/weighted-graph.js"></script>
 <script src="kit/dom.js"></script>
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/avl-tree.steps.js"></script>
 <script src="js/avl-tree.view.js"></script>
 <script src="js/avl-tree.live.js"></script>
+<script src="js/avl-tree.guess.js"></script>
 </body>
 </html>

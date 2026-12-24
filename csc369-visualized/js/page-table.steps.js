@@ -104,9 +104,9 @@ const PageTable = (VISUALIZATIONS.PageTable = (() => {
       push(
         "split",
         1,
-        `Cut ${hex(
+        `Address ${hex(
           addr
-        )} into three parts: ${dir} and ${index} say which page (${page}), and ${offset} says how far into the page.`
+        )}: the first 6 bits say which page, ${page}, so page ${vpn}. The last 6 say how far into it: ${offset}.`
       );
 
       const found = tlb.findIndex((e) => e.vpn === vpn);
@@ -127,7 +127,7 @@ const PageTable = (VISUALIZATIONS.PageTable = (() => {
         push(
           "tlb-miss",
           4,
-          `TLB miss. Page ${page} is not on the short list, so look it up in the tables. This is called a page table walk.`
+          `TLB miss. Page ${page} is not on the short list, so walk the tables. Its first 3 bits pick entry ${dir} of the directory, the next 3 entry ${index} of a table.`
         );
 
         const readDirectory = (again) => {
@@ -256,8 +256,8 @@ const PageTable = (VISUALIZATIONS.PageTable = (() => {
       },
     ],
     presets: [
-      { label: "A bit of everything", raw: { addresses: "0x0A7 0x0B0 0x2C4 0x0A7 0x948 0x950" } },
       { label: "Staying on one page", raw: { addresses: "0x280 0x284 0x288 0x28C" } },
+      { label: "A bit of everything", raw: { addresses: "0x0A7 0x0B0 0x2C4 0x0A7 0x948 0x950" } },
       {
         label: "Five pages, four TLB slots",
         raw: { addresses: "0x004 0x044 0x084 0x144 0x284 0x008 0x048 0x088 0x148 0x288" },

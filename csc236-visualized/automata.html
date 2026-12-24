@@ -20,8 +20,9 @@
 <h1>Finite automata</h1>
 <p class="question">What does it mean to be in several states at once?</p>
 <p class="idea">It is like a board game. You start on one circle, and each letter tells you which arrow to follow. If you finish on a double circle, the word is accepted.</p>
-<details class="words">
-<summary>New words on this page: state, accept, DFA, NFA, ε</summary>
+<div data-viz="Automata">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>state</dt><dd>A circle: where you are now.</dd>
 <dt>accept</dt><dd>Say yes to the word.</dd>
@@ -29,8 +30,8 @@
 <dt>NFA</dt><dd>A machine that may have several choices, and tries them all at once.</dd>
 <dt>ε</dt><dd>An arrow you may follow without reading a letter.</dd>
 </dl>
-</details>
-<div data-viz="Automata"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=automata">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -62,9 +63,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/automata.steps.js"></script>
 <script src="js/automata.view.js"></script>
 <script src="js/automata.live.js"></script>
+<script src="js/automata.guess.js"></script>
 </body>
 </html>

@@ -7,7 +7,15 @@ const BoundedBuffer = (VISUALIZATIONS.BoundedBuffer = (() => {
     return [...waits, who === "P" ? "put item" : "take item", "post(mutex)", `post(${last})`];
   };
   const NAME = { P: "producer", C: "consumer" };
-  const cap = (s) => s[0].toUpperCase() + s.slice(1);
+  /* What it means to get past each wait, and to do each post. */
+  const MEANS = {
+    "wait(empty)": (n) => `claims a free place: empty goes ${n} to ${n - 1}`,
+    "wait(full)": (n) => `claims an item: full goes ${n} to ${n - 1}`,
+    "wait(mutex)": () => "takes the lock (mutex 1 to 0), so nobody else can touch the buffer",
+    "post(empty)": (n) => `announces one more free place: empty is ${n + 1}`,
+    "post(full)": (n) => `announces one more item: full is ${n + 1}`,
+    "post(mutex)": () => "gives the lock back",
+  };
   return {
     colours: { active: "Running now", done: "Items in the buffer", error: "Asleep, waiting" },
     fields: [
@@ -65,7 +73,7 @@ const BoundedBuffer = (VISUALIZATIONS.BoundedBuffer = (() => {
       for (const me of order) {
         const t = th[me];
         const op = code[me][t.pc];
-        const who = cap(NAME[me]);
+        const who = `The ${NAME[me]}`;
         const [, kind, name] = op.match(/^(wait|post)\((\w+)\)$/) || [];
         if (t.asleep) continue; // only a post can wake it
         now = me;
@@ -95,17 +103,13 @@ const BoundedBuffer = (VISUALIZATIONS.BoundedBuffer = (() => {
         t.woken = false;
         t.pc = (t.pc + 1) % 5;
         if (kind === "wait") {
-          sem[name]--;
-          say(
-            `${woke ? `The ${NAME[me]} is awake again and takes ${name}` : `${who} takes ${name}`}: ${
-              sem[name] + 1
-            } becomes ${sem[name]}.`
-          );
+          const means = MEANS[op](sem[name]--);
+          say(`${who} ${woke ? "is awake again and " : ""}${means}.`);
         } else if (kind === "post") {
-          sem[name]++;
+          const means = MEANS[op](sem[name]++);
           const sleeper = Object.keys(th).find((k) => th[k].asleep === name);
           if (sleeper) Object.assign(th[sleeper], { asleep: null, woken: true });
-          say(`${who} adds 1 to ${name}: ${sem[name]}.${sleeper ? ` That wakes the ${NAME[sleeper]}.` : ""}`);
+          say(`${who} ${means}.${sleeper ? ` That wakes the ${NAME[sleeper]}.` : ""}`);
         } else if (me === "P") {
           buffer.push(++made);
           say(`${who} puts item ${made} in the buffer.`);
@@ -119,9 +123,15 @@ const BoundedBuffer = (VISUALIZATIONS.BoundedBuffer = (() => {
       now = null;
       touched = null;
       const stuck = th.P.asleep && th.C.asleep;
+      const holder = th.P.asleep === "mutex" ? "C" : "P"; // the sleeper that has the lock
+      const midway = Object.values(th).some((t) => t.pc || t.asleep);
       say(
         stuck
-          ? "Deadlock. The consumer waits for an item while holding the lock the producer needs to make one."
+          ? `Deadlock. The ${NAME[holder]} waits for ${
+              holder === "P" ? "a free place" : "an item"
+            } while holding the lock the ${NAME[holder === "P" ? "C" : "P"]} needs to make one.`
+          : midway
+          ? "The run stops here, before everyone finished."
           : `Made ${made}, taken ${taken || "none"}. Nobody wasted time checking over and over.`,
         { stuck, end: true }
       );

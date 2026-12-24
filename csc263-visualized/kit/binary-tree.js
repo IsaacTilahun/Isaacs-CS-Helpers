@@ -22,7 +22,7 @@ const BinaryTree = (() => {
     { tones = {}, notes = {}, edges = {}, slots = 7, levels = 4, floating = null, label = "Tree" } = {}
   ) => {
     const list = inorder(root);
-    const gap = 52;
+    const gap = 38;
     const vgap = 66;
     const pad = 34;
     const count = Math.max(slots, list.length);

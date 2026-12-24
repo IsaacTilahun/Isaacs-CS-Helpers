@@ -20,15 +20,16 @@
 <h1>Recursion trees</h1>
 <p class="question">Where does a divide-and-conquer algorithm spend its time?</p>
 <p class="idea">A big job is split into smaller jobs, which are split again. Draw all the jobs as a tree, add up the work on each row, and you know how long the whole thing takes.</p>
-<details class="words">
-<summary>New words on this page: a, b, level</summary>
+<div data-viz="RecursionTree">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>a</dt><dd>How many smaller problems each problem makes.</dd>
 <dt>b</dt><dd>How many times smaller each of them is.</dd>
 <dt>level</dt><dd>One row of the tree.</dd>
 </dl>
-</details>
-<div data-viz="RecursionTree"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=recursion-tree">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -41,7 +42,6 @@
 <h2>What this page assumes</h2>
 <ul>
 <li>T(1) = 1, and n is a power of b so that every split is even. The Θ result does not depend on either choice.</li>
-<li>Case numbers follow the simplified theorem for nᵏ. Books number the cases differently, so go by the comparison rather than the number.</li>
 <li>Levels with more than 27 problems are drawn as a solid band.</li>
 </ul>
 </section>
@@ -60,9 +60,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/recursion-tree.steps.js"></script>
 <script src="js/recursion-tree.view.js"></script>
 <script src="js/recursion-tree.live.js"></script>
+<script src="js/recursion-tree.guess.js"></script>
 </body>
 </html>

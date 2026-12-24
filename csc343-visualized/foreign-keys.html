@@ -20,16 +20,17 @@
 <h1>Foreign keys</h1>
 <p class="question">What happens to the rows that point at a deleted row?</p>
 <p class="idea">A library card says which person it belongs to. If you erase the person, the card belongs to nobody. A foreign key is a rule that stops this from happening.</p>
-<details class="words">
-<summary>New words on this page: primary key, foreign key, CASCADE, RESTRICT</summary>
+<div data-viz="ForeignKeys">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>primary key</dt><dd>The column that names each row, like a student number.</dd>
 <dt>foreign key</dt><dd>A column that points at a row of another table.</dd>
 <dt>CASCADE</dt><dd>Delete the rows that point here as well.</dd>
 <dt>RESTRICT</dt><dd>Refuse to delete while something points here.</dd>
 </dl>
-</details>
-<div data-viz="ForeignKeys"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=foreign-keys">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -40,12 +41,12 @@
 </dl>
 <h2>What this page assumes</h2>
 <ul>
-<li>RESTRICT is used when no action is written. PostgreSQL calls its default NO ACTION, which gives the same result here.</li>
+<li>If you write no action, SQL uses NO ACTION. It refuses the delete as well, but it checks at the end of the statement instead of right away.</li>
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
 <span>Previous: <a href="subqueries.html">Subqueries</a></span>
-<span>Next: <a href="bcnf.html">BCNF decomposition</a></span>
+<span>Next: <a href="sql-from-python.html">SQL from Python</a></span>
 </nav>
 </main>
 <footer>
@@ -58,9 +59,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/foreign-keys.steps.js"></script>
 <script src="js/foreign-keys.view.js"></script>
 <script src="js/foreign-keys.live.js"></script>
+<script src="js/foreign-keys.guess.js"></script>
 </body>
 </html>

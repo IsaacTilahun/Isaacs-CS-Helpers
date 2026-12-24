@@ -33,6 +33,8 @@ GraphSearch.view = (s) => {
       ...at[v],
       r: R,
       t: v,
+      note: bfs ? s.info[v].dist ?? "" : "",
+      noteAt: at[v].x < W / 2 - 1 ? "left" : "right",
       ring: status === "waiting",
       tone: Draw.tone({ active: v === s.current, done: status === "finished" }),
     });

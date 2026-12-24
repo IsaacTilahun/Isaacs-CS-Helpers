@@ -20,16 +20,17 @@
 <h1>Two's complement</h1>
 <p class="question">How do you store a negative number?</p>
 <p class="idea">A computer has only 0 and 1, so it cannot write a minus sign. The trick is to give each place a value, like 1, 2 and 4, and to make the leftmost place count as negative.</p>
-<details class="words">
-<summary>New words on this page: bit, carry, sign bit, overflow</summary>
+<div data-viz="TwosComplement">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>bit</dt><dd>One 0 or 1.</dd>
 <dt>carry</dt><dd>The 1 you pass to the next column when a sum is too big.</dd>
 <dt>sign bit</dt><dd>The leftmost bit. It is 1 for every negative number.</dd>
 <dt>overflow</dt><dd>The answer is too big or too small for the places you have.</dd>
 </dl>
-</details>
-<div data-viz="TwosComplement"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=twos-complement">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -58,9 +59,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/twos-complement.steps.js"></script>
 <script src="js/twos-complement.view.js"></script>
 <script src="js/twos-complement.live.js"></script>
+<script src="js/twos-complement.guess.js"></script>
 </body>
 </html>

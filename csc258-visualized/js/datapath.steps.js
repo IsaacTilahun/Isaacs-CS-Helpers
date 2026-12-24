@@ -179,7 +179,7 @@ const Datapath = (VISUALIZATIONS.Datapath = (() => {
         "decode",
         2,
         `Look up the values. ${rs} holds ${a}${usesRt ? ` and ${rt} holds ${b}` : ""}.${
-          usesImm ? ` The number ${imm} comes from the instruction itself, stretched to 32 bits.` : ""
+          usesImm ? ` The number ${imm} comes from the instruction itself, sign-extended to 32 bits.` : ""
         }`,
         ["im-rs", ...(usesRt ? ["im-rt"] : []), ...(usesImm ? ["im-imm"] : [])],
         ["regs", ...(usesImm ? ["ext"] : [])]
@@ -307,7 +307,7 @@ const Datapath = (VISUALIZATIONS.Datapath = (() => {
     pseudocode: [
       "fetch the instruction at PC",
       "read registers, extend the constant",
-      "ALU: do the sum",
+      "ALU: calculate",
       "read or write data memory",
       "write the result to a register",
       "choose the next PC",

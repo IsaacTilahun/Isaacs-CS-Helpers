@@ -17,7 +17,7 @@ const VertexCover = (VISUALIZATIONS.VertexCover = (() => {
     return [...best].sort();
   };
   return {
-    colours: { active: "In the cover", done: "Edges already covered" },
+    colours: { active: "In the cover", done: "Covered (thick: both ends were taken)" },
     pseudocode: [
       "cover = {}",
       "for each edge u-v:",

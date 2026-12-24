@@ -79,6 +79,13 @@ const HashTable = (VISUALIZATIONS.HashTable = (() => {
         if (chain) {
           const L = slots[h];
           const i = L.indexOf(key);
+          if (op === "insert" && !L.length) {
+            L.push(key);
+            looks = 0;
+            outcome = "ok";
+            say(`Insert ${key}. ${key} mod ${size} is ${h}. That list is empty, so put ${key} in it.`);
+            continue;
+          }
           say(
             `${verb} ${key}. ${key} mod ${size} is ${h}. That list has ${L.length} key${
               L.length === 1 ? "" : "s"
@@ -90,9 +97,7 @@ const HashTable = (VISUALIZATIONS.HashTable = (() => {
             outcome = "ok";
             say(
               i < 0
-                ? L.length > 1
-                  ? `A collision, but that is fine. Add ${key} to the end of the list.`
-                  : `Nothing is there yet. Put ${key} in.`
+                ? `A collision, but that is fine. Add ${key} to the end of the list.`
                 : `${key} is already there, so nothing changes.`
             );
           } else if (op === "find") {
@@ -126,6 +131,12 @@ const HashTable = (VISUALIZATIONS.HashTable = (() => {
           const lead = j ? "" : `${verb} ${key}. ${key} mod ${size} is ${h}. `;
           if (v === null) {
             stop = p;
+            if (op === "insert" && free === null) {
+              slots[p] = key;
+              outcome = "ok";
+              say(`${lead}Slot ${p} is empty, so put ${key} there.`);
+              break;
+            }
             say(`${lead}Slot ${p} is empty${op === "insert" ? "." : ", so the search stops."}`);
             break;
           }
@@ -140,8 +151,9 @@ const HashTable = (VISUALIZATIONS.HashTable = (() => {
           } else say(`${lead}Slot ${p} is taken by ${v}. Try the next one.`);
         }
         looks = tried.length;
+        if (outcome === "ok") continue; // already in its slot
         if (op === "insert") {
-          const put = free ?? stop;
+          const put = free;
           if (found !== null) {
             outcome = "ok";
             say(`${key} is already in the table, so nothing changes.`);
@@ -152,11 +164,7 @@ const HashTable = (VISUALIZATIONS.HashTable = (() => {
             slots[put] = key;
             at = put;
             outcome = "ok";
-            say(
-              free !== null
-                ? `${key} is not in the table. Put it in slot ${put}, the first marked slot we passed.`
-                : `Put ${key} in slot ${put}.`
-            );
+            say(`${key} is not in the table. Put it in slot ${put}, the first marked slot we passed.`);
           }
         } else if (op === "find") {
           const lost = found === null && slots.includes(key);
@@ -190,7 +198,9 @@ const HashTable = (VISUALIZATIONS.HashTable = (() => {
       say(
         `Done. ${n} key${n === 1 ? "" : "s"} in ${size} slots. ${
           chain
-            ? "Lists stay short while there are about as many slots as keys."
+            ? `The longest list has ${Math.max(
+                ...slots.map((list) => list.length)
+              )}. Lists stay short when the keys spread out evenly.`
             : "The fuller the table, the longer the walks."
         }`
       );

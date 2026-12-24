@@ -45,18 +45,22 @@ Pca.view = (s) => {
   const rows = s.tried.map(([d, p], i) => ({
     k: "t" + d,
     tone: s.best === null && i === s.tried.length - 1 ? "active" : "",
-    cells: [`${d}\u00b0`, `${p}%`],
+    cells: [`${d}\u00b0`, `${p}%`, `${100 - p}%`],
   }));
   if (s.best !== null)
     rows.push({
       k: "best",
       tone: "active",
-      cells: [`${Math.round((s.th * 180) / Math.PI)}\u00b0`, `${s.best}%`],
+      cells: [`${Math.round((s.th * 180) / Math.PI)}\u00b0`, `${s.best}%`, `${100 - s.best}%`],
     });
   return (
     Draw.pic(S, S, g, "Points and a line", 0.76) +
     (rows.length
-      ? Draw.panel("Spread kept", Draw.table({ cols: ["angle", "kept"], rows }), { k: "tried" })
+      ? Draw.panel(
+          s.centre ? "Spread" : "Squared distance from (0, 0)",
+          Draw.table({ cols: ["angle", "kept", "lost"], rows }),
+          { k: "tried" }
+        )
       : "")
   );
 };

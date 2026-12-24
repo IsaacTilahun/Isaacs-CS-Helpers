@@ -173,7 +173,7 @@ const MaxFlow = (VISUALIZATIONS.MaxFlow = (() => {
         back.length ? 6 : 5,
         back.length
           ? `Push ${b}. Forward edges gain ${b}, and the edge from ${back[0].v} to ${back[0].u} gives ${b} back, so that flow takes another route. The total is now ${value}.`
-          : `Push ${b} along the path. The total flow is now ${value}, and the residual graph gains edges pointing back.`,
+          : `Push ${b} along the path. The total flow is now ${value}, and the residual graph gains edges pointing back. They show how much could be sent back later.`,
         { path, bottleneck: b }
       );
     }
@@ -204,7 +204,7 @@ const MaxFlow = (VISUALIZATIONS.MaxFlow = (() => {
       },
     ],
     presets: [
-      { label: "Two routes", raw: { edges: "s a 7\ns b 5\na c 4\na d 3\nb d 6\nc t 5\nd t 8" } },
+      { label: "Two routes", raw: { edges: "s a 9\ns b 5\na c 4\na d 3\nb d 6\nc t 5\nd t 7" } },
       { label: "Taking flow back", raw: { edges: "s a 3\ns b 3\na d 3\nb d 3\nd t 3\na c 3\nc e 3\ne t 3" } },
       {
         label: "One narrow bridge",

@@ -20,15 +20,16 @@
 <h1>Backpropagation</h1>
 <p class="question">How does each weight find out how much it was to blame?</p>
 <p class="idea">A cake tastes too salty and you want to know which step was to blame. Start at the taste and work backwards, one step at a time. A neural network finds its mistakes the same way.</p>
-<details class="words">
-<summary>New words on this page: weight, loss, gradient</summary>
+<div data-viz="Backprop">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>weight</dt><dd>A number the network can change to do better.</dd>
 <dt>loss</dt><dd>How wrong the answer was.</dd>
 <dt>gradient</dt><dd>How much the loss changes when you nudge a number.</dd>
 </dl>
-</details>
-<div data-viz="Backprop"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=backprop">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -40,11 +41,12 @@
 <h2>What this page assumes</h2>
 <ul>
 <li>The loss is ½(y − t)². The activation is ReLU, whose slope is 0 for negative inputs.</li>
+<li>In a bigger network, a node that feeds several others adds up the gradients that come back from them.</li>
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
 <span>Previous: <a href="overfitting.html">Overfitting</a></span>
-<span>Next: <a href="k-means.html">k-means</a></span>
+<span>Next: <a href="naive-bayes.html">Naive Bayes</a></span>
 </nav>
 </main>
 <footer>
@@ -57,9 +59,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/backprop.steps.js"></script>
 <script src="js/backprop.view.js"></script>
 <script src="js/backprop.live.js"></script>
+<script src="js/backprop.guess.js"></script>
 </body>
 </html>

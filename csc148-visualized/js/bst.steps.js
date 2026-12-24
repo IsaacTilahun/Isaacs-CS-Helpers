@@ -35,6 +35,7 @@ const Bst = (VISUALIZATIONS.Bst = (() => {
     let now = -1;
     let shot = null; // shot: the tree as last copied
     const results = [];
+    let skipped = []; // ids this walk never has to look at
     const push = (phase, codeLine, caption, marks = {}) => {
       if (!quiet)
         steps.push({
@@ -47,6 +48,7 @@ const Bst = (VISUALIZATIONS.Bst = (() => {
             now,
             results: results.slice(),
             marks: { active: [], done: [], error: [], ...marks },
+            skipped,
             kind: ops[Math.max(0, Math.min(now, ops.length - 1))].kind,
           },
         });
@@ -61,12 +63,16 @@ const Bst = (VISUALIZATIONS.Bst = (() => {
       while (at) {
         if (key === at.key) return { at, parent, side, path };
         const go = key < at.key ? "left" : "right";
+        const other = BinaryTree.inorder(at[go === "left" ? "right" : "left"]).map((nd) => nd.id);
+        skipped = skipped.concat(other);
         push(
           "compare",
           1,
-          `${key} is ${go === "left" ? "smaller" : "larger"} than ${
-            at.key
-          }, so go ${go}. Everything on the other side can be ignored.`,
+          `${key} is ${go === "left" ? "smaller" : "larger"} than ${at.key}, so go ${go}. ${
+            other.length
+              ? "Everything on the other side can be ignored."
+              : "The other side is empty, so nothing is skipped."
+          }`,
           { active: [at.id], done: path.slice() }
         );
         path.push(at.id);
@@ -211,6 +217,7 @@ const Bst = (VISUALIZATIONS.Bst = (() => {
     );
     ops.forEach((op, i) => {
       now = i;
+      skipped = [];
       if (!root && op.kind !== "insert") {
         push("end-op", 2, `The tree is empty, so ${op.key} is not in it.`);
         results.push("not found");
@@ -219,12 +226,16 @@ const Bst = (VISUALIZATIONS.Bst = (() => {
       results.push({ insert, search, delete: remove }[op.kind](op.key));
     });
     now = ops.length;
+    skipped = [];
+    const isChain = root && BinaryTree.inorder(root).every((nd) => !nd.left || !nd.right);
     const list = BinaryTree.inorder(root).map((nd) => nd.key);
     push(
       "end",
       undefined,
       list.length
-        ? `Done. Reading the tree from left to right still gives the keys in order: ${Draw.some(list)}.`
+        ? isChain && list.length > 3
+          ? `Every node has only one child, so the tree is a chain. Finding the last key means looking at all ${list.length}.`
+          : `Done. Reading the tree from left to right still gives the keys in order: ${Draw.some(list)}.`
         : "Done. The tree is empty."
     );
     return steps;
@@ -232,7 +243,12 @@ const Bst = (VISUALIZATIONS.Bst = (() => {
 
   const tree = "50 25 75 12 37 62 87 30 43 31";
   return {
-    colours: { active: "Being looked at or moved", done: "Path so far", error: "To be deleted" },
+    colours: {
+      active: "Being looked at or moved",
+      done: "Path so far",
+      error: "To be deleted",
+      mute: "Skipped",
+    },
     pseudocode: [
       "walk down: smaller left, larger right",
       "search: found, or no node left",
@@ -260,7 +276,7 @@ const Bst = (VISUALIZATIONS.Bst = (() => {
       },
     ],
     presets: [
-      { label: "Search and insert", raw: { start: tree, ops: "search 43\nsearch 65\ninsert 65" } },
+      { label: "Search and insert", raw: { start: tree, ops: "search 43\ninsert 65" } },
       { label: "Delete a leaf", raw: { start: tree, ops: "delete 12" } },
       { label: "Delete with one child", raw: { start: tree, ops: "delete 30" } },
       { label: "Delete with two children", raw: { start: tree, ops: "delete 50" } },

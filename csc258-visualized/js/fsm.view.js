@@ -1,12 +1,12 @@
 /* The input, the state diagram, and the flip-flops that hold the state. */
 Fsm.view = (s) => {
   const m = s.machine;
-  const R = 30;
   const names = Object.keys(m.next);
-  const gap = Math.max(110, Math.min(170, 510 / (names.length - 1)));
-  const at = (q) => [80 + names.indexOf(q) * gap, 130];
+  const gap = Math.max(82, Math.min(130, 410 / (names.length - 1)));
+  const R = gap < 100 ? 23 : 30;
+  const at = (q) => [40 + names.indexOf(q) * gap, 130];
   const places = (from, to) => Math.abs(names.indexOf(from) - names.indexOf(to));
-  const U = 44;
+  const U = Math.max(28, Math.min(44, 410 / s.bits.length));
   let tape =
     Draw.text({ x: 0, y: 24, t: "Input", cls: "dim" }) + Draw.text({ x: 0, y: 66, t: "Output", cls: "dim" });
   s.bits.forEach((b, j) => {
@@ -14,14 +14,14 @@ Fsm.view = (s) => {
       k: "i" + j,
       x: 70 + j * U,
       y: 4,
-      w: 38,
+      w: U - 6,
       h: 38,
       t: b,
       tone: Draw.tone({ active: j === s.i, done: j < s.i }),
     });
     tape += Draw.text({
       k: "o" + j,
-      x: 89 + j * U,
+      x: 67 + (j + 0.5) * U,
       y: 66,
       t: s.outs[j] ?? "",
       anchor: "middle",
@@ -102,10 +102,22 @@ Fsm.view = (s) => {
       k: "tape",
       w: 2000,
     }) +
-    Draw.panel("", Draw.svg(160 + (names.length - 1) * gap, 190 + furthest * 30, e + g, { label: m.name }), {
+    Draw.panel("", Draw.svg(80 + (names.length - 1) * gap, 190 + furthest * 30, e + g, { label: m.name }), {
       k: "fsm",
       w: 680,
     }) +
+    Draw.panel(
+      "What each state remembers",
+      Draw.table({
+        cols: ["state", "meaning", "output"],
+        rows: names.map((q) => ({
+          k: "row" + q,
+          tone: Draw.tone({ active: q === s.state }),
+          cells: [q, m.means[q], m.out.includes(q) ? 1 : 0],
+        })),
+      }),
+      { k: "means" }
+    ) +
     Draw.panel("Flip-flops", Draw.svg(4 + m.code.A.length * 60, 62, reg, { label: "State bits" }), {
       k: "reg",
     })

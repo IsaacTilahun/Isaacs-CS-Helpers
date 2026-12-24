@@ -28,12 +28,19 @@ GroupBy.view = (s) => {
     rows.push({
       k: "r" + id,
       tone: Draw.tone({ error: bad, done: s.groups && g % 2 === 0 }),
-      cells: r.map((v, i) => ({ t: v ?? "NULL", tone: i === s.key && first && !bad ? "active" : "" })),
+      cells: [
+        ...r.map((v) => v ?? "NULL"),
+        ...(s.groups ? [first ? s.rows.filter((x) => x.r[s.key] === r[s.key]).length : ""] : []),
+      ],
     });
   });
   return (
     Draw.panel("", Draw.svg(402, lines.length * 34, q, { label: "Query" }), { k: "query", w: 402 }) +
-    Draw.panel(s.groups ? "Groups" : "Rows", Draw.table({ cols, rows, empty: "no rows" }), { k: "rows" }) +
+    Draw.panel(
+      s.groups ? "Groups" : "Rows",
+      Draw.table({ cols: s.groups ? [...cols, "rows in group"] : cols, rows, empty: "no rows" }),
+      { k: "rows" }
+    ) +
     (s.out
       ? Draw.panel(
           "Result",

@@ -139,7 +139,7 @@ const Observer = (VISUALIZATIONS.Observer = (() => {
 
   return {
     colours: {
-      active: "Calling, or just changed",
+      active: "Being called, or just changed",
       done: "Notified of this bid",
       error: "Out of date, or rejected",
     },

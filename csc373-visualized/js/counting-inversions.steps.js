@@ -11,7 +11,7 @@ const CountingInversions = (VISUALIZATIONS.CountingInversions = (() => ({
   ],
   fields: [{ name: "list", label: "List", type: "text", hint: "Whole numbers, separated by spaces." }],
   presets: [
-    { label: "A mixed list", raw: { list: "2 4 1 3 5" } },
+    { label: "A mixed list", raw: { list: "4 2 3 1" } },
     { label: "Backwards", raw: { list: "6 5 4 3 2 1" } },
     { label: "With equal numbers", raw: { list: "3 1 3 1" } },
     { label: "Already sorted", raw: { list: "1 2 3 4" } },

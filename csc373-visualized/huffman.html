@@ -20,15 +20,16 @@
 <h1>Huffman codes</h1>
 <p class="question">How do you give common letters short codes?</p>
 <p class="idea">If you text "ok" a hundred times a day, you want it short. Huffman's method gives letters you use often a short code and rare letters a long one.</p>
-<details class="words">
-<summary>New words on this page: code, weight, prefix-free</summary>
+<div data-viz="Huffman">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>code</dt><dd>The 0s and 1s that stand for a letter.</dd>
 <dt>weight</dt><dd>How often a letter, or a group of letters, appears.</dd>
 <dt>prefix-free</dt><dd>No code is the beginning of another, so you always know where a letter ends.</dd>
 </dl>
-</details>
-<div data-viz="Huffman"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=huffman">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -44,7 +45,7 @@
 </section>
 <nav class="turn" aria-label="Topics">
 <span>Previous: <a href="interval-scheduling.html">Interval scheduling</a></span>
-<span>Next: <a href="dynamic-programming.html">Dynamic programming</a></span>
+<span>Next: <a href="max-flow.html">Max flow</a></span>
 </nav>
 </main>
 <footer>
@@ -57,9 +58,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/huffman.steps.js"></script>
 <script src="js/huffman.view.js"></script>
 <script src="js/huffman.live.js"></script>
+<script src="js/huffman.guess.js"></script>
 </body>
 </html>

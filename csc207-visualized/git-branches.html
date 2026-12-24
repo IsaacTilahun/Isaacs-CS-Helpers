@@ -20,8 +20,9 @@
 <h1>Git branches and merging</h1>
 <p class="question">What does a merge actually do?</p>
 <p class="idea">Think of save points in a game. Each commit is a save point that remembers the one before it. A branch is a sticky note on one save point, and it moves along when you save again.</p>
-<details class="words">
-<summary>New words on this page: commit, branch, HEAD, merge, conflict</summary>
+<div data-viz="GitBranches">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>commit</dt><dd>A saved snapshot of your files.</dd>
 <dt>branch</dt><dd>A name stuck on one commit.</dd>
@@ -29,12 +30,12 @@
 <dt>merge</dt><dd>Bring the work of two branches together.</dd>
 <dt>conflict</dt><dd>Both branches changed the same thing, so you have to choose.</dd>
 </dl>
-</details>
-<div data-viz="GitBranches"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=git-branches">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
-<p>A branch is only a name that points at one commit. Committing moves the name forward, and merging makes a commit with two parents.</p>
+<p>A branch is only a name that points at one commit. Committing moves the name forward, and merging makes a commit with two parents. If your branch has nothing new, git just moves the name forward instead.</p>
 <h2>In symbols</h2>
 <dl>
 <dt>Merge commit</dt><dd><math displaystyle="true"><mrow><mi mathvariant="normal">parents</mi><mo stretchy="false">(</mo><mi>M</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">{</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="false">}</mo></mrow></math></dd>
@@ -60,9 +61,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/git-branches.steps.js"></script>
 <script src="js/git-branches.view.js"></script>
 <script src="js/git-branches.live.js"></script>
+<script src="js/git-branches.guess.js"></script>
 </body>
 </html>

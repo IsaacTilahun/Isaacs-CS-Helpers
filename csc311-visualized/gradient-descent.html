@@ -20,15 +20,16 @@
 <h1>Gradient descent</h1>
 <p class="question">Why does the learning rate make or break training?</p>
 <p class="idea">You are on a hill in thick fog and want to reach the bottom. Feel which way is down, take a step, and feel again. If your steps are too big, you jump right over the valley.</p>
-<details class="words">
-<summary>New words on this page: loss, gradient, learning rate</summary>
+<div data-viz="GradientDescent">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>loss</dt><dd>How wrong the model is. Lower is better.</dd>
 <dt>gradient</dt><dd>The direction that goes uphill fastest, so you step the other way.</dd>
 <dt>learning rate</dt><dd>How big your steps are.</dd>
 </dl>
-</details>
-<div data-viz="GradientDescent"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=gradient-descent">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -47,7 +48,7 @@
 </section>
 <nav class="turn" aria-label="Topics">
 <span>Previous: <a href="decision-tree.html">Decision trees</a></span>
-<span>Next: <a href="overfitting.html">Overfitting</a></span>
+<span>Next: <a href="logistic-regression.html">Logistic regression</a></span>
 </nav>
 </main>
 <footer>
@@ -60,9 +61,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/gradient-descent.steps.js"></script>
 <script src="js/gradient-descent.view.js"></script>
 <script src="js/gradient-descent.live.js"></script>
+<script src="js/gradient-descent.guess.js"></script>
 </body>
 </html>

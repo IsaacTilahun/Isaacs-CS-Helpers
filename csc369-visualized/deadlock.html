@@ -20,14 +20,15 @@
 <h1>Deadlock</h1>
 <p class="question">How can every thread be waiting for another one?</p>
 <p class="idea">Two children want to draw. One holds the pencil and waits for the paper, and the other holds the paper and waits for the pencil. Neither lets go, so nobody ever draws.</p>
-<details class="words">
-<summary>New words on this page: lock, cycle</summary>
+<div data-viz="Deadlock">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>lock</dt><dd>Something only one thread can hold at a time.</dd>
 <dt>cycle</dt><dd>Everyone in a circle waits for the next one.</dd>
 </dl>
-</details>
-<div data-viz="Deadlock"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=deadlock">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -43,7 +44,7 @@
 </section>
 <nav class="turn" aria-label="Topics">
 <span>Previous: <a href="bounded-buffer.html">Producer and consumer</a></span>
-<span>Next: <a href="inodes.html">Inodes and file blocks</a></span>
+<span>Next: <a href="page-table.html">Page table walk</a></span>
 </nav>
 </main>
 <footer>
@@ -56,9 +57,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/deadlock.steps.js"></script>
 <script src="js/deadlock.view.js"></script>
 <script src="js/deadlock.live.js"></script>
+<script src="js/deadlock.guess.js"></script>
 </body>
 </html>

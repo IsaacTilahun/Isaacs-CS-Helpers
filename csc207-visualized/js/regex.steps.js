@@ -63,8 +63,19 @@ const Regex = (VISUALIZATIONS.Regex = (() => {
       bad,
       result,
     }));
-    const LOOK = (i) => (i < text.length ? `"${text[i]}"` : "the end");
-    say("Try to match the pattern starting at the first character. If that fails, start one further along.");
+    const NAMES = { "\\d": "digit", "\\w": "letter, digit or _", ".": "character" };
+    /** Why token t cannot take the character at i. */
+    const misfit = (t, i) => {
+      if (i >= text.length) return `No characters are left, so ${t.one} has nothing to match.`;
+      if (NAMES[t.one]) return `${t.one} needs a ${NAMES[t.one]}, and "${text[i]}" is not one.`;
+      if (t.one[0] === "[") return `"${text[i]}" is not one of ${t.one}.`;
+      return `The pattern needs "${t.one.at(-1)}" here, but the text has "${text[i]}".`;
+    };
+    say(
+      `Look for ${tokens
+        .map((t) => t.src)
+        .join("")}. Try to fit it starting at the first character. If that fails, start one further along.`
+    );
     const go = (k, i) => {
       if (steps.length > LIMIT) throw new Error("limit");
       if (k === tokens.length) return true;
@@ -78,7 +89,14 @@ const Regex = (VISUALIZATIONS.Regex = (() => {
       const plain = t.max === 1 && t.min === 1;
       if (bad) {
         pos = i;
-        say(`${t.one} does not fit ${LOOK(i)}.`);
+        // Failing on the very first part means moving on at once, so say both together.
+        const restart =
+          k > 0 || i >= text.length
+            ? ""
+            : i + 1 < text.length
+            ? ` Start again at "${text[i + 1]}".`
+            : " Only the end of the text is left to try.";
+        say(misfit(t, i) + restart);
         used = used.slice(0, k);
         bad = false;
         return false;
@@ -103,10 +121,10 @@ const Regex = (VISUALIZATIONS.Regex = (() => {
     };
     for (from = 0; from <= text.length; from++) {
       used = [];
-      if (from && from < text.length) {
+      if (from && from < text.length && steps.at(-1).state.tok !== 0) {
         tok = null;
         pos = from;
-        say(`No match from there. Start again at ${LOOK(from)}.`);
+        say(`No match from there. Start again at "${text[from]}".`);
       }
       if (go(0, from)) {
         const len = used.reduce((a, b) => a + b, 0);

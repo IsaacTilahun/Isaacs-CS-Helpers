@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Binary search trees - CSC148</title>
-<meta name="description" content="How does a search tree stay in order when you delete? A step-by-step diagram for CSC148 Introduction to Computer Science.">
+<meta name="description" content="How do you find, add and delete keys while keeping them in order? A step-by-step diagram for CSC148 Introduction to Computer Science.">
 <meta property="og:title" content="Binary search trees - CSC148">
-<meta property="og:description" content="How does a search tree stay in order when you delete? A step-by-step diagram for CSC148 Introduction to Computer Science.">
+<meta property="og:description" content="How do you find, add and delete keys while keeping them in order? A step-by-step diagram for CSC148 Introduction to Computer Science.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' fill='hsl(255 65%25 40%25)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="kit/site.css">
 <script src="kit/theme.js"></script>
@@ -18,17 +18,18 @@
 </header>
 <main>
 <h1>Binary search trees</h1>
-<p class="question">How does a search tree stay in order when you delete?</p>
+<p class="question">How do you find, add and delete keys while keeping them in order?</p>
 <p class="idea">It works like guessing a number when someone says "higher" or "lower". At each node you go left for smaller or right for larger, so you skip a whole side of the tree every time.</p>
-<details class="words">
-<summary>New words on this page: key, leaf, subtree</summary>
+<div data-viz="Bst">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>key</dt><dd>The value stored in a node.</dd>
 <dt>leaf</dt><dd>A node with nothing below it.</dd>
 <dt>subtree</dt><dd>A node together with everything below it.</dd>
 </dl>
-</details>
-<div data-viz="Bst"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=bst">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -60,9 +61,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/bst.steps.js"></script>
 <script src="js/bst.view.js"></script>
 <script src="js/bst.live.js"></script>
+<script src="js/bst.guess.js"></script>
 </body>
 </html>

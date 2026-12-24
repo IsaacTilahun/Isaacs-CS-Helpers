@@ -298,7 +298,7 @@ const Pointers = (VISUALIZATIONS.Pointers = (() => {
         );
         m.step(
           10,
-          "The program prints 1 instead of 8. The mistake was made on line 5, long before anything looked wrong.",
+          "The program prints 1 instead of 8. The bug is line 9: it uses q after line 5 freed the block. The damage only shows up here.",
           { active: [r], bad: [b] }
         );
       },
@@ -379,7 +379,7 @@ const Pointers = (VISUALIZATIONS.Pointers = (() => {
       const n = code.length;
       const v = at();
       const inA = v >= a && v < a + 16;
-      const w = op.match(/^\*p = (\d+)$/);
+      const w = op.match(/^\*p = (-?\d+)$/);
       const to = op.match(/^p = &a\[(\d)\]$/);
       if (op === "p++" || op === "p--") {
         const d = op === "p++" ? 4 : -4;

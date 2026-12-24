@@ -1,6 +1,6 @@
 /* The class hierarchy, with the variable's type and the object's class marked. */
 DynamicDispatch.view = (s) => {
-  const X = 190;
+  const X = 134;
   const w = 230;
   const H = 112;
   let e = "";
@@ -15,8 +15,12 @@ DynamicDispatch.view = (s) => {
       y,
       w,
       h: 76,
-      cls: "round",
-      tone: Draw.tone({ error: here && s.error, active: here && s.found && s.phase === "run", done: here }),
+      cls: here ? "round here" : "round",
+      tone: Draw.tone({
+        error: here && s.error,
+        active: s.found === c.name && s.phase === "run",
+        done: s.found === c.name,
+      }),
     });
     const lit = here && !s.error && s.found && s.phase === "run" ? " lit" : "";
     g += Draw.text({ x: X + w / 2, y: y + 20, t: c.name, anchor: "middle", cls: "big" + lit });
@@ -36,7 +40,7 @@ DynamicDispatch.view = (s) => {
     if (c.name === s.type)
       g +=
         Draw.text({
-          x: X - 34,
+          x: X - 29,
           y: y + 38,
           t: "variable's type",
           anchor: "end",
@@ -44,7 +48,7 @@ DynamicDispatch.view = (s) => {
         }) +
         Draw.edge({
           k: "vt",
-          x1: X - 30,
+          x1: X - 26,
           y1: y + 38,
           x2: X - 3,
           y2: y + 38,
@@ -54,14 +58,14 @@ DynamicDispatch.view = (s) => {
     if (c.name === s.made)
       g +=
         Draw.text({
-          x: X + w + 34,
+          x: X + w + 29,
           y: y + 38,
           t: "object's class",
           tone: s.phase === "run" ? "active" : "",
         }) +
         Draw.edge({
           k: "oc",
-          x1: X + w + 30,
+          x1: X + w + 26,
           y1: y + 38,
           x2: X + w + 3,
           y2: y + 38,
@@ -83,6 +87,6 @@ DynamicDispatch.view = (s) => {
         }))
       ),
       { k: "code", w: 2000 }
-    ) + Draw.pic(570, 316, e + g, "Class hierarchy", 0.62)
+    ) + Draw.pic(492, 316, e + g, "Class hierarchy")
   );
 };

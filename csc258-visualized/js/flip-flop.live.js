@@ -6,11 +6,11 @@ FlipFlop.live = {
       then: "end",
       do: (raw) => ({ ...raw, d: Array.from({ length: raw.d.length }, () => Live.int(0, 1)).join("") }),
     },
-    { t: "Play it", then: "start", do: (raw) => ({ ...raw }) },
   ],
   area: {
     do: (raw, { at: [x, y] }) => {
-      const t = Math.floor((x - 112) / 50); // the grid in flip-flop.view.js
+      const { X, U } = FlipFlop.scale(raw.d.length);
+      const t = Math.floor((x - X) / U);
       if (t < 0 || t >= raw.d.length || y < 72 || y > 144) return "Click on the line for input D.";
       return { ...raw, d: [...raw.d].map((c, i) => (i === t ? (c === "1" ? "0" : "1") : c)).join("") };
     },

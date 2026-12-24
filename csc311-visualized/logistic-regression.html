@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" style="--hue: 280">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logistic regression - CSC311</title>
+<meta name="description" content="How do you turn yes-or-no answers into a chance? A step-by-step diagram for CSC311 Introduction to Machine Learning.">
+<meta property="og:title" content="Logistic regression - CSC311">
+<meta property="og:description" content="How do you turn yes-or-no answers into a chance? A step-by-step diagram for CSC311 Introduction to Machine Learning.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' fill='hsl(280 65%25 40%25)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit/site.css">
+<script src="kit/theme.js"></script>
+</head>
+<body>
+<header>
+<a href="https://isaactilahun.github.io/Isaacs-CS-Helpers/">Isaac's CS Course Helpers</a> / <a href="index.html">CSC311 Introduction to Machine Learning</a>
+<button type="button" class="theme">Dark</button>
+</header>
+<main>
+<h1>Logistic regression</h1>
+<p class="question">How do you turn yes-or-no answers into a chance?</p>
+<p class="idea">A forecast does not say "rain". It says "70% chance of rain". Here you know who passed a test and how long they studied, and you want the chance for the next student.</p>
+<div data-viz="LogisticRegression">
+<section class="words">
+<h2>New words</h2>
+<dl>
+<dt>w</dt><dd>How strongly the hours count. A larger w makes a steeper curve.</dd>
+<dt>b</dt><dd>Moves the curve left or right.</dd>
+<dt>sigmoid (σ)</dt><dd>The S shape. It squeezes any number in between 0 and 1.</dd>
+<dt>loss</dt><dd>One number for how wrong the curve is. Being sure and wrong costs the most.</dd>
+</dl>
+</section>
+</div>
+<p><a href="quiz.html?topic=logistic-regression">Quiz yourself on this topic</a></p>
+<section class="about">
+<h2>Remember</h2>
+<p>It is a straight line, w · x + b, squeezed into a chance between 0 and 1. The border is where the line is 0, which is a chance of 50%.</p>
+<h2>In symbols</h2>
+<dl>
+<dt>Chance</dt><dd><math displaystyle="true"><mrow><mi>p</mi><mo>=</mo><mi>σ</mi><mo stretchy="false">(</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mo stretchy="false">(</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo></mrow></msup></mrow></mfrac></mrow></math></dd>
+<dt>Gradient for w</dt><dd><math displaystyle="true"><mrow><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mspace width="0.17em"/><mo stretchy="false">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mspace width="0.2em"/><msub><mi>x</mi><mi>i</mi></msub></mrow></math></dd>
+</dl>
+<h2>What this page assumes</h2>
+<ul>
+<li>The loss is the average cross-entropy. Every step uses all the students, with a learning rate of 0.1.</li>
+<li>There is one input here so that it can be drawn. With more inputs, the border is a line or a plane.</li>
+</ul>
+</section>
+<nav class="turn" aria-label="Topics">
+<span>Previous: <a href="gradient-descent.html">Gradient descent</a></span>
+<span>Next: <a href="overfitting.html">Overfitting</a></span>
+</nav>
+</main>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/Isaacs-CS-Helpers/feedback.html?page=csc311/logistic-regression">Send feedback</a>.</p>
+<p>© 2026 Isaac Tilahun. All rights reserved. Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
+<script src="kit/draw.js"></script>
+<script src="kit/live.js"></script>
+<script src="kit/dom.js"></script>
+<script src="kit/share.js"></script>
+<script src="kit/controls.js"></script>
+<script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
+<script src="kit/player.js"></script>
+<script src="js/logistic-regression.steps.js"></script>
+<script src="js/logistic-regression.view.js"></script>
+<script src="js/logistic-regression.live.js"></script>
+<script src="js/logistic-regression.guess.js"></script>
+</body>
+</html>

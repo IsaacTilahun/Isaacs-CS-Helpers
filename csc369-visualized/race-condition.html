@@ -20,15 +20,16 @@
 <h1>Race conditions and locks</h1>
 <p class="question">How can two threads count to 2 and get 1?</p>
 <p class="idea">Two people share a bank account. Both read "10 dollars", both add 1, and both write 11. One of the dollars is gone. Threads that share a number can do the same.</p>
-<details class="words">
-<summary>New words on this page: thread, register, lock</summary>
+<div data-viz="RaceCondition">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>thread</dt><dd>One worker inside a program. Threads share memory.</dd>
 <dt>register</dt><dd>A thread's own scrap of paper.</dd>
 <dt>lock</dt><dd>A key that only one thread can hold at a time.</dd>
 </dl>
-</details>
-<div data-viz="RaceCondition"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=race-condition">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -43,7 +44,7 @@
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
-<span>Previous: <a href="page-replacement.html">Page replacement</a></span>
+<span>Previous: <a href="cpu-scheduling.html">CPU scheduling</a></span>
 <span>Next: <a href="bounded-buffer.html">Producer and consumer</a></span>
 </nav>
 </main>
@@ -57,9 +58,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/race-condition.steps.js"></script>
 <script src="js/race-condition.view.js"></script>
 <script src="js/race-condition.live.js"></script>
+<script src="js/race-condition.guess.js"></script>
 </body>
 </html>

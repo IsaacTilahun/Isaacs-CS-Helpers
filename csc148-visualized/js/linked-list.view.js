@@ -8,17 +8,14 @@ LinkedList.arrow = (p, q, w, skips) => {
 };
 
 LinkedList.view = (s) => {
-  const w = 74;
-  const U = 112;
-  const X = 78;
+  const w = 62;
+  const U = 92;
+  const X = 62;
   const Y = 62;
   const base = s.nodes.filter((n) => n.id !== s.fresh);
-  const shift = s.fresh === null ? 0 : U / 2;
   const at = (id) =>
-    id === s.fresh
-      ? { x: X + s.index * U - U / 2 + shift + 8, y: Y + 96 }
-      : { x: X + id * U + (s.fresh !== null && id >= s.index ? shift : 0), y: Y };
-  const W = X + base.length * U + shift + 60;
+    id === s.fresh ? { x: X + s.index * U - U / 2 + 8, y: Y + 96 } : { x: X + id * U, y: Y };
+  const W = X + base.length * U + 40;
   let e = "";
   let g = Draw.text({ x: 0, y: Y + 22, t: "first", cls: "big", tone: s.hot === "first" ? "active" : "" });
   const f = s.first === null ? null : at(s.first);
@@ -59,6 +56,15 @@ LinkedList.view = (s) => {
       tone: Draw.tone({ active: n.id === s.curr, done: n.id === s.fresh, mute: !on }),
       tag: n.id === s.curr ? "curr" : undefined,
     });
+    if (on && !s.loop)
+      g += Draw.text({
+        k: "at" + n.id,
+        x: p.x + w / 2,
+        y: p.y + 58,
+        t: s.reach.indexOf(n.id),
+        anchor: "middle",
+        cls: "small dim halo",
+      });
     const tone = Draw.tone({ error: s.loop && (hot || n.id === s.fresh), active: hot });
     if (n.next === null)
       g += Draw.text({ k: "none" + n.id, x: p.x + w + 8, y: p.y + 22, t: "None", cls: "dim small" });
@@ -78,5 +84,5 @@ LinkedList.view = (s) => {
       });
     }
   }
-  return Draw.pic(W, s.fresh === null ? 130 : 240, e + g, "Linked list", 0.6);
+  return Draw.pic(W, s.fresh === null ? 130 : 240, e + g, "Linked list");
 };

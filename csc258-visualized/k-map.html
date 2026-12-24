@@ -20,15 +20,16 @@
 <h1>Karnaugh maps</h1>
 <p class="question">How do you find the smallest circuit?</p>
 <p class="idea">It is a puzzle: circle all the 1s with the fewest and biggest boxes you can. Every box becomes one small part of the circuit, so bigger boxes make a cheaper circuit.</p>
-<details class="words">
-<summary>New words on this page: truth table, term, A'</summary>
+<div data-viz="KMap">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>truth table</dt><dd>A list of every input and the output it should give.</dd>
 <dt>term</dt><dd>One box, written as a formula such as AB'.</dd>
 <dt>A'</dt><dd>The opposite of A.</dd>
 </dl>
-</details>
-<div data-viz="KMap"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=k-map">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -58,9 +59,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/k-map.steps.js"></script>
 <script src="js/k-map.view.js"></script>
 <script src="js/k-map.live.js"></script>
+<script src="js/k-map.guess.js"></script>
 </body>
 </html>

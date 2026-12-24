@@ -20,15 +20,16 @@
 <h1>BCNF decomposition</h1>
 <p class="question">How do you split a table so each fact is stored once?</p>
 <p class="idea">If a friend's address is written in ten notebooks and they move, you will forget to fix one. BCNF splits tables until every fact is written in exactly one place.</p>
-<details class="words">
-<summary>New words on this page: A → B, closure, key</summary>
+<div data-viz="Bcnf">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>A → B</dt><dd>If you know A, you know B.</dd>
 <dt>closure</dt><dd>Everything you can work out from what you know.</dd>
-<dt>key</dt><dd>Columns that tell you everything else in the row.</dd>
+<dt>superkey</dt><dd>Columns that tell you every other column. A key is a smallest one.</dd>
 </dl>
-</details>
-<div data-viz="Bcnf"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=bcnf">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -46,7 +47,7 @@
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
-<span>Previous: <a href="foreign-keys.html">Foreign keys</a></span>
+<span>Previous: <a href="er-diagram.html">From ER diagram to tables</a></span>
 <span></span>
 </nav>
 </main>
@@ -60,9 +61,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/bcnf.steps.js"></script>
 <script src="js/bcnf.view.js"></script>
 <script src="js/bcnf.live.js"></script>
+<script src="js/bcnf.guess.js"></script>
 </body>
 </html>

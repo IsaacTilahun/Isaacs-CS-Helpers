@@ -40,7 +40,7 @@ PumpingLemma.view = (s) => {
       x,
       y,
       accept: m.accept.includes(q),
-      down: q === "x" && s.machine === "any",
+      down: q === "dead" && s.machine === "any",
       tone: q === s.at ? (s.wrong ? "error" : "active") : s.seen.includes(q) && !s.split ? "done" : "",
     };
   for (const [u, [a, b]] of Object.entries(m.to))

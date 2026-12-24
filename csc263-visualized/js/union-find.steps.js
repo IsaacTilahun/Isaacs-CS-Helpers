@@ -1,15 +1,23 @@
 /* Disjoint sets as trees, with and without the two speed-ups. */
 const UnionFind = (VISUALIZATIONS.UnionFind = (() => ({
-  colours: { active: "This move, and the roots it uses", done: "On the way to the root" },
-  pseudocode: [
+  colours: {
+    active: "This move, and the roots it uses",
+    done: "On the way to the root",
+    ring: "Double circle: a root",
+  },
+  pseudocode: ({ tricks }) => [
     "find(x):",
     "  walk up from x to the root",
-    "  point everything on the way at the root",
+    ...(tricks ? ["  point everything on the way at the root"] : []),
     "union(x, y):",
     "  a = find(x); b = find(y)",
     "  if a = b: already together",
-    "  put the root of smaller rank under the other",
-    "  if the ranks were equal: add 1 to the new root's rank",
+    ...(tricks
+      ? [
+          "  put the root of smaller rank under the other",
+          "  if the ranks were equal: add 1 to the new root's rank",
+        ]
+      : ["  put b under a"]),
   ],
   fields: [
     {
@@ -30,7 +38,7 @@ const UnionFind = (VISUALIZATIONS.UnionFind = (() => ({
   ],
   presets: [
     { label: "Join them up", raw: { ops: "A-B C-D A-C E-F G-H E-G A-E", tricks: "yes" } },
-    { label: "Flatten a path", raw: { ops: "A-B C-D A-C E-F G-H E-G A-E H D", tricks: "yes" } },
+    { label: "Flatten a path", raw: { ops: "A-B C-D A-C D D", tricks: "yes" } },
     { label: "Already together", raw: { ops: "A-B B-C A-C", tricks: "yes" } },
     { label: "Without the speed-ups", raw: { ops: "B-A C-B D-C E-D F-E A", tricks: "no" } },
   ],
@@ -62,6 +70,7 @@ const UnionFind = (VISUALIZATIONS.UnionFind = (() => ({
     const parent = {};
     const rank = {};
     for (const x of all) (parent[x] = x), (rank[x] = 0);
+    const LINE = tricks ? { roots: 5, same: 6, link: 7, tie: 8 } : { roots: 4, same: 5, link: 6 };
     let path = [];
     let roots = [];
     let op = null;
@@ -121,12 +130,12 @@ const UnionFind = (VISUALIZATIONS.UnionFind = (() => ({
         say(
           `${x} and ${y} have the same root, ${a}. They are already together, so nothing is joined.`,
           {},
-          6
+          LINE.same
         );
         continue;
       }
       const k = tricks ? Math.max(0, px.length - 2) + Math.max(0, py.length - 2) : 0;
-      say(`Find both roots: ${x} is in ${a}'s tree, and ${y} is in ${b}'s tree.`, {}, 5);
+      say(`Find both roots: ${x} is in ${a}'s tree, and ${y} is in ${b}'s tree.`, {}, LINE.roots);
       flatten(px);
       flatten(py);
       let up = a;
@@ -147,20 +156,21 @@ const UnionFind = (VISUALIZATIONS.UnionFind = (() => ({
                 : `${down} has the smaller rank, so it goes under ${up}. The tree gets no taller.`
             }${k ? " The paths we walked are flat now, too." : ""}`,
         {},
-        tie ? 8 : 7
+        tie ? LINE.tie : LINE.link
       );
     }
     path = roots = [];
     op = null;
     const sets = all.filter((x) => parent[x] === x).length;
-    const tall = Math.max(...all.map((x) => find(x).length - 1));
+    const walks = all.map((x) => find(x));
+    const longest = walks.reduce((a, b) => (b.length > a.length ? b : a));
+    const far = longest.length - 1;
+    const members = walks.filter((walk) => walk.at(-1) === longest.at(-1)).length;
+    const isChain = far > 2 && far === members - 1;
     say(
-      `${sets} set${sets > 1 ? "s" : ""} left. The longest walk to a root is ${tall} step${
-        tall === 1 ? "" : "s"
-      }.${tricks ? "" : " The tree is a chain, as slow as a list."}`.replace(
-        tall < 3 ? " The tree is a chain, as slow as a list." : "\u0000",
-        ""
-      )
+      `${sets} set${sets > 1 ? "s" : ""} left. The longest walk to a root is ${far} step${
+        far === 1 ? "" : "s"
+      }.${isChain ? " That tree is a chain, as slow as a list." : ""}`
     );
     return steps;
   },

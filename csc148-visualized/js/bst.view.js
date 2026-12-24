@@ -1,6 +1,7 @@
 /* The tree and the list of operations. */
 Bst.view = (s) => {
   const tones = {};
+  for (const id of s.skipped) tones[id] = "mute";
   for (const id of s.marks.done) tones[id] = "done";
   for (const id of s.marks.active) tones[id] = "active";
   for (const id of s.marks.error) tones[id] = "error";

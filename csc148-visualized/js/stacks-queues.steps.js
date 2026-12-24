@@ -47,7 +47,9 @@ const StacksQueues = (VISUALIZATIONS.StacksQueues = (() => ({
         stack.push(x);
         queue.push(x);
         hot = x.id;
-        return say(`Add ${op} to both. It goes on top of the stack, and to the back of the queue.`);
+        return say(
+          `Add ${op} to both: push it on top of the stack, and enqueue it at the back of the queue.`
+        );
       }
       if (!stack.length) {
         fail = true;
@@ -56,8 +58,12 @@ const StacksQueues = (VISUALIZATIONS.StacksQueues = (() => ({
       took = [stack.at(-1).id, queue[0].id];
       const [a, b] = [stack.at(-1), queue[0]];
       say(
-        a === b
+        a === b && stack.length === 1
           ? `Remove. Only ${a.t} is left, so both give the same one.`
+          : a === b
+          ? `Remove. The stack gives ${a.t}, its newest. The queue gives ${b.t}, its oldest. This time they happen to be the same item.`
+          : stack.length === 1
+          ? `Remove. Each has one item left. ${a.t} went in earlier, so it leaves the stack last. ${b.t} went in later, so it leaves the queue last.`
           : `Remove. The stack gives ${a.t}, the newest. The queue gives ${b.t}, the oldest.`
       );
       outS.push(stack.pop());

@@ -4,7 +4,7 @@ UnionFind.view = (s) => {
   const kids = (x) =>
     x === "*" ? all.filter((c) => s.parent[c] === c) : all.filter((c) => c !== x && s.parent[c] === x);
   const { pos, width, depth } = Draw.layoutTree("*", kids);
-  const U = 70;
+  const U = 61;
   const R = 22;
   const W = Math.max(8, width) * U;
   const at = (x) => ({ x: (pos.get(x).x + 0.5) * U, y: 44 + (pos.get(x).depth - 1) * 72 });

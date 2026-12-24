@@ -1,8 +1,8 @@
 /* Gantt chart with one row per job, the ready queue, and the timing table. */
 CpuScheduling.view = (s) => {
   const horizon = s.horizon;
-  const U = Math.max(horizon > 60 ? 10 : 15, Math.min(30, 660 / horizon));
-  const X = 40;
+  const U = Math.max(10, Math.min(30, 436 / horizon));
+  const X = 36;
   const R = 38;
   const W = X + horizon * U + 16;
   const H = s.jobs.length * R + 40;
@@ -43,7 +43,7 @@ CpuScheduling.view = (s) => {
       y: 8 + row * R + 3,
       w,
       h: R - 10,
-      t: w >= 26 ? b.end - b.start : "",
+      t: w >= 20 ? b.end - b.start : "",
       tone: i === s.gantt.length - 1 && s.phase !== "end" && s.phase !== "pick" ? "active" : "done",
       cls: "small",
     });

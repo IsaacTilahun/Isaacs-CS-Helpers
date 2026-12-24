@@ -40,7 +40,6 @@ const Induction = (VISUALIZATIONS.Induction = (() => ({
     { label: "2 by 2", raw: { n: "1", row: "1", col: "2", base: "yes" } },
     { label: "4 by 4", raw: { n: "2", row: "2", col: "3", base: "yes" } },
     { label: "8 by 8", raw: { n: "3", row: "3", col: "6", base: "yes" } },
-    { label: "Missing a corner", raw: { n: "3", row: "1", col: "1", base: "yes" } },
     { label: "No base case", raw: { n: "3", row: "3", col: "6", base: "no" } },
   ],
   parseInput(raw) {
@@ -99,7 +98,7 @@ const Induction = (VISUALIZATIONS.Induction = (() => ({
       say(
         `Put one piece in the middle${many ? " of each" : ""}, touching the other three. Now all ${
           boards.length
-        } quarters have one square taken: the same problem with n = ${k}.`
+        } quarters have one square taken. If boards with n = ${k} can be covered, so can this one.`
       );
       fresh = [];
     }
@@ -121,7 +120,9 @@ const Induction = (VISUALIZATIONS.Induction = (() => ({
       k = n;
       say(
         n > 1
-          ? `Covered, with ${count} pieces. The base case did n = 1, and the step carried it up to n = ${n}. It never stops working.`
+          ? `Covered, with ${count} pieces. n = 1 works, so n = 2 works${
+              n > 2 ? ", so n = 3 works" : ""
+            }, and so on for every n.`
           : "Covered. This case needed no step at all."
       );
     } else

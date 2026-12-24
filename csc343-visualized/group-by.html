@@ -20,15 +20,16 @@
 <h1>GROUP BY and HAVING</h1>
 <p class="question">In what order does SQL run its clauses?</p>
 <p class="idea">Sort your laundry into piles by colour, then count each pile. GROUP BY makes the piles, and the counting gives you one line for each.</p>
-<details class="words">
-<summary>New words on this page: group, WHERE, HAVING</summary>
+<div data-viz="GroupBy">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>group</dt><dd>All rows with the same value in one column.</dd>
 <dt>WHERE</dt><dd>Throws out rows before the piles are made.</dd>
 <dt>HAVING</dt><dd>Throws out whole piles afterwards.</dd>
 </dl>
-</details>
-<div data-viz="GroupBy"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=group-by">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -40,6 +41,7 @@
 <h2>What this page assumes</h2>
 <ul>
 <li><code>COUNT(*)</code> counts rows. <code>AVG</code> skips NULLs.</li>
+<li><code>ORDER BY</code>, if there is one, runs after <code>SELECT</code>.</li>
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
@@ -57,9 +59,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/group-by.steps.js"></script>
 <script src="js/group-by.view.js"></script>
 <script src="js/group-by.live.js"></script>
+<script src="js/group-by.guess.js"></script>
 </body>
 </html>

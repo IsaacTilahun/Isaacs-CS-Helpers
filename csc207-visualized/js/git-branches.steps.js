@@ -2,7 +2,7 @@
 const GitBranches = (VISUALIZATIONS.GitBranches = (() => ({
   colours: {
     active: "What this command touched",
-    done: "Other branches, or the common ancestor",
+    done: "The commit where two branches split",
     error: "Conflict",
   },
   fields: [
@@ -77,6 +77,7 @@ const GitBranches = (VISUALIZATIONS.GitBranches = (() => ({
     const lanes = ["main"];
     let head = "main";
     let hot = null;
+    let moved = null; // the branch name this command changed
     let base = null;
     let cmd = null;
     let clash = null;
@@ -92,7 +93,7 @@ const GitBranches = (VISUALIZATIONS.GitBranches = (() => ({
       go(id);
       return out;
     };
-    const { steps, say } = Track(() => ({ commits, branches, lanes, head, hot, base, cmd, clash }));
+    const { steps, say } = Track(() => ({ commits, branches, lanes, head, hot, moved, base, cmd, clash }));
     say(
       "The first commit is C1. The branch main is just a name pointing at it, and HEAD says you are on main."
     );
@@ -100,12 +101,13 @@ const GitBranches = (VISUALIZATIONS.GitBranches = (() => ({
       const c = { id: "C" + (commits.length + 1), parents, lane: lanes.indexOf(head), files };
       commits.push(c);
       branches[head] = c.id;
+      moved = head;
       hot = c.id;
       return c;
     };
     for (const { op, arg } of cmds) {
       cmd = `git ${op} ${arg}`;
-      base = clash = null;
+      base = clash = moved = null;
       if (op === "commit") {
         const c = commit([branches[head]], [arg]);
         cmd = `git commit (changes ${arg})`;
@@ -113,12 +115,14 @@ const GitBranches = (VISUALIZATIONS.GitBranches = (() => ({
       } else if (op === "branch") {
         branches[arg] = branches[head];
         lanes.push(arg);
+        moved = arg;
         hot = branches[arg];
         say(
           `A new name, ${arg}, for the commit you are on. Nothing is copied, and you are still on ${head}.`
         );
       } else if (op === "checkout") {
         head = arg;
+        moved = arg;
         hot = branches[arg];
         say(`HEAD moves to ${arg}. New commits will now move ${arg}.`);
       } else {
@@ -133,6 +137,7 @@ const GitBranches = (VISUALIZATIONS.GitBranches = (() => ({
         }
         if (b.has(ours)) {
           branches[head] = theirs;
+          moved = head;
           hot = theirs;
           say(
             `${head} has nothing that ${arg} is missing, so git only moves the name ${head} forward to ${theirs}. No new commit.`
@@ -171,7 +176,7 @@ const GitBranches = (VISUALIZATIONS.GitBranches = (() => ({
         );
       }
     }
-    hot = base = cmd = null;
+    hot = base = cmd = moved = null;
     say(
       `Done. There are ${commits.length} commits, and ${Object.keys(branches).length} names pointing at them.`
     );

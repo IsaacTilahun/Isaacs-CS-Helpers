@@ -108,7 +108,9 @@ const Recursion = (VISUALIZATIONS.Recursion = (() => {
 
       if (fn === "factorial") {
         if (v === 0) return finish(3, 1, "n is 0, the base case. Return 1 without calling anything else.");
+        frame.note = `${v} \u00d7 ?`;
         const rest = call(v - 1, id);
+        frame.note = `${v} \u00d7 ${rest}`;
         return finish(
           4,
           v * rest,
@@ -119,6 +121,7 @@ const Recursion = (VISUALIZATIONS.Recursion = (() => {
       }
       if (fn === "fib") {
         if (v < 2) return finish(3, v, `n is ${v}, a base case. Return ${v} straight away.`);
+        frame.note = "? + ?";
         const one = call(v - 1, id);
         frame.note = `${one} + ?`;
         const two = call(v - 2, id);

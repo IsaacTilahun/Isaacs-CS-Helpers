@@ -74,7 +74,7 @@ const RaceCondition = (VISUALIZATIONS.RaceCondition = (() => {
           count = t.reg;
           say(
             lost
-              ? `Thread ${me} stores ${count}, on top of thread ${other[me]}'s ${count}. That update is lost.`
+              ? `Thread ${me} stores ${count}, on top of thread ${other[me]}'s ${count}. Thread ${other[me]}'s update is lost.`
               : `Thread ${me} stores ${count}.`,
             { lost }
           );

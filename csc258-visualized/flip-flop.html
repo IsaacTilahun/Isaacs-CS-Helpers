@@ -20,15 +20,16 @@
 <h1>Latches and flip-flops</h1>
 <p class="question">When does a flip-flop look at its input?</p>
 <p class="idea">A flip-flop is a camera. The input can move all it likes, but only the moment of the click is kept. A latch is a window: while it is open, you see every movement.</p>
-<details class="words">
-<summary>New words on this page: clock, rising edge, D and Q</summary>
+<div data-viz="FlipFlop">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>clock</dt><dd>A signal that goes up and down like a metronome.</dd>
 <dt>rising edge</dt><dd>The moment the clock goes from 0 to 1.</dd>
 <dt>D and Q</dt><dd>What goes in, and what is remembered.</dd>
 </dl>
-</details>
-<div data-viz="FlipFlop"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=flip-flop">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -58,9 +59,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/flip-flop.steps.js"></script>
 <script src="js/flip-flop.view.js"></script>
 <script src="js/flip-flop.live.js"></script>
+<script src="js/flip-flop.guess.js"></script>
 </body>
 </html>

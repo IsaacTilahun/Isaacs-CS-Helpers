@@ -20,15 +20,16 @@
 <h1>Subqueries</h1>
 <p class="question">When does the inner query run?</p>
 <p class="idea">"Who is taller than the average?" First you need the average, which is a question inside a question. Sometimes the inner question is asked once, and sometimes again for every person.</p>
-<details class="words">
-<summary>New words on this page: outer query, subquery, correlated</summary>
+<div data-viz="Subqueries">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>outer query</dt><dd>The main question.</dd>
 <dt>subquery</dt><dd>The question inside it.</dd>
 <dt>correlated</dt><dd>The inner question depends on the current row of the outer one.</dd>
 </dl>
-</details>
-<div data-viz="Subqueries"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=subqueries">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -57,9 +58,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/subqueries.steps.js"></script>
 <script src="js/subqueries.view.js"></script>
 <script src="js/subqueries.live.js"></script>
+<script src="js/subqueries.guess.js"></script>
 </body>
 </html>

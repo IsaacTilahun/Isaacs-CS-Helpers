@@ -12,7 +12,7 @@ KMap.live = {
       }),
     },
   ],
-  box: { label: "Formula", value: "A'B + AB + C", size: 9 },
+  box: { label: "Formula", value: "A'C + AC + AB", size: 9 },
   buttons: [
     {
       t: "Simplify it",

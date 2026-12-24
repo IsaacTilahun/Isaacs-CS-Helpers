@@ -284,7 +284,16 @@ const Draw = (() => {
       });
     }
     for (const [id, q] of Object.entries(states))
-      out += node({ k: `${k}q${id}`, x: q.x, y: q.y, r, t: q.t ?? id, tone: q.tone, ring: q.accept });
+      out += node({
+        k: `${k}q${id}`,
+        x: q.x,
+        y: q.y,
+        r,
+        t: q.t ?? id,
+        tone: q.tone,
+        ring: q.accept,
+        cls: q.isNext ? "next" : "",
+      });
     return out;
   };
 

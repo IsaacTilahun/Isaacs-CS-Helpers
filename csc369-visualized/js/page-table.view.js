@@ -162,7 +162,7 @@ PageTable.view = (s) => {
     "pt",
     PT,
     showTable ? s.table : null,
-    showTable ? `Page table ${a.dir}` : "Page table",
+    showTable ? `Page table ${a.dir} (in frame ${s.directory[a.dir]})` : "Page table",
     a && usedTable ? a.index : -1,
     tabTone,
     "frame"

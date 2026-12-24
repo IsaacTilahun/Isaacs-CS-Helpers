@@ -20,16 +20,17 @@
 <h1>fork and pipe</h1>
 <p class="question">Why is my reader still waiting for the pipe to end?</p>
 <p class="idea">fork is a copy machine for a running program: suddenly there are two, both on the same line. A pipe is a tube between them. One drops letters in and the other takes them out.</p>
-<details class="words">
-<summary>New words on this page: fork, parent, child, descriptor, end of file</summary>
+<div data-viz="ForkPipe">
+<section class="words">
+<h2>New words</h2>
 <dl>
-<dt>fork</dt><dd>Make a copy of the running process.</dd>
+<dt>fork</dt><dd>Make a copy of the running process. It returns 0 in the copy (the child) and the child's pid in the parent.</dd>
 <dt>parent, child</dt><dd>The original process and its copy.</dd>
 <dt>descriptor</dt><dd>A small number that stands for an open file or one end of a pipe.</dd>
 <dt>end of file</dt><dd>What a reader gets when nobody can write any more.</dd>
 </dl>
-</details>
-<div data-viz="ForkPipe"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=fork-pipe">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -62,9 +63,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/fork-pipe.steps.js"></script>
 <script src="js/fork-pipe.view.js"></script>
 <script src="js/fork-pipe.live.js"></script>
+<script src="js/fork-pipe.guess.js"></script>
 </body>
 </html>

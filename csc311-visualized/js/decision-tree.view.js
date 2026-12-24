@@ -47,7 +47,7 @@ DecisionTree.view = (s) => {
     g += `<rect data-k="now" x="${n(X(x0))}" y="${n(Y(y1))}" width="${n((x1 - x0) * U)}" height="${n(
       (y1 - y0) * U
     )}" fill="none" stroke="var(--strong)" stroke-width="3"/>`;
-    s.tries.forEach((t, i) => (g += cut(t, "try" + i, "done")));
+    s.tries.forEach((t, i) => (g += cut(t, "try" + i, "")));
     if (N(s.now).cut) g += cut(N(s.now).cut, "cut", "active");
   }
   for (const v of [0, 5, 10])
@@ -58,16 +58,16 @@ DecisionTree.view = (s) => {
     Draw.text({ x: X(7.5), y: S - 12, t: "across", anchor: "middle", cls: "dim" }) +
     Draw.text({ x: P - 6, y: Y(7.5), t: "up", anchor: "end", cls: "dim" });
   const { pos, width, depth } = Draw.layoutTree(s.nodes[0], (q) => q.kids.map(N));
-  const w = 116;
-  const G = 126;
-  const at = (q) => ({ x: (pos.get(q).x + 0.5) * G, y: 6 + pos.get(q).depth * 82 });
+  const w = 114;
+  const G = 122;
+  const at = (q) => ({ x: (pos.get(q).x + 0.5) * G, y: 6 + pos.get(q).depth * 98 });
   let t = "";
   let e = "";
   for (const q of s.nodes) {
     const p = at(q);
     q.kids.forEach((id, i) => {
       const c = at(N(id));
-      e += Draw.edge({ k: "e" + id, x1: p.x, y1: p.y + 50, x2: c.x, y2: c.y, t: i ? "no" : "yes" });
+      e += Draw.edge({ k: "e" + id, x1: p.x, y1: p.y + 66, x2: c.x, y2: c.y, t: i ? "no" : "yes" });
     });
     const text = q.cut
       ? [`${q.cut.axis ? "up" : "across"} < ${q.cut.at}?`]
@@ -79,15 +79,15 @@ DecisionTree.view = (s) => {
       x: p.x - w / 2,
       y: p.y,
       w,
-      h: 50,
+      h: 66,
       cls: "round",
-      t: [...text, `${q.n[0]} \u25cb  ${q.n[1]} \u25a0`],
+      t: [...text, `${q.n[0]} \u25cb  ${q.n[1]} \u25a0`, `${q.bits} bits`],
       tone: Draw.tone({ active: q.id === s.now, done: q.leaf !== null }),
     });
   }
   return (
     Draw.pic(S, S, g, "Points and cuts") +
-    Draw.panel("", Draw.svg(Math.max(width * G, 220), 64 + depth * 82, e + t, { label: "Decision tree" }), {
+    Draw.panel("", Draw.svg(Math.max(width * G, 220), 80 + depth * 98, e + t, { label: "Decision tree" }), {
       k: "tree",
       w: Math.max(width * G, 220),
     })

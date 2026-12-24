@@ -62,10 +62,13 @@ const Journaling = (VISUALIZATIONS.Journaling = (() => {
       const log = { begin: false, inode: false, bitmap: false, data: false, commit: false };
       const disk = { inode: false, bitmap: false, data: false };
       let hot = null;
-      let down = false;
+      let down = false; // the power is off
+      let crashed = false; // it has been off at some point
       let writes = 0;
-      const { steps, say } = Track(() => ({ journal, log, disk, hot, down }));
-      say("Adding a block to a file means three separate writes: the inode, the bitmap and the data.");
+      const { steps, say } = Track(() => ({ journal, log, disk, hot, down, crashed }));
+      say(
+        "Adding a block to a file takes three writes: the inode, the bitmap and the data. The file already uses blocks a and b, and block 7 is free."
+      );
       const todo = [
         ...(journal
           ? Object.keys(log).map((k) => [
@@ -90,14 +93,15 @@ const Journaling = (VISUALIZATIONS.Journaling = (() => {
       };
       for (const step of todo) {
         if (writes++ >= crash) {
-          down = true;
+          down = crashed = true;
           break;
         }
         write(step);
       }
       hot = null;
-      if (down) {
+      if (crashed) {
         say("The power goes out. Only what reached the disk is still there.");
+        down = false;
         if (journal) {
           if (log.commit) {
             say(
@@ -109,7 +113,7 @@ const Journaling = (VISUALIZATIONS.Journaling = (() => {
           }
         }
       }
-      if (journal && (log.commit || down)) for (const k in log) log[k] = false;
+      if (journal && (log.commit || crashed)) for (const k in log) log[k] = false;
       hot = null;
       const v = verdict(disk);
       say(v.text, { ok: v.ok, end: true });

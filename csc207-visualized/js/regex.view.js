@@ -1,7 +1,7 @@
 /* The pattern in parts, and the text with each part's share of it. */
 Regex.view = (s) => {
   const B = 50;
-  const W = Math.max(s.text.length * B + 4, 420);
+  const W = Math.max((s.text.length + 1) * B + 4, 420); // room for a start past the last letter
   let x = 2;
   let g = Draw.text({ x: 2, y: 10, t: "Pattern", cls: "dim" });
   const px = [];
@@ -42,7 +42,7 @@ Regex.view = (s) => {
   if (s.result === null)
     g += Draw.text({
       k: "from",
-      x: 2 + Math.min(s.from, s.text.length - 1) * B + B / 2,
+      x: 2 + s.from * B + B / 2,
       y: 198,
       t: "start",
       anchor: "middle",

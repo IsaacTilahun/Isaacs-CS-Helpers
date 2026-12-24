@@ -7,7 +7,10 @@ Backprop.live = (() => {
       {
         t: "Take a step downhill",
         then: "end",
-        do: (raw, { end }) => ({ ...raw, w: r(end.after.w), b: r(end.after.b), v: r(end.after.v) }),
+        do: (raw, { steps }) => {
+          const { after } = steps.at(-1).state;
+          return { ...raw, w: r(after.w), b: r(after.b), v: r(after.v) };
+        },
       },
     ],
     tip: "Press Take a step downhill several times and watch the loss L fall.",

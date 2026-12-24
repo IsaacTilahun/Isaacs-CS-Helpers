@@ -1,9 +1,9 @@
 /* Three tables in a row, with a line from each foreign key to its row. */
 ForeignKeys.view = (s) => {
   const COL = {
-    author: { x: 2, w: 170, title: "author", head: ["id", "name"], at: [20, 60] },
-    book: { x: 270, w: 210, title: "book", head: ["id", "title", "author_id"], at: [20, 60, 130] },
-    review: { x: 580, w: 210, title: "review", head: ["id", "stars", "book_id"], at: [20, 70, 130] },
+    author: { x: 2, w: 102, title: "author", head: ["id", "name"], at: [18, 46] },
+    book: { x: 142, w: 152, title: "book", head: ["id", "title", "author_id"], at: [18, 50, 100] },
+    review: { x: 334, w: 138, title: "review", head: ["id", "stars", "book_id"], at: [18, 54, 96] },
   };
   const H = 44;
   const y0 = 62;
@@ -35,5 +35,5 @@ ForeignKeys.view = (s) => {
         });
     }
   }
-  return Draw.pic(794, y0 + 3 * (H + 8), e + g, "Tables linked by foreign keys", 0.8);
+  return Draw.pic(474, y0 + 3 * (H + 8), e + g, "Tables linked by foreign keys", 0.72);
 };

@@ -97,6 +97,8 @@ const LinkedList = (VISUALIZATIONS.LinkedList = (() => {
       say(
         op === "delete"
           ? `Delete the item at position ${index}. Only links change. Nothing is shifted.`
+          : op === "wrong"
+          ? `What if you change the two links in the wrong order? Insert ${item} at position ${index}.`
           : `Insert ${item} at position ${index}. Only links change. Nothing is shifted.`,
         {},
         1
@@ -166,7 +168,7 @@ const LinkedList = (VISUALIZATIONS.LinkedList = (() => {
           nodes[NEW].next = nodes[curr].next;
           hot = NEW;
           say(
-            `curr.next is the new node itself, so it now points at itself. The list never ends.`,
+            `new.next = curr.next runs too late. curr.next is already ${item}, so ${item} points at itself and the list never ends.`,
             { loop: true },
             line[3]
           );

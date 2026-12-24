@@ -1,6 +1,7 @@
 /* Full-batch gradient descent for a line, with exact contours. No DOM. */
 const GradientDescent = (VISUALIZATIONS.GradientDescent = (() => {
   const MAX_ITER = 40;
+  const SHOWN = 8; // steps that get a caption of their own
   const SMALL = 0.02;
 
   const parseInput = (raw) => {
@@ -96,9 +97,9 @@ const GradientDescent = (VISUALIZATIONS.GradientDescent = (() => {
     push(
       "start",
       1,
-      `Start with w = ${f(w)} and b = ${f(b)}. The loss is ${f(losses[0])}. The lowest possible loss is ${f(
-        best.floor
-      )}, marked with a cross.`
+      `Every spot on the map is one line, with its own w and b. Spots on the same ring have the same loss, and the cross has the least. Start at (${f(
+        w
+      )}, ${f(b)}).`
     );
     if (Math.hypot(g.w, g.b) >= SMALL)
       push(
@@ -110,6 +111,20 @@ const GradientDescent = (VISUALIZATIONS.GradientDescent = (() => {
       );
 
     let result = "limit";
+    let crossed = false; // whether the last step went past the lowest point in its direction
+    let quietFrom = null; // after a few steps, the rest are told as one
+    const catchUp = () => {
+      if (!quietFrom) return;
+      const last = losses.length - 1;
+      push(
+        "move",
+        4,
+        `Steps ${quietFrom} to ${last}: ${
+          crossed ? "it keeps jumping across the valley" : "smaller and smaller steps"
+        }. The loss drops from ${f(losses[quietFrom - 1])} to ${f(losses[last])}.`
+      );
+      quietFrom = null;
+    };
     for (let i = 1; i <= MAX_ITER; i++) {
       if (Math.hypot(g.w, g.b) < SMALL) {
         result = "converged";
@@ -123,11 +138,13 @@ const GradientDescent = (VISUALIZATIONS.GradientDescent = (() => {
       g = gradient(points, w, b);
       const now = losses[losses.length - 1];
       const up = now > before.loss + 1e-12;
-      const crossed =
-        i > 1 &&
-        (path[i].w - path[i - 1].w) * (path[i - 1].w - path[i - 2].w) +
-          (path[i].b - path[i - 1].b) * (path[i - 1].b - path[i - 2].b) <
-          0;
+      // Uphill again in the direction we came from: the step went past the lowest point.
+      crossed = g.w * (w - before.w) + g.b * (b - before.b) > 0;
+      if (i > SHOWN && !up) {
+        quietFrom ??= i;
+        continue;
+      }
+      catchUp();
       push(
         up ? "up" : "move",
         4,
@@ -142,6 +159,7 @@ const GradientDescent = (VISUALIZATIONS.GradientDescent = (() => {
         break;
       }
     }
+    catchUp();
     const last = losses[losses.length - 1];
     const took = path.length - 1;
     push(
@@ -161,6 +179,8 @@ const GradientDescent = (VISUALIZATIONS.GradientDescent = (() => {
         : `Stopped after ${took} steps with loss ${f(last)}. The best possible is ${f(best.floor)}, so ${
             last - best.floor < 0.01
               ? "it is nearly there"
+              : crossed
+              ? "it keeps jumping across the valley, and a smaller rate would get closer"
               : "a larger learning rate would get closer in the same time"
           }.`
     );

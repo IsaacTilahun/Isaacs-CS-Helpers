@@ -9,6 +9,12 @@ const Knn = (VISUALIZATIONS.Knn = (() => {
     .join(", ")
     .replaceAll(", ", "\n");
 
+  /** The same points with five of the ten circles gone, so squares are the bigger class. */
+  const FEWER = ["2 4", "3 6", "1.5 7.5", "4.5 1", "1 5.5"].reduce(
+    (points, gone) => points.replace(`${gone} circle\n`, ""),
+    START
+  );
+
   /** Reads lines like "2 4 circle". A point is [x, y, 0 for circle or 1 for square]. */
   const readPoints = (text) => {
     const lines = String(text ?? "")
@@ -63,7 +69,7 @@ const Knn = (VISUALIZATIONS.Knn = (() => {
     presets: [
       { label: "k = 1", raw: { k: "1", x: "7.8", y: "5.8", points: START } },
       { label: "k = 5", raw: { k: "5", x: "7.8", y: "5.8", points: START } },
-      { label: "k = 19, nearly everyone", raw: { k: "19", x: "2", y: "3", points: START } },
+      { label: "k = 13, too many voters", raw: { k: "13", x: "2", y: "3", points: FEWER } },
       { label: "A tied vote", raw: { k: "2", x: "5", y: "5.7", points: START } },
     ],
     parseInput(raw) {
@@ -113,10 +119,12 @@ const Knn = (VISUALIZATIONS.Knn = (() => {
       map = true;
       say(
         k === 1
-          ? "The shaded area is where the answer would be square. With k = 1, a single odd point gets an island of its own."
+          ? "The shaded area is where the answer would be square. With k = 1, a single odd point gets an island of its own, even if it is only noise."
+          : k === 2
+          ? "The shaded area means square. With k = 2 every tie goes to the nearest point, so this is the same map as k = 1. Odd values of k avoid ties."
           : k <= 9
           ? "The shaded area is where the answer would be square. A single odd point is outvoted now."
-          : "The shaded area is where the answer would be square. With so many voters, only the bigger class matters."
+          : "The shaded area is where the answer would be square. The larger k is, the more the bigger class wins, even far from its own points."
       );
       return steps;
     },

@@ -20,15 +20,17 @@
 <h1>Variables and objects</h1>
 <p class="question">When does changing one list change another?</p>
 <p class="idea">Think of a phone number. If you and I both have Sam's number, there are two numbers but only one Sam. A Python variable works the same way: it holds the number of a list, not the list itself.</p>
-<details class="words">
-<summary>New words on this page: id, object, alias</summary>
+<div data-viz="MemoryModel">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>id</dt><dd>The number Python gives an object so it can be found again.</dd>
 <dt>object</dt><dd>A thing your program made, such as a list.</dd>
 <dt>alias</dt><dd>A second name for the same object.</dd>
+<dt>frame</dt><dd>The variables of one running function.</dd>
 </dl>
-</details>
-<div data-viz="MemoryModel"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=memory-model">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -59,9 +61,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/memory-model.steps.js"></script>
 <script src="js/memory-model.view.js"></script>
 <script src="js/memory-model.live.js"></script>
+<script src="js/memory-model.guess.js"></script>
 </body>
 </html>

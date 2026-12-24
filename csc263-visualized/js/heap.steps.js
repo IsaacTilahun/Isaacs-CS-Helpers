@@ -134,7 +134,13 @@ const Heap = (VISUALIZATIONS.Heap = (() => {
             say(`Its parent, at position ${p}, is ${v(p)}. That is not smaller, so ${x} stays here.`, {}, 3);
             break;
           }
-          say(`Its parent, at position ${i} // 2 = ${p}, is ${v(p)}. That is smaller.`, {}, 3);
+          say(
+            `Its parent, at position ${i} // 2 = ${p}, is ${v(
+              p
+            )}. That is smaller than ${x}, so ${x} must move up.`,
+            {},
+            3
+          );
           swap(i, p);
           i = p;
           hot = [p];

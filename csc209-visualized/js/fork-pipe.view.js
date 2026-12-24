@@ -63,12 +63,12 @@ ForkPipe.view = (() => {
   };
 
   const drawPipe = (s) => {
-    const W = 640;
-    const BW = 176;
+    const W = 488;
+    const BW = 136;
     const RH = 31;
     const TOP = 62;
-    const PX = 256;
-    const PW = 128;
+    const PX = 188;
+    const PW = 112;
     const label = { "read end": "pipe, read", "write end": "pipe, write", terminal: "terminal" };
     const rowY = (fd) => TOP + fd * RH;
     const pipeY = { "write end": 62, buffer: 114, "read end": 166 };

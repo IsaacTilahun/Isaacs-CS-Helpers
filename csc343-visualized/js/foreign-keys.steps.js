@@ -53,6 +53,7 @@ const ForeignKeys = (VISUALIZATIONS.ForeignKeys = (() => {
       const rule = { book, review };
       const marks = {}; // "table:id" -> tone
       let undone = false;
+      let blockers = ""; // the rows that a RESTRICT protects
       const { steps, say } = Track(() => ({ db, marks, rule, undone }));
       const name = db.author.find((a) => a[0] === del)[1];
       const list = (ids) =>
@@ -66,7 +67,7 @@ const ForeignKeys = (VISUALIZATIONS.ForeignKeys = (() => {
         if (kid && hits.length) {
           for (const h of hits) marks[`${kid}:${h}`] = "active";
           const many = hits.length > 1;
-          const who = `${kid} ${list(hits)}`;
+          const who = `${kid}${many ? "s" : ""} ${list(hits)}`;
           say(
             `${who[0].toUpperCase() + who.slice(1)} point${
               many ? "" : "s"
@@ -74,6 +75,7 @@ const ForeignKeys = (VISUALIZATIONS.ForeignKeys = (() => {
           );
           if (rule[kid] === "restrict") {
             for (const h of hits) marks[`${kid}:${h}`] = "error";
+            blockers = `${who} pointing at a ${table} that is gone`;
             return false;
           }
           if (rule[kid] === "null") {
@@ -87,8 +89,8 @@ const ForeignKeys = (VISUALIZATIONS.ForeignKeys = (() => {
             );
           } else if (!remove(kid, hits)) return false;
         } else say(kid ? `No ${kid} points there.` : `Nothing points at a ${table}.`);
-        for (const i of ids) marks[`${table}:${i}`] = "error";
-        say(`Now it is safe to delete ${table} ${list(ids)}.`);
+        for (const i of ids) marks[`${table}:${i}`] = "done";
+        say(`Now it is safe to delete ${table}${ids.length > 1 ? "s" : ""} ${list(ids)}.`);
         db[table] = db[table].filter((r) => !ids.includes(r[0]));
         return true;
       };
@@ -100,7 +102,7 @@ const ForeignKeys = (VISUALIZATIONS.ForeignKeys = (() => {
       say(
         ok
           ? "Done. Every foreign key still points at a row that exists, or is NULL."
-          : "The database refuses. The whole delete is undone, and nothing changed."
+          : `Deleting ${name} would leave ${blockers}. RESTRICT says refuse, so nothing changes.`
       );
       return steps;
     },

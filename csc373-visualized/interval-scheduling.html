@@ -20,15 +20,16 @@
 <h1>Interval scheduling</h1>
 <p class="question">Which activity should you pick first?</p>
 <p class="idea">You have one room and too many bookings. You want as many of them as possible to go ahead. One simple rule always works, and the others only look as if they do.</p>
-<details class="words">
-<summary>New words on this page: overlap, greedy, counterexample</summary>
+<div data-viz="IntervalScheduling">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>overlap</dt><dd>Two bookings need the room at the same time.</dd>
 <dt>greedy</dt><dd>Take what looks best now and never change your mind.</dd>
 <dt>counterexample</dt><dd>One case that proves a rule wrong.</dd>
 </dl>
-</details>
-<div data-viz="IntervalScheduling"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=interval-scheduling">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -43,7 +44,7 @@
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
-<span>Previous: <a href="counting-inversions.html">Counting inversions</a></span>
+<span>Previous: <a href="dynamic-programming.html">Dynamic programming</a></span>
 <span>Next: <a href="huffman.html">Huffman codes</a></span>
 </nav>
 </main>
@@ -57,9 +58,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/interval-scheduling.steps.js"></script>
 <script src="js/interval-scheduling.view.js"></script>
 <script src="js/interval-scheduling.live.js"></script>
+<script src="js/interval-scheduling.guess.js"></script>
 </body>
 </html>

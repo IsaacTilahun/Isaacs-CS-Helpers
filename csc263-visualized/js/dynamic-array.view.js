@@ -1,26 +1,34 @@
 /* The array, and one bar per append for what it cost. */
 DynamicArray.view = (s) => {
-  const B = s.cap > 99 ? 36 : Math.max(26, Math.min(34, 740 / Math.max(s.cap, 16)));
+  const B = s.cap > 99 ? 38 : 30;
+  const PER_ROW = 16;
+  const ROW = 42;
+  const rows = (slots) => Math.ceil(slots / PER_ROW);
+  const place = (i) => ({ x: 2 + (i % PER_ROW) * B, y: 2 + Math.floor(i / PER_ROW) * ROW });
+  // While copying, the old array stays in view above the new one.
+  const top = s.copying ? rows(s.old) * ROW + 12 : 0;
   let a = "";
+  for (let i = 0; s.copying && i < s.old; i++)
+    a += Draw.cell({ k: "o" + i, ...place(i), w: B, h: 34, t: i + 1, tone: "done" });
   for (let i = 0; i < s.cap; i++) {
     const full = i < s.len;
     const isNewest = i === s.len - 1 && !s.finished;
     const tone = Draw.tone({ active: s.copying ? full : isNewest, done: full && !s.copying });
     a += Draw.cell({
       k: "c" + i,
-      x: 2 + i * B,
-      y: 2,
+      x: place(i).x,
+      y: top + place(i).y,
       w: B,
-      h: 40,
+      h: 34,
       cls: full ? "" : "loose",
       t: full ? i + 1 : "",
       tone,
     });
   }
-  const top = Math.max(18, ...s.costs);
-  const H = 170;
-  const U = Math.max(34, 700 / Math.max(s.n, 12));
-  const y = (v) => (v / top) * (H - 30);
+  const most = Math.max(18, ...s.costs);
+  const H = 130;
+  const U = Math.max(24, Math.min(50, 484 / s.n));
+  const y = (v) => (v / most) * (H - 30);
   let g = `<path d="M0 ${H}H${s.n * U + 6}" stroke="var(--ink-2)" stroke-width="1.5"/>`;
   s.costs.forEach((c, i) => {
     const h = y(c);
@@ -44,14 +52,10 @@ DynamicArray.view = (s) => {
     g += Draw.text({ x: 4 + i * U + (U - 8) / 2, y: H + 14, t: i + 1, anchor: "middle", cls: "small dim" });
   });
   return (
-    Draw.panel("The array", Draw.svg(Math.max(s.cap * B + 4, 200), 46, a, { label: "Array" }), {
+    Draw.panel("The array", Draw.svg(PER_ROW * B + 4, top + rows(s.cap) * ROW, a, { label: "Array" }), {
       k: "array",
       w: 2000,
       note: `${s.len} of ${s.cap} slots used`,
-    }) +
-    Draw.panel("Cost of each append", Draw.svg(s.n * U + 8, H + 26, g, { label: "Cost of each append" }), {
-      k: "bars",
-      w: 2000,
     }) +
     Draw.panel(
       "",
@@ -60,6 +64,10 @@ DynamicArray.view = (s) => {
         ["Per append", s.costs.length && !s.copying ? (s.total / s.costs.length).toFixed(2) : "\u2013"],
       ]),
       { k: "facts", w: 2000 }
-    )
+    ) +
+    Draw.panel("Cost of each append", Draw.svg(s.n * U + 8, H + 26, g, { label: "Cost of each append" }), {
+      k: "bars",
+      w: 2000,
+    })
   );
 };

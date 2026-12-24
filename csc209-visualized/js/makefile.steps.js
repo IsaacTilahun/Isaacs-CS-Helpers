@@ -114,11 +114,15 @@ const Makefile = (VISUALIZATIONS.Makefile = (() => {
       now = target;
       why = needs[target].filter((f) => time[target] !== null && time[f] > time[target]);
       const line = lineOf(target);
-      if (time[target] === null) say(`${target} does not exist, so it has to be built.`, {}, line);
-      else if (why.length) say(`${target} is older than ${Draw.and(why)}, so it is out of date.`, {}, line);
+      // make starts at the goal but works from the bottom up, so say why the first check is elsewhere.
+      const isFirst = !built.length && !fine.length && target !== goal;
+      const lead = isFirst ? `make wants ${goal}, so it first checks what ${goal} needs. ` : "";
+      if (time[target] === null) say(`${lead}${target} does not exist, so it has to be built.`, {}, line);
+      else if (why.length)
+        say(`${lead}${target} is older than ${Draw.and(why)}, so it is out of date.`, {}, line);
       else {
         fine.push(target);
-        return say(`${target} is newer than everything it needs. Leave it alone.`, {}, line);
+        return say(`${lead}${target} is newer than everything it needs. Leave it alone.`, {}, line);
       }
       time[target] = ++clock;
       building = true;
@@ -143,7 +147,7 @@ const Makefile = (VISUALIZATIONS.Makefile = (() => {
   };
 
   return {
-    colours: { active: "Being built now", done: "Up to date", error: "Older than a file it needs" },
+    colours: { active: "Being checked or built", done: "Up to date", error: "Older than a file it needs" },
     codeTitle: "Makefile",
     pseudocode: ({ rules }) =>
       rules.flatMap((r) => [`${r.target}: ${r.needs.join(" ")}`, `    ${r.command}`]),

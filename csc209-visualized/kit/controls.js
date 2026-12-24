@@ -2,7 +2,7 @@
  * The row of controls above a drawing, built from the topic's js/<topic>.live.js:
  *
  *   picks    [field name] or [{ field, label, names }]      radio buttons for a select field
- *   slides   [{ field, label, min, max, step }]             sliders
+ *   slides   [{ field, label, min, max, step }]             sliders (max can be a function of the input)
  *   types    [field name] or [{ field, label, size }]       text boxes that act while you type
  *   box      { label, value, size, next(raw, end) }         one text box that the buttons read
  *   buttons  [{ t, do }]                                    t is the text on the button
@@ -49,7 +49,6 @@ const Controls = (() => {
     const input = make("input", {
       type: "range",
       min: spec.min,
-      max: spec.max,
       step: spec.step || 1,
       "aria-label": spec.label,
     });
@@ -67,6 +66,7 @@ const Controls = (() => {
     });
     input.addEventListener("change", () => (sliding = false));
     player.onInput((raw) => {
+      input.max = typeof spec.max === "function" ? spec.max(raw) : spec.max;
       input.value = read(raw);
       output.textContent = spec.show ? spec.show(read(raw), raw) : read(raw);
     });

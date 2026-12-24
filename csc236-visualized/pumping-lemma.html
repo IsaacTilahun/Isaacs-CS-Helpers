@@ -20,21 +20,22 @@
 <h1>The pumping lemma</h1>
 <p class="question">How do you prove that no DFA can do it?</p>
 <p class="idea">Walk through a house with three rooms and enter four times: you must have been in some room twice. A small machine reading a long word has the same problem, so it walks in a circle without noticing.</p>
-<details class="words">
-<summary>New words on this page: regular, pump</summary>
+<div data-viz="PumpingLemma">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>regular</dt><dd>A language that some DFA can recognize.</dd>
 <dt>pump</dt><dd>Repeat the part of the word that goes around the circle.</dd>
 </dl>
-</details>
-<div data-viz="PumpingLemma"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=pumping-lemma">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>A long enough string makes a DFA repeat a state. The part between the two visits can be repeated, and the machine cannot tell.</p>
 <h2>In symbols</h2>
 <dl>
-<dt>Pumping lemma</dt><dd><math displaystyle="true"><mrow><mi>w</mi><mo>=</mo><mi>x</mi><mi>y</mi><mi>z</mi><mo>,</mo><mspace width="0.2em"/><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>x</mi><mi>y</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>≤</mo><mi>p</mi><mo>,</mo><mspace width="0.2em"/><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>y</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>≥</mo><mn>1</mn><mo lspace="0.4em" rspace="0.4em">⟹</mo><mo>∀</mo><mi>i</mi><mo>≥</mo><mn>0</mn><mo>:</mo><mspace width="0.2em"/><mi>x</mi><msup><mi>y</mi><mi>i</mi></msup><mi>z</mi><mo>∈</mo><mi>L</mi></mrow></math></dd>
+<dt>Pumping lemma</dt><dd><math displaystyle="true"><mrow><mi>w</mi><mo>∈</mo><mi>L</mi><mo>,</mo><mspace width="0.2em"/><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>w</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>≥</mo><mi>p</mi><mo lspace="0.4em" rspace="0.4em">⟹</mo><mo>∃</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo>:</mo><mspace width="0.2em"/><mi>w</mi><mo>=</mo><mi>x</mi><mi>y</mi><mi>z</mi><mo>,</mo><mspace width="0.2em"/><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>x</mi><mi>y</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>≤</mo><mi>p</mi><mo>,</mo><mspace width="0.2em"/><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>y</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>≥</mo><mn>1</mn><mo>,</mo><mspace width="0.2em"/><mo>∀</mo><mi>i</mi><mo>≥</mo><mn>0</mn><mo>:</mo><mspace width="0.2em"/><mi>x</mi><msup><mi>y</mi><mi>i</mi></msup><mi>z</mi><mo>∈</mo><mi>L</mi></mrow></math></dd>
 </dl>
 <h2>What this page assumes</h2>
 <ul>
@@ -56,9 +57,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/pumping-lemma.steps.js"></script>
 <script src="js/pumping-lemma.view.js"></script>
 <script src="js/pumping-lemma.live.js"></script>
+<script src="js/pumping-lemma.guess.js"></script>
 </body>
 </html>

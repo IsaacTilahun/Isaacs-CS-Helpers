@@ -88,7 +88,7 @@ const DecisionTree = (VISUALIZATIONS.DecisionTree = (() => {
       ? { ok: true, input: { set: raw.set, depth: +raw.depth } }
       : { ok: false, error: "Pick a set of points and a depth." };
   return {
-    colours: { active: "The question being chosen", done: "Finished, or a cut it tried" },
+    colours: { active: "The question being chosen", done: "Finished (shaded: the answer is square)" },
     SETS,
     entropy,
     fields: [
@@ -152,6 +152,7 @@ const DecisionTree = (VISUALIZATIONS.DecisionTree = (() => {
           d,
           side,
           n: [pts.filter((p) => !p[2]).length, pts.filter((p) => p[2]).length],
+          bits: f(entropy(pts)),
           cut: null,
           kids: [],
           leaf: null,
@@ -193,7 +194,10 @@ const DecisionTree = (VISUALIZATIONS.DecisionTree = (() => {
         say(
           `${tries
             .map(
-              (t) => `The best cut ${t.axis ? "up" : "across"} is at ${t.at}, which removes ${f(t.gain)} bits`
+              (t) =>
+                `Best ${t.axis ? "horizontal line: up" : "vertical line: across"} = ${t.at}, removes ${f(
+                  t.gain
+                )} bits`
             )
             .join(". ")}.`
         );
@@ -209,7 +213,9 @@ const DecisionTree = (VISUALIZATIONS.DecisionTree = (() => {
           `Ask "is ${NAME[top.axis]} less than ${top.at}?"${
             top.gain < 0.05
               ? " It barely helps. Looking one question ahead, the tree cannot see what comes after it."
-              : " It leaves the least uncertainty."
+              : ` The sides have ${a.bits} and ${b.bits} bits. Weighted by size, that leaves ${f(
+                  entropy(pts) - top.gain
+                )} of ${nd.bits}.`
           }`
         );
         todo.push([a, low], [b, high]);
@@ -222,6 +228,10 @@ const DecisionTree = (VISUALIZATIONS.DecisionTree = (() => {
           wrong ? wrong : "none"
         } of the ${points.length} points wrong.`
       );
+      if (set === "xor" && depth === 2 && points === SETS.xor.points)
+        say(
+          "Asking across < 5 first, then up < 5 on both sides, gets all 16 right. The tree missed it because that first cut alone removes 0 bits."
+        );
       return steps;
     },
   };

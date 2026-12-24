@@ -85,7 +85,7 @@ const ForkPipe = (VISUALIZATIONS.ForkPipe = (() => {
     child = { pid: 101, name: "Child", status: "running", fds: { ...parent.fds } };
     push(
       3,
-      "fork copies the process, including its descriptor table. There is still one pipe, but now two descriptors for each end of it.",
+      "fork copies the process, open descriptors included. It returns 0 in the child, which goes into the if. The parent gets the child's pid and skips to line 9.",
       { active: 101, fd: [3, 4] }
     );
     if (childCloses) {
@@ -308,10 +308,11 @@ const ForkPipe = (VISUALIZATIONS.ForkPipe = (() => {
       },
     ],
     presets: [
-      { label: "Everything closed", raw: base },
+      { label: "One fork", raw: { ...base, program: "forks", forks: "1" } },
+      { label: "Two forks", raw: { ...base, program: "forks", forks: "2" } },
+      { label: "Pipe, everything closed", raw: base },
       { label: "Child forgets to close", raw: { ...base, childCloses: "no" } },
       { label: "Parent forgets to close", raw: { ...base, parentCloses: "no" } },
-      { label: "Two forks", raw: { ...base, program: "forks", forks: "2" } },
       { label: "Three forks", raw: { ...base, program: "forks", forks: "3" } },
     ],
     parseInput,

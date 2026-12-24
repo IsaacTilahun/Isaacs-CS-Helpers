@@ -20,15 +20,18 @@
 <h1>Regular expressions</h1>
 <p class="question">How does a pattern search through text?</p>
 <p class="idea">You search a page with a pattern instead of a word, such as "some digits, then a dash". The computer tries it at the first letter, then the next, until it fits.</p>
-<details class="words">
-<summary>New words on this page: pattern, backtrack, greedy</summary>
+<div data-viz="Regex">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>pattern</dt><dd>A description of the text you are looking for.</dd>
+<dt>\d</dt><dd>Any digit. A plain letter such as a only fits itself.</dd>
+<dt>. + * ?</dt><dd>A dot is any character. Then come one or more, zero or more, and zero or one of the thing before.</dd>
 <dt>backtrack</dt><dd>Give some letters back and try another way.</dd>
 <dt>greedy</dt><dd>Taking as much as possible first.</dd>
 </dl>
-</details>
-<div data-viz="Regex"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=regex">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -58,9 +61,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/regex.steps.js"></script>
 <script src="js/regex.view.js"></script>
 <script src="js/regex.live.js"></script>
+<script src="js/regex.guess.js"></script>
 </body>
 </html>

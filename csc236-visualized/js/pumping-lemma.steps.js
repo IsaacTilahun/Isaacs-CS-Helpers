@@ -1,29 +1,36 @@
 /* Give a DFA that claims to know a^n b^n a string it cannot handle. */
 const PumpingLemma = (VISUALIZATIONS.PumpingLemma = (() => {
-  // to[state] = [on a, on b]. x is the dead state.
+  // to[state] = [on a, on b]. From "dead" nothing is accepted.
   const MACHINES = {
     any: {
       label: "Some a's, then some b's",
       start: "0",
       accept: ["2"],
-      states: { 0: [80, 80], 1: [220, 80], 2: [360, 80], x: [220, 220] },
-      to: { 0: ["1", "x"], 1: ["1", "2"], 2: ["x", "2"], x: ["x", "x"] },
+      states: { 0: [80, 80], 1: [220, 80], 2: [360, 80], dead: [220, 220] },
+      to: { 0: ["1", "dead"], 1: ["1", "2"], 2: ["dead", "2"], dead: ["dead", "dead"] },
     },
     parity: {
       label: "Checks odd and even",
       start: "0",
       accept: ["0", "3"],
-      states: { 0: [80, 80], 1: [260, 80], 2: [80, 230], 3: [260, 230], x: [420, 155] },
-      to: { 0: ["1", "2"], 1: ["0", "3"], 2: ["x", "3"], 3: ["x", "2"], x: ["x", "x"] },
-      bends: { "0>1": -30, "1>0": -30, "2>3": -30, "3>2": -30, "2>x": 170 },
+      states: { 0: [80, 80], 1: [260, 80], 2: [80, 230], 3: [260, 230], dead: [420, 155] },
+      to: { 0: ["1", "2"], 1: ["0", "3"], 2: ["dead", "3"], 3: ["dead", "2"], dead: ["dead", "dead"] },
+      bends: { "0>1": -30, "1>0": -30, "2>3": -30, "3>2": -30, "2>dead": 170 },
     },
     count: {
       label: "Counts to 2",
       start: "0",
       accept: ["0", "4"],
-      states: { 0: [80, 80], 1: [220, 80], 2: [360, 80], 3: [360, 220], 4: [220, 220], x: [500, 150] },
-      to: { 0: ["1", "x"], 1: ["2", "4"], 2: ["x", "3"], 3: ["x", "4"], 4: ["x", "x"], x: ["x", "x"] },
-      bends: { "0>x": -150, "4>x": 150 },
+      states: { 0: [80, 80], 1: [200, 80], 2: [320, 80], 3: [320, 220], 4: [200, 220], dead: [436, 150] },
+      to: {
+        0: ["1", "dead"],
+        1: ["2", "4"],
+        2: ["dead", "3"],
+        3: ["dead", "4"],
+        4: ["dead", "dead"],
+        dead: ["dead", "dead"],
+      },
+      bends: { "0>dead": -150, "4>dead": 150 },
     },
   };
   const step = (m, q, c) => m.to[q][c === "a" ? 0 : 1];
@@ -91,7 +98,7 @@ const PumpingLemma = (VISUALIZATIONS.PumpingLemma = (() => {
         verdict,
       }));
       say(
-        `This machine should accept the same number of a's as b's. It has ${p} states, so test it with ${p} a's and ${p} b's.`
+        `This machine should accept some a's, then just as many b's: ab, aabb, aaabbb. It has ${p} states, so test it with ${p} a's and ${p} b's.`
       );
       let i = 0;
       let j = 0;
@@ -103,7 +110,9 @@ const PumpingLemma = (VISUALIZATIONS.PumpingLemma = (() => {
         say(`Read a. The machine is in state ${path[j]}.`);
       }
       say(
-        `Read a. State ${path[j]} again! With ${p} states, ${p} letters always cause a repeat, so this happens while still reading a's.`
+        `Read a. State ${path[j]} again! ${p} letters visit ${
+          p + 1
+        } states, counting the start. There are only ${p}, so a repeat had to come while reading a's.`
       );
       split = [i, j];
       say(

@@ -7,6 +7,7 @@ const Automata = (VISUALIZATIONS.Automata = (() => {
   const MACHINES = {
     thirds: {
       name: "DFA: binary number divisible by 3",
+      accepts: "binary numbers divisible by 3",
       kind: "DFA",
       alphabet: "01",
       start: "r0",
@@ -23,6 +24,7 @@ const Automata = (VISUALIZATIONS.Automata = (() => {
     },
     endsAb: {
       name: "DFA: ends in ab",
+      accepts: "every word that ends in ab",
       kind: "DFA",
       alphabet: "ab",
       start: "q0",
@@ -38,7 +40,8 @@ const Automata = (VISUALIZATIONS.Automata = (() => {
       ],
     },
     thirdLast: {
-      name: "NFA: third symbol from the end is a",
+      name: "NFA: third letter from the end is a",
+      accepts: "every word whose third letter from the end is a",
       kind: "NFA",
       alphabet: "ab",
       start: "p0",
@@ -53,6 +56,7 @@ const Automata = (VISUALIZATIONS.Automata = (() => {
     },
     union: {
       name: `NFA with ${EPS}: a*b* or (ab)*`,
+      accepts: "a's followed by b's, and also ab repeated",
       kind: "NFA",
       alphabet: "ab",
       start: "s",
@@ -198,7 +202,7 @@ const Automata = (VISUALIZATIONS.Automata = (() => {
     push(
       "start",
       1,
-      `Begin in the start state, ${m.start}. ${
+      `${m.accepts ? `This machine accepts ${m.accepts}. ` : ""}Begin in the start state, ${m.start}. ${
         text ? `The input is ${brief}.` : "The input is the empty string, so there is nothing to read."
       }`
     );
@@ -304,11 +308,12 @@ const Automata = (VISUALIZATIONS.Automata = (() => {
       },
     ],
     presets: [
-      { label: "NFA: third from the end", raw: { machine: "thirdLast", text: "babba", ...OWN } },
-      { label: "NFA with \u03b5 arrows", raw: { machine: "union", text: "abab", ...OWN } },
-      { label: "Every possibility dies", raw: { machine: "union", text: "aba", ...OWN } },
+      { label: "DFA: ends in ab", raw: { machine: "endsAb", text: "aab", ...OWN } },
+      { label: "NFA: third letter from the end is a", raw: { machine: "thirdLast", text: "babb", ...OWN } },
+      { label: "The same NFA says no", raw: { machine: "thirdLast", text: "babba", ...OWN } },
+      { label: "NFA with \u03b5: a*b* or (ab)*", raw: { machine: "union", text: "abab", ...OWN } },
+      { label: "Every possibility dies", raw: { machine: "union", text: "abba", ...OWN } },
       { label: "DFA: divisible by 3", raw: { machine: "thirds", text: "10101", ...OWN } },
-      { label: "DFA: ends in ab", raw: { machine: "endsAb", text: "aabba", ...OWN } },
       { label: "Empty string", raw: { machine: "union", text: "", ...OWN } },
       { label: "Your own machine", raw: { machine: "own", text: "abba", ...OWN } },
     ],

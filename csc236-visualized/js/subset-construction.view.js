@@ -13,6 +13,7 @@ SubsetConstruction.view = (s) => {
         active: s.now !== null && s.now.includes(q),
         done: s.target !== null && s.target.includes(q),
       }),
+      isNext: s.target !== null && s.target.includes(q),
     };
   const edges = m.edges.map(([u, v, l]) => ({
     u,

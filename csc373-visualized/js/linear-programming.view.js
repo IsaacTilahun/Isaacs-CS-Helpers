@@ -4,9 +4,14 @@ LinearProgramming.view = (s) => {
   const P = 34;
   const box = S - P - 8;
   const n = (v) => Math.round(v * 10) / 10;
-  const cap = (v) => Math.min(v, s.span * 3);
-  const X = (v) => P + (cap(v) / s.span) * box;
-  const Y = (v) => S - P - (cap(v) / s.span) * box;
+  const X = (v) => P + (v / s.span) * box;
+  const Y = (v) => S - P - (v / s.span) * box;
+  // The region can go on forever. Cut it off outside the picture.
+  const far = 3 * s.span;
+  const region = [
+    [1, 0, far],
+    [0, 1, far],
+  ].reduce(LinearProgramming.clip, s.poly);
   const lineAt = (a, b, c) => {
     const D = s.span * 4;
     const l = Math.hypot(a, b);
@@ -18,7 +23,7 @@ LinearProgramming.view = (s) => {
     return `M${q(-1)}L${q(1)}`;
   };
   let g = `<clipPath id="lp-box"><rect x="${P}" y="8" width="${box}" height="${box}"/></clipPath>`;
-  g += `<path data-k="region" clip-path="url(#lp-box)" d="M${s.poly
+  g += `<path data-k="region" clip-path="url(#lp-box)" d="M${region
     .map((p) => `${n(X(p[0]))} ${n(Y(p[1]))}`)
     .join("L")}Z" fill="var(--done)" stroke="var(--strong)" stroke-width="2"/>`;
   s.used.forEach(

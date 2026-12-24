@@ -1,9 +1,9 @@
 /* The table with arrows to the cells it depends on, plus the running answer. */
 DynamicProgramming.view = (s) => {
   const knap = s.problem === "knapsack";
-  const CW = 54;
   const CH = 48;
-  const X = knap ? 74 : 44;
+  const X = knap ? 70 : 44;
+  const CW = Math.max(36, Math.min(54, (486 - X) / s.cols.length));
   const Y = 44;
   const cx = (j) => X + j * CW + CW / 2;
   const cy = (i) => Y + i * CH + CH / 2;
@@ -118,7 +118,7 @@ DynamicProgramming.view = (s) => {
   return (
     Draw.panel(
       knap ? "Best value" : "Fewest edits",
-      Draw.svg(W, H, g, { label: "Dynamic programming table", min: 0.8 }),
+      Draw.svg(W, H, g, { label: "Dynamic programming table" }),
       { k: "table", w: W }
     ) + `<div class="side" data-k="side">${side}</div>`
   );

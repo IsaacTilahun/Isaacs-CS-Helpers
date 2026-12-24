@@ -20,15 +20,16 @@
 <h1>From NFA to DFA</h1>
 <p class="question">How can a DFA copy a machine that guesses?</p>
 <p class="idea">Imagine a maze where you may be in several rooms at once. List every group of rooms you could be in, treat each group as one big room, and there is no guessing left.</p>
-<details class="words">
-<summary>New words on this page: NFA, DFA, ∅</summary>
+<div data-viz="SubsetConstruction">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>NFA</dt><dd>A machine that can be in several states at once.</dd>
 <dt>DFA</dt><dd>A machine that is always in exactly one state.</dd>
 <dt>∅</dt><dd>The empty group: nowhere left to go.</dd>
 </dl>
-</details>
-<div data-viz="SubsetConstruction"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=subset-construction">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -41,6 +42,7 @@
 <ul>
 <li>Only sets that can be reached are built.</li>
 <li>∅ is the dead state. Once there, no input leads out.</li>
+<li>With ε moves, every state they reach is added to the set as well. The formula leaves that out.</li>
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
@@ -58,9 +60,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/subset-construction.steps.js"></script>
 <script src="js/subset-construction.view.js"></script>
 <script src="js/subset-construction.live.js"></script>
+<script src="js/subset-construction.guess.js"></script>
 </body>
 </html>

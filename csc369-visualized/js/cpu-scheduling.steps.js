@@ -4,7 +4,7 @@ const CpuScheduling = (VISUALIZATIONS.CpuScheduling = (() => {
     fcfs: "First come, first served",
     sjf: "Shortest job first",
     rr: "Round robin",
-    mlfq: "Feedback queue",
+    mlfq: "Feedback queue (MLFQ)",
   };
   const LEVELS = 3;
 
@@ -149,7 +149,21 @@ const CpuScheduling = (VISUALIZATIONS.CpuScheduling = (() => {
       const job = choose();
       running = job;
       const start = time;
-      push("pick", 2, `At time ${time}, ${why(job)}`);
+      // Starved: only jobs that came later, at higher levels, ran since this one stopped.
+      const waited = job.stopped === undefined ? 0 : time - job.stopped;
+      const starved =
+        policy === "mlfq" &&
+        waited > 4 &&
+        gantt
+          .filter((g) => g.start >= job.stopped)
+          .every((g) => g.level < job.level && jobs.find((j) => j.name === g.job).arrival > job.arrival);
+      push(
+        "pick",
+        2,
+        starved
+          ? `At time ${time}, ${job.name} runs again. It waited ${waited} units, because newer jobs kept arriving above it.`
+          : `At time ${time}, ${why(job)}`
+      );
 
       if (job.first === null) job.first = start;
       let end = start + Math.min(job.remaining, allotment(job.level) - job.used);
@@ -161,6 +175,7 @@ const CpuScheduling = (VISUALIZATIONS.CpuScheduling = (() => {
       time = end;
       job.remaining -= end - start;
       job.used += end - start;
+      job.stopped = end;
       gantt.push({ job: job.name, start, end, level: job.level });
       const arrived = admit(end);
       const came = arrived.length ? ` ${Draw.and(arrived)} arrived meanwhile.` : "";
@@ -227,14 +242,19 @@ const CpuScheduling = (VISUALIZATIONS.CpuScheduling = (() => {
     const mine = averages(jobs);
     const best = (key) => compare.reduce((b, c) => (c[key] < b[key] ? c : b));
     const f = (v) => v.toFixed(2);
+    // Everyone waits behind a long first job, and putting short jobs first changes nothing.
+    const stuck =
+      input.policy === "fcfs" &&
+      compare.find((c) => c.policy === "sjf")?.turnaround === mine.turnaround &&
+      jobs.slice(1).every((j) => j.burst < jobs[0].burst && j.arrival > jobs[0].arrival);
     push(
       "end",
       undefined,
       `Average turnaround is ${f(mine.turnaround)} and average response is ${f(
         mine.response
-      )}. On these jobs the best averages are ${f(best("turnaround").turnaround)} and ${f(
+      )}. The best of these four policies gets ${f(best("turnaround").turnaround)} and ${f(
         best("response").response
-      )}, as the table shows.`,
+      )}.${stuck ? ` SJF cannot help here: ${jobs[0].name} had already started.` : ""}`,
       { averages: mine, compare }
     );
     // The view needs a fixed time axis from the first step on.
@@ -281,7 +301,7 @@ const CpuScheduling = (VISUALIZATIONS.CpuScheduling = (() => {
     ],
     presets: [
       { label: "FCFS", raw: { policy: "fcfs", jobs: mixed, quantum: "2" } },
-      { label: "SJF", raw: { policy: "sjf", jobs: mixed, quantum: "2" } },
+      { label: "SJF", raw: { policy: "sjf", jobs: "A 0 8\nB 0 4\nC 0 1\nD 0 3", quantum: "2" } },
       { label: "Round robin", raw: { policy: "rr", jobs: mixed, quantum: "2" } },
       { label: "Feedback queue", raw: { policy: "mlfq", jobs: mixed, quantum: "1" } },
       {

@@ -55,11 +55,19 @@ const Player = (() => {
         make("li", { class: `t-${tone}` }, meaning)
       )
     );
+    const guess = Guess.attach(topic, (verdict, why) => {
+      if (verdict === null) return guess.show(steps, index);
+      go(index + 1);
+      caption.prepend(make("b", {}, verdict), why ? ` ${why} ` : " ");
+      next.focus({ preventScroll: true });
+    });
     const reading = make(
       "div",
       { class: "reading" },
       make("div", { class: "playback" }, back, next, play, count, slider),
-      caption
+      caption,
+      guess.row,
+      error
     );
 
     /* ---- moving through the steps */
@@ -79,6 +87,8 @@ const Player = (() => {
           ?.focus({ preventScroll: true });
 
       caption.textContent = step.caption;
+      guess.show(steps, index, !!timer);
+      markAnswers();
       count.textContent = `Step ${index + 1} of ${steps.length}`;
       slider.value = index;
       slider.setAttribute("aria-valuetext", count.textContent);
@@ -89,11 +99,22 @@ const Player = (() => {
       keepInSight();
     };
 
+    /** Parts of the drawing that can be clicked to answer. */
+    const markAnswers = () =>
+      stage
+        .querySelectorAll("[data-k]")
+        .forEach((part) => part.classList.toggle("answer", !!guess.isPart?.(part.dataset.k)));
+
     const stop = () => {
       clearTimeout(timer);
       timer = null;
       pauseAt = Infinity;
       play.textContent = "Play";
+    };
+    /** Stop playing here, and ask about the next step. */
+    const pause = () => {
+      stop();
+      show(index);
     };
     const go = (to) => {
       stop();
@@ -105,12 +126,12 @@ const Player = (() => {
       timer = setTimeout(() => {
         show(index + 1);
         scrollToActive();
-        if (index >= Math.min(pauseAt, steps.length - 1)) stop();
+        if (index >= Math.min(pauseAt, steps.length - 1)) pause();
         else scheduleNext();
       }, readingTime);
     };
     const togglePlay = (until = Infinity) => {
-      if (timer) return stop();
+      if (timer) return pause();
       if (index >= steps.length - 1) show(0);
       pauseAt = until;
       play.textContent = "Pause";
@@ -207,8 +228,11 @@ const Player = (() => {
     /**
      * Apply one change. rule.do(raw, context) returns the new input, or a
      * string to show as a message, or null to do nothing. The context has:
-     *   s, i, steps    the state on screen, its index, and all steps
-     *   end            the final state
+     *   s, i, steps    the state on screen, its index, and all steps. When more is
+     *                  added while steps are still playing, s is the final state
+     *   end            what to build on: the final state, or the first one while
+     *                  nothing has happened yet
+     *   playing        whether new steps were still being shown
      *   x              what is in the text box
      *   m, at, a, b    from Pointer: the matched key, the place, both ends of a link
      *
@@ -228,10 +252,11 @@ const Player = (() => {
       const shown = steps[index];
       const shownIndex = index;
       const wanted = rule.do(raw, {
-        s: shown.state,
+        s: timer && rule.then === "new" ? steps.at(-1).state : shown.state,
         i: index,
         steps,
-        end: steps.at(-1).state,
+        end: (index ? steps.at(-1) : steps[0]).state,
+        playing: !!timer,
         x: "",
         ...context,
       });
@@ -269,7 +294,7 @@ const Player = (() => {
         },
         new: () => {
           const lastMove = Math.max(0, last - (live.tail ?? 1)); // the closing summary can wait
-          let from = 0;
+          let from = Math.min(1, lastMove); // the opening may describe the input, which has just changed
           while (from < oldSteps.length && from < lastMove && oldSteps[from].caption === steps[from].caption)
             from++;
           show(from);
@@ -305,38 +330,44 @@ const Player = (() => {
       onExample: (listener) => exampleListeners.push(listener),
     };
     const pointer = Pointer.attach(stage, player, topic);
+    stage.addEventListener(
+      "click",
+      (event) => {
+        const part = event.target.closest(".answer");
+        if (part && guess.answerPart(part.dataset.k)) event.stopImmediatePropagation();
+      },
+      true
+    );
 
     const ownInput = Controls.ownInput(player, topic);
-    host.append(
+    const words = host.querySelector(".words"); // written into the page by tools/build.js
+    host.classList.add("lesson");
+    host.prepend(
+      make("div", { class: "drawing" }, reading, stage, key),
       make(
         "div",
-        { class: "setup" },
+        { class: "beside" },
         make(
-          "span",
-          { class: "control" },
-          make("label", { for: "example" }, "Example"),
-          examples,
-          ownInput.toggle,
-          Share.button()
+          "section",
+          { class: "setup" },
+          make("h2", {}, "Try it"),
+          make(
+            "span",
+            { class: "control" },
+            make("label", { for: "example" }, "Example"),
+            examples,
+            ownInput.toggle,
+            Share.button()
+          ),
+          Controls.build(player, topic),
+          ownInput.form,
+          live.tip ? make("p", { class: "tip" }, live.tip) : null,
+          guess.setting
         ),
-        Controls.build(player, topic)
-      ),
-      ...[ownInput.form].filter(Boolean),
-      error,
-      reading,
-      make(
-        "div",
-        { class: topic.pseudocode ? "work with-code" : "work" },
-        make(
-          "div",
-          { class: "drawing" },
-          make("p", { class: "tip" }, `Press Next to go one step at a time. ${live.tip || ""}`),
-          stage,
-          key
-        ),
-        topic.pseudocode ? make("div", {}, make("h2", {}, topic.codeTitle || "Code"), code) : null
-      ),
-      make("details", {}, make("summary", {}, "Steps so far"), log)
+        topic.pseudocode ? make("section", {}, make("h2", {}, topic.codeTitle || "Code"), code) : null,
+        words,
+        make("details", {}, make("summary", {}, "Steps so far"), log)
+      )
     );
 
     document.addEventListener("keydown", (event) => {

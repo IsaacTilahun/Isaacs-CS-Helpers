@@ -80,14 +80,18 @@ const TwosComplement = (VISUALIZATIONS.TwosComplement = (() => {
     const negate = (n) => {
       const flipped = rows.at(-1).bits.map((bit) => 1 - bit);
       rows.push({ label: "flip", bits: flipped });
-      say(`Now make it ${minus(-n)}. First flip every bit: each 0 becomes 1, and each 1 becomes 0.`);
+      say(
+        `Now make it ${minus(-n)}. First flip every bit: 0 becomes 1, and 1 becomes 0. That gives ${minus(
+          valueOf(flipped)
+        )}, always one too low.`
+      );
       const bits = bitsOf(-n, width);
       const fits = valueOf(bits) === -n;
       rows.push({ label: fits ? minus(-n) : "add 1", bits });
       if (op !== "subtract") bad = !fits;
       say(
         fits
-          ? `Then add 1. That is ${minus(-n)}: ${asSum(bits)} = ${minus(-n)}.`
+          ? `So add 1: ${asSum(bits)} = ${minus(-n)}.`
           : `Then add 1, and we are back at ${minus(low)}. ${width} bits have no +${-low}, so ${minus(
               low
             )} has no opposite.`
@@ -134,7 +138,11 @@ const TwosComplement = (VISUALIZATIONS.TwosComplement = (() => {
     if (op === "subtract") {
       negate(b);
       say(
-        `Taking away ${inBrackets(b)} is the same as adding its opposite. So a computer only needs to add.`
+        b === low
+          ? "Add it anyway and see what comes out."
+          : `Taking away ${inBrackets(
+              b
+            )} is the same as adding its opposite. So a computer only needs to add.`
       );
     }
     adding = [0, rows.length - 1];
@@ -163,10 +171,16 @@ const TwosComplement = (VISUALIZATIONS.TwosComplement = (() => {
     rows.at(-1).label = minus(got);
     say(
       bad
-        ? `The bits say ${minus(got)}, but the answer is ${minus(
+        ? `Two ${top[0] ? "negative" : "positive"} numbers gave a ${
+            got < 0 ? "negative" : "positive"
+          } one: ${minus(got)}, not ${minus(right)}. That is overflow. ${minus(
             right
-          )}. That does not fit in ${width} bits, so it wrapped around. This is overflow.`
-        : `The answer is ${sum.join("")}, which is ${minus(got)}. Negative numbers needed no special rule.`
+          )} does not fit in ${width} bits.`
+        : `The answer is ${sum.join("")}, which is ${minus(got)}.${
+            carry[0]
+              ? " Dropping a carry did no harm here. That alone is not overflow."
+              : " Negative numbers need no special rule."
+          }`
     );
     return steps;
   };

@@ -18,7 +18,7 @@ const RecursiveSorting = (VISUALIZATIONS.RecursiveSorting = (() => {
     ],
   };
   return {
-    colours: { active: "Being split or merged", done: "Sorted" },
+    colours: { active: "Pivot, or being split or merged", done: "Sorted" },
     pseudocode: ({ algo }) => CODE[algo],
     fields: [
       { name: "list", label: "List", type: "text", hint: "Whole numbers, separated by spaces." },
@@ -33,9 +33,10 @@ const RecursiveSorting = (VISUALIZATIONS.RecursiveSorting = (() => {
       },
     ],
     presets: [
-      { label: "Mergesort", raw: { list: "5 2 8 1 9 3 7 4", algo: "merge" } },
+      { label: "Mergesort, 4 numbers", raw: { list: "5 2 8 1", algo: "merge" } },
+      { label: "Mergesort, 8 numbers", raw: { list: "5 2 8 1 9 3 7 4", algo: "merge" } },
       { label: "Quicksort", raw: { list: "5 2 8 1 9 3 7 4", algo: "quick" } },
-      { label: "Quicksort, already sorted", raw: { list: "1 2 3 4 5 6", algo: "quick" } },
+      { label: "Quicksort, already sorted", raw: { list: "1 2 3 4 5 7 8 9", algo: "quick" } },
     ],
     parseInput(raw) {
       const a = Parse.numbers(raw.list, { min: 2, max: 50, lo: -99, hi: 999 });
@@ -47,7 +48,17 @@ const RecursiveSorting = (VISUALIZATIONS.RecursiveSorting = (() => {
       let compares = 0;
       let pivot = null;
       let merging = null;
-      const { steps, say } = Track(() => ({ n: list.length, parts, now, compares, pivot, merging, algo }));
+      let filling = null; // the last merge, shown item by item: { out, fronts }
+      const { steps, say } = Track(() => ({
+        n: list.length,
+        parts,
+        now,
+        compares,
+        pivot,
+        merging,
+        filling,
+        algo,
+      }));
       const add = (depth, at, items) => {
         const p = { id: parts.length, depth, at, items, state: items.length < 2 ? "sorted" : "new" };
         parts.push(p);
@@ -84,13 +95,34 @@ const RecursiveSorting = (VISUALIZATIONS.RecursiveSorting = (() => {
         const out = [];
         const a = l.items.slice();
         const b = r.items.slice();
-        while (a.length || b.length) {
-          if (a.length && b.length) compares++;
-          out.push(!b.length || (a.length && a[0].v <= b[0].v) ? a.shift() : b.shift());
-        }
+        const isSlow = p === root && p.items.length <= 16;
+        const fronts = () => [a[0], b[0]].filter(Boolean).map((x) => x.id);
         now = [l.id, r.id];
         merging = p.id;
+        if (isSlow) filling = { out, fronts: fronts() };
         say(`Merge ${show(l)} with ${show(r)}. Keep taking the smaller of the two front items.`, {}, 6);
+        while (a.length || b.length) {
+          const both = a.length && b.length;
+          if (both) compares++;
+          const [x, y] = [a[0], b[0]];
+          out.push(!b.length || (a.length && x.v <= y.v) ? a.shift() : b.shift());
+          if (!isSlow) continue;
+          filling = { out, fronts: fronts() };
+          if (both)
+            say(
+              x.v === y.v
+                ? `${x.v} and ${y.v} are at the front. They are equal, so take the left one.`
+                : `${x.v} and ${y.v} are at the front. ${out.at(-1).v} is smaller, so take it.`,
+              {},
+              6
+            );
+          else {
+            out.push(...a.splice(0), ...b.splice(0));
+            filling = { out, fronts: [] };
+            say("One list is empty. The other is already sorted, so copy the rest over.", {}, 6);
+          }
+        }
+        filling = null;
         p.items = out;
         p.state = "sorted";
         now = [p.id];
@@ -134,11 +166,13 @@ const RecursiveSorting = (VISUALIZATIONS.RecursiveSorting = (() => {
       ).map((x) => x.v);
       const depth = Math.max(...parts.map((p) => p.depth));
       say(
-        `Sorted: ${Draw.some(answer, 8)}. That took ${compares} comparisons and ${depth} level${
-          depth > 1 ? "s" : ""
-        }.${
+        `Sorted: ${Draw.some(answer, 8)}. That took ${compares} comparison${
+          compares === 1 ? "" : "s"
+        } and ${depth} level${depth > 1 ? "s" : ""}.${
           algo === "quick" && depth === list.length - 1 && depth > 2
-            ? " Each split only removed the pivot, which is the worst case."
+            ? ` Each split only removed the pivot. That is the worst case: ${list.length} \u00d7 ${
+                list.length - 1
+              } \u00f7 2 comparisons.`
             : ""
         }`,
         { answer }

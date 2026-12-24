@@ -12,6 +12,7 @@ const Huffman = (VISUALIZATIONS.Huffman = (() => ({
     { name: "text", label: "Text", type: "text", hint: "Any text with at least 2 different characters." },
   ],
   presets: [
+    { label: "banana", raw: { text: "banana" } },
     { label: "mississippi", raw: { text: "mississippi" } },
     { label: "One very common letter", raw: { text: "aaaaaaaaaaaabbbccde" } },
     { label: "All equally common", raw: { text: "abcdefgh" } },

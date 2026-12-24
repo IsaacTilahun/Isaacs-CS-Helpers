@@ -15,3 +15,8 @@ header h1 { margin: 12px 0 0; }
 /* Room for the lists of the last row. */
 main:has(.boxes) { padding-bottom: 260px; }
 @media (hover: none) { main:has(.boxes) { padding-bottom: 0; } }
+.search { margin: 12px 0 20px; }
+.search input { width: 16em; max-width: 100%; }
+.search ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.search li a { display: inline-block; padding: 3px 0; }
+@media (max-width: 640px) { header h1 { font-size: 20px; } }

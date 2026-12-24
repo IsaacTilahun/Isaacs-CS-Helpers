@@ -20,15 +20,16 @@
 <h1>Gates to adder</h1>
 <p class="question">How do logic gates add numbers?</p>
 <p class="idea">You add numbers on paper one column at a time and carry the 1. A computer does the same with tiny parts called gates, one group for each column.</p>
-<details class="words">
-<summary>New words on this page: gate, carry, AND, OR, XOR</summary>
+<div data-viz="Adder">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>gate</dt><dd>A tiny part with one simple rule, such as "on if both inputs are on".</dd>
 <dt>carry</dt><dd>The 1 you pass to the next column.</dd>
 <dt>AND, OR, XOR</dt><dd>On if both are on, on if at least one is on, on if exactly one is on.</dd>
 </dl>
-</details>
-<div data-viz="Adder"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=adder">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -42,7 +43,7 @@
 <li>Bit 0 is the rightmost, least significant bit.</li>
 <li>Numbers are unsigned, so four bits hold 0 to 15. The last carry out becomes a fifth bit.</li>
 <li>Every gate is assumed to take the same time. Real carry chains have more detail.</li>
-<li>Dashed wires have not settled yet. Thick blue wires carry a 1, thin grey ones a 0.</li>
+<li>Dashed wires have not settled yet. Thick green wires carry a 1, thin grey ones a 0.</li>
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
@@ -60,9 +61,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/adder.steps.js"></script>
 <script src="js/adder.view.js"></script>
 <script src="js/adder.live.js"></script>
+<script src="js/adder.guess.js"></script>
 </body>
 </html>

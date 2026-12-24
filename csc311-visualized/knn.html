@@ -20,15 +20,16 @@
 <h1>k-nearest neighbours</h1>
 <p class="question">How many neighbours should you ask?</p>
 <p class="idea">You move to a new street and want to guess which team your house supports. Ask the nearest neighbours and go with the majority. The question is how many to ask.</p>
-<details class="words">
-<summary>New words on this page: k, label, noise</summary>
+<div data-viz="Knn">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>k</dt><dd>How many neighbours you ask.</dd>
 <dt>label</dt><dd>The answer you want to guess, here circle or square.</dd>
 <dt>noise</dt><dd>A point whose label is odd or wrong.</dd>
 </dl>
-</details>
-<div data-viz="Knn"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=knn">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -57,9 +58,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/knn.steps.js"></script>
 <script src="js/knn.view.js"></script>
 <script src="js/knn.live.js"></script>
+<script src="js/knn.guess.js"></script>
 </body>
 </html>

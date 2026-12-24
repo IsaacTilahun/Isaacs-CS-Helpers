@@ -20,17 +20,19 @@
 <h1>Clean Architecture</h1>
 <p class="question">Why does a request travel out while the dependencies point in?</p>
 <p class="idea">In a restaurant, the recipe does not care who the waiter is or what the menu looks like. Good programs keep their most important rules just as separate, so screens and files can change without breaking them.</p>
-<details class="words">
-<summary>New words on this page: entity, interactor, controller, presenter, interface</summary>
+<div data-viz="CleanArchitecture">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>entity</dt><dd>An object that holds the most basic rules, such as what a good password is.</dd>
 <dt>interactor</dt><dd>The class that does the job the user asked for.</dd>
 <dt>controller</dt><dd>Turns a click into a request the inside understands.</dd>
 <dt>presenter</dt><dd>Turns the answer into words for the screen.</dd>
 <dt>interface</dt><dd>A list of methods with no code, so others can depend on it safely.</dd>
+<dt>boundary</dt><dd>An interface at the edge of the use-case layer.</dd>
 </dl>
-</details>
-<div data-viz="CleanArchitecture"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=clean-architecture">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -41,7 +43,7 @@
 </dl>
 <h2>What this page assumes</h2>
 <ul>
-<li>Four layers, from the outside in: frameworks and drivers, interface adapters, use cases, entities.</li>
+<li>Layers are numbered from the centre: entities are 1, use cases 2, interface adapters 3, frameworks and drivers 4.</li>
 <li>The view watches the view model and redraws when it changes, as in the Observer pattern.</li>
 <li>Where the data access class lives varies. Here it is in the outermost layer, because it deals with a file.</li>
 <li>The small input and output data classes that carry values between layers are left out of the picture.</li>
@@ -63,9 +65,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/clean-architecture.steps.js"></script>
 <script src="js/clean-architecture.view.js"></script>
 <script src="js/clean-architecture.live.js"></script>
+<script src="js/clean-architecture.guess.js"></script>
 </body>
 </html>

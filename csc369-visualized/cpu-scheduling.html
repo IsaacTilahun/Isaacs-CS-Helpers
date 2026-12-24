@@ -20,16 +20,17 @@
 <h1>CPU scheduling</h1>
 <p class="question">Which job should the CPU run next?</p>
 <p class="idea">There is one cashier and a line of customers. Should the cashier serve whoever came first, whoever is quickest, or give everyone a short turn? Each choice makes somebody wait longer.</p>
-<details class="words">
-<summary>New words on this page: turnaround, response, quantum, preempt</summary>
+<div data-viz="CpuScheduling">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>turnaround</dt><dd>From arriving until being completely done.</dd>
 <dt>response</dt><dd>From arriving until being served for the first time.</dd>
 <dt>quantum</dt><dd>How long one turn may last.</dd>
 <dt>preempt</dt><dd>Take the CPU away before a job is done.</dd>
 </dl>
-</details>
-<div data-viz="CpuScheduling"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=cpu-scheduling">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -50,7 +51,7 @@
 </section>
 <nav class="turn" aria-label="Topics">
 <span></span>
-<span>Next: <a href="page-table.html">Page table walk</a></span>
+<span>Next: <a href="race-condition.html">Race conditions and locks</a></span>
 </nav>
 </main>
 <footer>
@@ -63,9 +64,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/cpu-scheduling.steps.js"></script>
 <script src="js/cpu-scheduling.view.js"></script>
 <script src="js/cpu-scheduling.live.js"></script>
+<script src="js/cpu-scheduling.guess.js"></script>
 </body>
 </html>

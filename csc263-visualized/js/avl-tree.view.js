@@ -10,6 +10,7 @@ AvlTree.view = (s) => {
   const all = BinaryTree.inorder(s.tree);
   const b = (nd) => AvlTree.balance(nd);
   for (const nd of all) notes[nd.id] = b(nd) > 0 ? `+${b(nd)}` : b(nd) < 0 ? `\u2212${-b(nd)}` : "0";
+  for (const id of s.stale) notes[id] = "?";
   const total =
     all.length + s.pending.length + (s.key !== null && !all.some((nd) => nd.key === s.key) ? 1 : 0);
   const tree = BinaryTree.draw(s.tree, {

@@ -20,14 +20,15 @@
 <h1>Loop invariants</h1>
 <p class="question">How do you prove that a loop works?</p>
 <p class="idea">You sort a hand of cards one at a time and make one promise: the cards in my left hand are always sorted. If you keep that promise at every step, the whole hand is sorted at the end.</p>
-<details class="words">
-<summary>New words on this page: invariant, pass</summary>
+<div data-viz="LoopInvariant">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>invariant</dt><dd>A promise that is true before the loop and after every pass.</dd>
 <dt>pass</dt><dd>One trip through the loop.</dd>
 </dl>
-</details>
-<div data-viz="LoopInvariant"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=loop-invariant">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -39,6 +40,7 @@
 <h2>What this page assumes</h2>
 <ul>
 <li>The invariant is only promised at the top of the loop. In the middle of a pass it may be false for a moment.</li>
+<li>A full proof also shows that the loop ends. Here i grows by 1 until it reaches the length of A.</li>
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
@@ -56,9 +58,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/loop-invariant.steps.js"></script>
 <script src="js/loop-invariant.view.js"></script>
 <script src="js/loop-invariant.live.js"></script>
+<script src="js/loop-invariant.guess.js"></script>
 </body>
 </html>

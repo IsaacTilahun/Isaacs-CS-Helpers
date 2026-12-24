@@ -35,6 +35,7 @@ const LinearProgramming = (VISUALIZATIONS.LinearProgramming = (() => {
   return {
     colours: { active: "The best corner so far, or a new limit", error: "No largest value" },
     term,
+    clip,
     fields: [
       {
         name: "goal",
@@ -112,10 +113,15 @@ const LinearProgramming = (VISUALIZATIONS.LinearProgramming = (() => {
       const { steps, say } = Track(() => ({ goal, rules, poly, used, at, best, tie, span }));
       const value = (p) => goal[0] * p[0] + goal[1] * p[1];
       const show = (p) => `(${r2(p[0])}, ${r2(p[1])})`;
+      const isBakery = goal.join() === "3,5";
       say(
-        `Make ${term(
-          ...goal
-        )} as large as possible. x and y cannot be negative, so start with this quarter of the plane.`
+        isBakery
+          ? `x is cakes and y is cookies. You earn 3 per cake and 5 per cookie: make ${term(
+              ...goal
+            )} as large as possible. Neither can be negative.`
+          : `Make ${term(
+              ...goal
+            )} as large as possible. x and y cannot be negative, so start with this quarter of the plane.`
       );
       for (const c of rules) {
         const next = clip(poly, c);
@@ -148,7 +154,7 @@ const LinearProgramming = (VISUALIZATIONS.LinearProgramming = (() => {
           const from = value(at);
           if (near[k][0] > BIG / 2 || near[k][1] > BIG / 2) {
             say(
-              "Follow the edge upward. It never ends, and the goal keeps growing. This problem has no best answer.",
+              "Follow this edge outward. It never ends, and the goal keeps growing. This problem has no best answer.",
               { endless: true }
             );
             return steps;

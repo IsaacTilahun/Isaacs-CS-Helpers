@@ -19,16 +19,17 @@
 <main>
 <h1>Dynamic programming</h1>
 <p class="question">How does a table of small answers build a big one?</p>
-<p class="idea">What is 1+1+1+1+1? It is 5. Now add one more: 6, and you did not start over, because you remembered 5. Dynamic programming writes down every small answer so it can be used again.</p>
-<details class="words">
-<summary>New words on this page: subproblem, table, traceback</summary>
+<p class="idea">What is 1+1+1+1+1? It is 5. Now add one more: 6, and you did not start over, because you remembered 5. Dynamic programming writes down every small answer so it can be used again. Here each cell is one small answer.</p>
+<div data-viz="DynamicProgramming">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>subproblem</dt><dd>The same question with smaller input.</dd>
 <dt>table</dt><dd>Where the answers to the small questions are kept.</dd>
 <dt>traceback</dt><dd>Walking back through the table to see which choices were made.</dd>
 </dl>
-</details>
-<div data-viz="DynamicProgramming"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=dynamic-programming">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -47,8 +48,8 @@
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
-<span>Previous: <a href="huffman.html">Huffman codes</a></span>
-<span>Next: <a href="max-flow.html">Max flow</a></span>
+<span>Previous: <a href="counting-inversions.html">Counting inversions</a></span>
+<span>Next: <a href="interval-scheduling.html">Interval scheduling</a></span>
 </nav>
 </main>
 <footer>
@@ -61,9 +62,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/dynamic-programming.steps.js"></script>
 <script src="js/dynamic-programming.view.js"></script>
 <script src="js/dynamic-programming.live.js"></script>
+<script src="js/dynamic-programming.guess.js"></script>
 </body>
 </html>

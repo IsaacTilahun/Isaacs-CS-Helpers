@@ -1,20 +1,20 @@
 /* The formula, and one triangle per clause with edges between opposites. */
 Reduction.view = (s) => {
-  const U = 184;
+  const U = 120;
   const R = 23;
-  const W = Math.max(s.clauses.length * U + 10, 380);
+  const W = Math.max(s.clauses.length * U + 8, 300);
   const at = {};
   // Neighbouring triangles point different ways, so their edges do not run over each other.
   const SPOT = {
-    1: [[92, 130]],
+    1: [[62, 130]],
     2: [
-      [92, 70],
-      [92, 200],
+      [62, 70],
+      [62, 200],
     ],
     3: [
-      [92, 60],
-      [40, 200],
-      [144, 200],
+      [62, 60],
+      [24, 200],
+      [100, 200],
     ],
   };
   for (const v of s.V) {
@@ -67,6 +67,6 @@ Reduction.view = (s) => {
   }));
   return (
     Draw.panel("Every one of these must be true", Draw.chips(chips), { k: "formula", w: 2000 }) +
-    Draw.pic(W, 270, e + g, "Graph built from the formula", 0.6)
+    Draw.pic(W, 270, e + g, "Graph built from the formula")
   );
 };

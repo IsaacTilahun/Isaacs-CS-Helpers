@@ -20,7 +20,7 @@ const DynamicArray = (VISUALIZATIONS.DynamicArray = (() => {
     presets: [
       { label: "Double the size", raw: { n: "17", rule: "double" } },
       { label: "Add 2 slots", raw: { n: "17", rule: "two" } },
-      { label: "Add 1 slot", raw: { n: "10", rule: "one" } },
+      { label: "Add 1 slot", raw: { n: "17", rule: "one" } },
     ],
     parseInput(raw) {
       const n = Parse.whole(raw.n, { name: "The number of items", lo: 1, hi: 200 });
@@ -62,7 +62,7 @@ const DynamicArray = (VISUALIZATIONS.DynamicArray = (() => {
       const avg = Math.round((total / n) * 100) / 100;
       say(
         rule === "double"
-          ? `${n} appends cost ${total} writes, about ${avg} each. The tall bars get further and further apart.`
+          ? `${n} appends cost ${total} writes, about ${avg} each. A tall bar is twice as tall as the last, but comes half as often.`
           : `${n} appends cost ${total} writes, about ${avg} each. With more items this average keeps growing.`,
         { finished: true }
       );

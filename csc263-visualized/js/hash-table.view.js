@@ -41,7 +41,7 @@ HashTable.view = (s) => {
       W = Math.max(W, 110 + L.length * (B + 24));
     });
   } else {
-    const B = Math.max(64, Math.min(74, 740 / n));
+    const B = Math.max(58, Math.min(74, 484 / n));
     const hop = s.tried;
     W = n * B + 4;
     H = 116;
@@ -96,6 +96,6 @@ HashTable.view = (s) => {
       "",
       Draw.chips(what ? [{ k: "op", t: what, tone: s.lost ? "error" : "active" }] : [], "nothing running"),
       { k: "op", w: 2000 }
-    ) + Draw.pic(W, H, g, "Hash table", 0.72)
+    ) + Draw.pic(W, H, g, "Hash table")
   );
 };

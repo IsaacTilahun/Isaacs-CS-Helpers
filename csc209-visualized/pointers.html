@@ -20,8 +20,9 @@
 <h1>Pointers and memory</h1>
 <p class="question">Where does a pointer actually point?</p>
 <p class="idea">Think of memory as a long street where every house has a number. An ordinary variable is a house with something inside. A pointer is a house with a note inside that has another house's number on it.</p>
-<details class="words">
-<summary>New words on this page: address, &x, *p, heap, dangling</summary>
+<div data-viz="Pointers">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>address</dt><dd>The number of a place in memory.</dd>
 <dt>&x</dt><dd>The address of x.</dd>
@@ -29,8 +30,8 @@
 <dt>heap</dt><dd>Memory you ask for with malloc and give back with free.</dd>
 <dt>dangling</dt><dd>Pointing at memory that has already been given back.</dd>
 </dl>
-</details>
-<div data-viz="Pointers"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=pointers">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -62,9 +63,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/pointers.steps.js"></script>
 <script src="js/pointers.view.js"></script>
 <script src="js/pointers.live.js"></script>
+<script src="js/pointers.guess.js"></script>
 </body>
 </html>

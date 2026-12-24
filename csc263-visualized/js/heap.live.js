@@ -9,7 +9,7 @@ Heap.live = (() => {
       {
         t: "Remove the largest",
         do: (raw, ctx) =>
-          ctx.end.A.length < 2
+          now(ctx).length < 2
             ? "Leave at least one item in the heap."
             : { list: now(ctx).join(" "), op: "extract", x: "" },
       },

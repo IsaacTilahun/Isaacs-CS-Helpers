@@ -75,7 +75,7 @@ const GroupBy = (VISUALIZATIONS.GroupBy = (() => {
       { label: "Just groups", raw: { min: "", by: "course", count: "", table: TABLE } },
       { label: "WHERE", raw: { min: "50", by: "course", count: "", table: TABLE } },
       { label: "HAVING", raw: { min: "", by: "course", count: "2", table: TABLE } },
-      { label: "Both", raw: { min: "50", by: "course", count: "2", table: TABLE } },
+      { label: "Both", raw: { min: "70", by: "course", count: "2", table: TABLE } },
       { label: "Everything filtered out", raw: { min: "95", by: "student", count: "", table: TABLE } },
     ],
     parseInput(raw) {
@@ -134,8 +134,15 @@ const GroupBy = (VISUALIZATIONS.GroupBy = (() => {
       if (count !== null) {
         clause = "HAVING";
         gone = names.filter((n) => rows.filter((x) => x.r[key] === n).length < count);
+        // A group that was big enough until WHERE threw out some of its rows.
+        const before = (n) => table.filter((r) => r[key] === n).length;
+        const shrunk = gone.find((n) => before(n) >= count);
         say(
-          gone.length
+          shrunk
+            ? `HAVING looks at whole groups. ${shrunk} had ${before(shrunk)} rows, but WHERE left only ${
+                rows.filter((x) => x.r[key] === shrunk).length
+              }. HAVING counts what is left, so ${gone.length > 1 ? `${Draw.and(gone)} go` : "it goes"}.`
+            : gone.length
             ? `HAVING looks at whole groups. ${Draw.and(gone)} ${
                 gone.length > 1 ? "have" : "has"
               } fewer than ${count} rows, so all of ${gone.length > 1 ? "them go" : "it goes"}.`

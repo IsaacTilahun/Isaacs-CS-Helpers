@@ -20,16 +20,17 @@
 <h1>Stacks and queues</h1>
 <p class="question">Which end does the next item come from?</p>
 <p class="idea">A stack is a pile of plates: you take the one you put down last. A queue is a line at a shop: whoever came first goes first.</p>
-<details class="words">
-<summary>New words on this page: push, pop, enqueue, dequeue</summary>
+<div data-viz="StacksQueues">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>push</dt><dd>Put an item on top of a stack.</dd>
 <dt>pop</dt><dd>Take the top item off a stack.</dd>
 <dt>enqueue</dt><dd>Join the back of a queue.</dd>
 <dt>dequeue</dt><dd>Leave from the front of a queue.</dd>
 </dl>
-</details>
-<div data-viz="StacksQueues"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=stacks-queues">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -41,7 +42,7 @@
 </dl>
 <h2>What this page assumes</h2>
 <ul>
-<li>The top of the stack is on the right, where Python's <code>append</code> and <code>pop</code> work.</li>
+<li>The stack is drawn standing up. In a Python list, the top is the right-hand end, where <code>append</code> and <code>pop</code> work.</li>
 <li>Removing from an empty stack or queue is shown as an error and changes nothing.</li>
 </ul>
 </section>
@@ -61,9 +62,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/stacks-queues.steps.js"></script>
 <script src="js/stacks-queues.view.js"></script>
 <script src="js/stacks-queues.live.js"></script>
+<script src="js/stacks-queues.guess.js"></script>
 </body>
 </html>

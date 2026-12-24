@@ -7,7 +7,7 @@ WaitZombie.view = (s) => {
       k: "st" + me,
       x,
       y: 2,
-      w: 220,
+      w: 190,
       h: 68,
       t: [title, st === "blocked" ? "asleep in wait" : st === "zombie" ? "zombie, exit code 3" : st],
       cls: "round" + (off ? " loose" : ""),
@@ -19,7 +19,7 @@ WaitZombie.view = (s) => {
           k: me + i,
           x,
           y: 90 + i * 42,
-          w: 220,
+          w: 190,
           h: 36,
           t: c,
           cls: "mono",
@@ -28,13 +28,20 @@ WaitZombie.view = (s) => {
     );
     return g;
   };
-  let g = col("P", 2, "Parent, 100") + col("C", 330, "Child, 101");
+  let g = col("P", 2, "Parent, 100") + col("C", 296, "Child, 101");
   if (s.st.C !== "not born" && s.st.C !== "gone")
     g +=
       s.parentOfC === "1"
-        ? Draw.text({ k: "init", x: 276, y: 36, t: "init", anchor: "middle", tone: "active" })
-        : Draw.edge({ k: "tie", x1: 224, y1: 36, x2: 328, y2: 36, arrow: true });
+        ? Draw.text({ k: "init", x: 244, y: 36, t: "init", anchor: "middle", tone: "active" })
+        : Draw.edge({ k: "tie", x1: 194, y1: 36, x2: 294, y2: 36, arrow: true });
   if (s.got !== null)
-    g += Draw.text({ k: "got", x: 2, y: 274, t: `status holds ${s.got}`, cls: "big", tone: "done" });
-  return Draw.pic(552, 288, g, "Parent and child processes");
+    g += Draw.text({
+      k: "got",
+      x: 2,
+      y: 274,
+      t: `WEXITSTATUS(status) is ${s.got}`,
+      cls: "big",
+      tone: "done",
+    });
+  return Draw.pic(488, 288, g, "Parent and child processes");
 };

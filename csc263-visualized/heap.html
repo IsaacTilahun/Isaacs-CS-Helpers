@@ -20,15 +20,16 @@
 <h1>Heaps</h1>
 <p class="question">How does a heap always know its largest item?</p>
 <p class="idea">Think of a company where every boss earns at least as much as the people right below. The top earner is easy to find: it is whoever sits at the top. Nothing else has to be in order.</p>
-<details class="words">
-<summary>New words on this page: parent, child, sift up, sift down</summary>
+<div data-viz="Heap">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>parent, child</dt><dd>The node above, and the one or two nodes right below.</dd>
 <dt>sift up</dt><dd>Swap an item with its parent until it is in the right place.</dd>
 <dt>sift down</dt><dd>Swap an item with its larger child until it is in the right place.</dd>
 </dl>
-</details>
-<div data-viz="Heap"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=heap">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -43,8 +44,8 @@
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
-<span></span>
-<span>Next: <a href="avl-tree.html">AVL trees</a></span>
+<span>Previous: <a href="avl-tree.html">AVL trees</a></span>
+<span>Next: <a href="dynamic-array.html">Growing an array</a></span>
 </nav>
 </main>
 <footer>
@@ -54,13 +55,16 @@
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/binary-tree.js"></script>
+<script src="kit/weighted-graph.js"></script>
 <script src="kit/dom.js"></script>
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/heap.steps.js"></script>
 <script src="js/heap.view.js"></script>
 <script src="js/heap.live.js"></script>
+<script src="js/heap.guess.js"></script>
 </body>
 </html>

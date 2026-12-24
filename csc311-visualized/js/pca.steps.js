@@ -101,7 +101,8 @@ const Pca = (VISUALIZATIONS.Pca = (() => {
       let flat = false;
       let about = [st.mx, st.my];
       const tried = [];
-      const { steps, say } = Track(() => ({ pts, th, best, gaps, flat, about, tried }));
+      const { steps, say } = Track(() => ({ pts, th, best, gaps, flat, about, tried, centre }));
+      const measure = centre ? "spread" : "squared distance from (0, 0)";
       const pct = (t) => Math.round((100 * spread(st, t)) / whole);
       const deg = (t) => Math.round((t * 180) / Math.PI);
       about = null;
@@ -120,7 +121,7 @@ const Pca = (VISUALIZATIONS.Pca = (() => {
           d === 0
             ? `Try a flat line. Drop every point onto it: the marks on the line keep ${pct(
                 th
-              )}% of the spread, and the gaps lose the rest.`
+              )}% of the ${measure}, and the gaps lose the rest.`
             : `Turn it to ${d}\u00b0. Now it keeps ${pct(th)}%.`
         );
       }
@@ -138,7 +139,7 @@ const Pca = (VISUALIZATIONS.Pca = (() => {
           `The best angle is ${deg(th)}\u00b0. It keeps ${best}% ${
             centre
               ? "of the spread, and the gaps are as short as they can be"
-              : "of the distance from (0, 0), and that is the wrong thing to measure"
+              : "of the squared distance from (0, 0), and that is the wrong thing to measure"
           }.`
         );
         flat = true;

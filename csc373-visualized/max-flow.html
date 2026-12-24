@@ -20,16 +20,17 @@
 <h1>Max flow</h1>
 <p class="question">How much can a network carry from one end to the other?</p>
 <p class="idea">Water runs from s to t through pipes of different widths. Send as much as you can. In the end, some narrow place across the network decides the limit.</p>
-<details class="words">
-<summary>New words on this page: capacity, residual, augmenting path, cut</summary>
+<div data-viz="MaxFlow">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>capacity</dt><dd>How much fits through a pipe.</dd>
 <dt>residual</dt><dd>How much room a pipe has left, or how much could be sent back.</dd>
 <dt>augmenting path</dt><dd>A route that still has room everywhere.</dd>
 <dt>cut</dt><dd>A line that separates s from t.</dd>
 </dl>
-</details>
-<div data-viz="MaxFlow"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=max-flow">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -47,7 +48,7 @@
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
-<span>Previous: <a href="dynamic-programming.html">Dynamic programming</a></span>
+<span>Previous: <a href="huffman.html">Huffman codes</a></span>
 <span>Next: <a href="linear-programming.html">Linear programming</a></span>
 </nav>
 </main>
@@ -61,9 +62,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/max-flow.steps.js"></script>
 <script src="js/max-flow.view.js"></script>
 <script src="js/max-flow.live.js"></script>
+<script src="js/max-flow.guess.js"></script>
 </body>
 </html>

@@ -20,16 +20,17 @@
 <h1>Exceptions</h1>
 <p class="question">Where does an exception go when nobody catches it?</p>
 <p class="idea">Something goes wrong and a hot potato is thrown. Each method that cannot deal with it passes it back to whoever called it, until somebody catches it.</p>
-<details class="words">
-<summary>New words on this page: throw, catch, finally, stack</summary>
+<div data-viz="Exceptions">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>throw</dt><dd>Stop and report a problem.</dd>
 <dt>catch</dt><dd>Deal with the problem here.</dd>
 <dt>finally</dt><dd>Code that runs either way, such as cleaning up.</dd>
 <dt>stack</dt><dd>The pile of methods that are still running.</dd>
 </dl>
-</details>
-<div data-viz="Exceptions"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=exceptions">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -41,6 +42,7 @@
 <h2>What this page assumes</h2>
 <ul>
 <li>The newest call is at the top of the stack.</li>
+<li>FileNotFoundException is a checked exception, so in real Java every method that lets it through must say so with <code>throws</code>. That is left out here.</li>
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
@@ -58,9 +60,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/exceptions.steps.js"></script>
 <script src="js/exceptions.view.js"></script>
 <script src="js/exceptions.live.js"></script>
+<script src="js/exceptions.guess.js"></script>
 </body>
 </html>

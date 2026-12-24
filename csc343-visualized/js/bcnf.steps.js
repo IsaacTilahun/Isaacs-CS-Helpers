@@ -100,11 +100,15 @@ const Bcnf = (VISUALIZATIONS.Bcnf = (() => {
         },
       });
 
+    // The first example is told as a story about students.
+    const story = attrs === "ABCDE" && fds.map(arrow).join() === "A \u2192 BC,C \u2192 D";
     push(
       undefined,
-      `The table has columns ${attrs}${
-        fds.length ? ` and ${fds.length} rule${fds.length === 1 ? "" : "s"}` : " and no rules"
-      }. First question: if you know ${start}, what else can you work out?`
+      story
+        ? `Say A = student number, B = name, C = postal code, D = city and E = course. If you know ${start}, what else can you work out?`
+        : `The table has columns ${attrs}${
+            fds.length ? ` and ${fds.length} rule${fds.length === 1 ? "" : "s"}` : " and no rules"
+          }. First question: if you know ${start}, what else can you work out?`
     );
     let got = start;
     shown = { of: start, set: got };
@@ -150,7 +154,7 @@ const Bcnf = (VISUALIZATIONS.Bcnf = (() => {
             ? `${r.attrs} has only ${
                 r.attrs.length === 1 ? "one column" : "two columns"
               }. A table that small is always in BCNF.`
-            : `In ${r.attrs}, no column tells you only part of the others. No fact is repeated, so it is in BCNF.`,
+            : `In ${r.attrs}, no set of columns tells you only part of the rest. No fact is repeated, so it is in BCNF.`,
           look
         );
         continue;
@@ -164,10 +168,11 @@ const Bcnf = (VISUALIZATIONS.Bcnf = (() => {
         `Trouble in ${r.attrs}: ${v.fd ? "" : "put the rules together, and "}${v.x} tells you ${minus(
           inside,
           v.x
-        )}, but not ${minus(r.attrs, inside)}. So every row with the same ${v.x} repeats the same ${minus(
-          inside,
-          v.x
-        )}.`,
+        )}, but not ${minus(r.attrs, inside)}. ${
+          story && r.id === 0
+            ? "So a student in five courses has their name and city written five times."
+            : `So every row with the same ${v.x} repeats the same ${minus(inside, v.x)}.`
+        }`,
         { ...look, fd: v.fd ? fds.indexOf(v.fd) : null }
       );
       const one = {
@@ -215,7 +220,7 @@ const Bcnf = (VISUALIZATIONS.Bcnf = (() => {
   return {
     colours: {
       active: "Being used or checked",
-      done: "In BCNF",
+      done: "In the closure, or in BCNF",
       error: "Violates BCNF, or a dependency that was lost",
     },
     pseudocode: [

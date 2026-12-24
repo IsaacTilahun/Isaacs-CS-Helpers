@@ -1,6 +1,6 @@
 /* Thread A on the left, thread B on the right, shared memory in between. */
 RaceCondition.view = (s) => {
-  const W = 700;
+  const W = 500;
   const H = 78 + s.code.length * 42;
   const col = (me, x) => {
     const t = s.th[me];
@@ -11,7 +11,7 @@ RaceCondition.view = (s) => {
         k: me + i,
         x,
         y: 30 + i * 42,
-        w: 170,
+        w: 140,
         h: 36,
         t: c,
         tone: live ? (s.waiting === me || s.lost ? "error" : "active") : i < t.pc ? "done" : "",
@@ -19,8 +19,8 @@ RaceCondition.view = (s) => {
     });
     return g + Draw.text({ k: "r" + me, x, y: H - 16, t: `register: ${t.reg ?? "empty"}`, cls: "big" });
   };
-  const mid = 350;
-  let g = col("A", 2) + col("B", 528);
+  const mid = 250;
+  let g = col("A", 2) + col("B", 358);
   g += Draw.text({ x: mid, y: 12, t: "count", anchor: "middle", cls: "big" });
   g += Draw.cell({
     k: "count",
@@ -45,7 +45,7 @@ RaceCondition.view = (s) => {
   if (op === "load count" || op === "store count") {
     const left = s.now === "A";
     const y = 48 + s.ran * 42;
-    const near = left ? 176 : 524;
+    const near = left ? 146 : 354;
     const far = left ? mid - 56 : mid + 56;
     g += Draw.edge({
       k: "move",
@@ -57,5 +57,5 @@ RaceCondition.view = (s) => {
       tone: s.lost ? "error" : "active",
     });
   }
-  return Draw.pic(W, H, g, "Two threads and a shared counter");
+  return Draw.pic(W, H, g, "Two threads and a shared counter", 0.68);
 };

@@ -44,7 +44,7 @@ const Adder = (VISUALIZATIONS.Adder = (() => {
       1,
       null,
       ["a", "b", "cin"],
-      `The inputs are A = ${a}, B = ${b} and carry in = ${cin}. Nothing past the first gates has settled yet.`
+      `The inputs are A = ${a}, B = ${b} and carry in = ${cin}. No gate has settled yet, so every output is a ?.`
     );
     v.p = r.p;
     push(

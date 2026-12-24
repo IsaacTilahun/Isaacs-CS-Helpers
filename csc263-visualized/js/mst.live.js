@@ -1,6 +1,6 @@
 /* What you can press, click and drag in this topic. Options: kit/controls.js and kit/pointer.js. */
 Mst.live = (() => {
-  const text = (list) => list.map((e) => `${e.u}-${e.v} ${e.w}`).join(", ");
+  const { text } = WeightedGraph;
   const drop = (list, id) => list.filter((e) => e.id !== id);
   return {
     picks: ["algo"],

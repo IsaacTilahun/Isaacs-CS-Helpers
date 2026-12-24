@@ -20,15 +20,16 @@
 <h1>Functions and the stack</h1>
 <p class="question">How does a function call itself without losing its place?</p>
 <p class="idea">You follow a trail and leave a note saying where to go back to. If you start another trail with only one note, the first one is overwritten. So functions save their note on a pile first.</p>
-<details class="words">
-<summary>New words on this page: $ra, $sp, jal</summary>
+<div data-viz="CallStack">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>$ra</dt><dd>The register that holds the address to go back to.</dd>
 <dt>$sp</dt><dd>The register that says where the top of the pile is.</dd>
 <dt>jal</dt><dd>Jump to a function and note the way back in $ra.</dd>
 </dl>
-</details>
-<div data-viz="CallStack"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=call-stack">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -57,9 +58,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/call-stack.steps.js"></script>
 <script src="js/call-stack.view.js"></script>
 <script src="js/call-stack.live.js"></script>
+<script src="js/call-stack.guess.js"></script>
 </body>
 </html>

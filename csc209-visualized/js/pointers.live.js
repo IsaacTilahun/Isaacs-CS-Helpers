@@ -17,9 +17,9 @@ Pointers.live = (() => {
         t: "Write",
         then: "new",
         do: (raw, ctx) =>
-          /^\d{1,4}$/.test(ctx.x)
+          /^-?\d{1,6}$/.test(ctx.x)
             ? add(`*p = ${ctx.x}`)(raw, ctx)
-            : "Write a whole number through the pointer.",
+            : "Use a whole number of up to 6 digits.",
       },
       ...["p++", "p--", "p = malloc", "free", "p = NULL"].map((op) => ({
         t: op === "free" ? "free(p)" : op,

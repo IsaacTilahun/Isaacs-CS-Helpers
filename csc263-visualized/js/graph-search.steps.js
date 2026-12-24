@@ -164,7 +164,11 @@ const GraphSearch = (VISUALIZATIONS.GraphSearch = (() => {
 
   const town = "A-B A-C B-D B-E C-F D-E E-G F-G F-H";
   return {
-    colours: { active: "Being explored now", done: "Finished, or an edge of the search tree" },
+    colours: {
+      active: "Being explored now",
+      done: "Finished, or an edge of the search tree",
+      ring: "Double circle: found, waiting its turn",
+    },
     pseudocode: ({ method }) =>
       method === "bfs"
         ? [
@@ -203,8 +207,10 @@ const GraphSearch = (VISUALIZATIONS.GraphSearch = (() => {
       { name: "start", label: "Start at", type: "text" },
     ],
     presets: [
-      { label: "BFS", raw: { method: "bfs", edges: town, start: "A" } },
-      { label: "DFS, same graph", raw: { method: "dfs", edges: town, start: "A" } },
+      { label: "BFS, small graph", raw: { method: "bfs", edges: "A-B A-C B-D C-D D-E", start: "A" } },
+      { label: "DFS, same graph", raw: { method: "dfs", edges: "A-B A-C B-D C-D D-E", start: "A" } },
+      { label: "BFS, bigger graph", raw: { method: "bfs", edges: town, start: "A" } },
+      { label: "DFS, bigger graph", raw: { method: "dfs", edges: town, start: "A" } },
       { label: "BFS, two islands", raw: { method: "bfs", edges: "A-B B-C A-C D-E E-F", start: "B" } },
       { label: "DFS, two islands", raw: { method: "dfs", edges: "A-B B-C A-C D-E E-F", start: "B" } },
     ],

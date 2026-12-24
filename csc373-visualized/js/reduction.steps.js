@@ -58,12 +58,12 @@ const Reduction = (VISUALIZATIONS.Reduction = (() => {
       const { steps, say } = Track(() => ({ clauses, V, shown, links, fresh, set, truth, failed }));
       const text = (c) => c.join(" or ");
       say(
-        `Can this formula be made true? Every line must have at least one true part. Turn it into a graph question.`
+        `Can this formula be made true? Every clause (line) needs at least one true literal. Turn it into a graph question.`
       );
       clauses.forEach((c, i) => {
         shown = i + 1;
         say(
-          `Line ${i + 1}, "${text(c)}": one vertex for each part${
+          `Clause ${i + 1}, "${text(c)}": one vertex for each literal${
             c.length > 1 ? ", all joined to each other. So only one of them can be picked" : ""
           }.`
         );
@@ -72,17 +72,17 @@ const Reduction = (VISUALIZATIONS.Reduction = (() => {
       fresh = "links";
       say(
         links.length
-          ? `Join every letter to its opposite. ${
+          ? `Join every literal to its opposite. ${
               links.length === 1 ? "This edge means" : `These ${links.length} edges mean`
             } you can never pick both a and ${NOT}a.`.replace(/both a and \u00aca/, () => {
               const l = V.find((q) => q.id === links[0][0]).l;
               return `both ${l} and ${neg(l)}`;
             })
-          : "Join every letter to its opposite. There are none here."
+          : "Join every literal to its opposite. There are none here."
       );
       fresh = null;
       say(
-        `Now ask the graph question: are there ${k} vertices with no edge between them? That means one from each line, and no contradictions.`
+        `Now ask the graph question: are there ${k} vertices with no edge between them? That means one from each clause, and no contradictions.`
       );
       // Try one vertex per clause, in order, backing up when stuck.
       const pairs = new Set(links.flatMap(([a, b]) => [`${a} ${b}`, `${b} ${a}`]));
@@ -99,7 +99,7 @@ const Reduction = (VISUALIZATIONS.Reduction = (() => {
       const found = pick(0, []);
       if (!found) {
         failed = true;
-        say(`No. Every way to pick one vertex from each line includes two that are joined.`);
+        say(`No. Every way to pick one vertex from each clause includes two that are joined.`);
         say("So the formula cannot be made true either. The two questions always have the same answer.");
         return steps;
       }
@@ -107,7 +107,9 @@ const Reduction = (VISUALIZATIONS.Reduction = (() => {
         set.push(id);
         const v = V.find((q) => q.id === id);
         say(
-          `Pick ${v.l} from line ${i + 1}. ${i ? "It has no edge to the ones already picked." : ""}`.trim()
+          i
+            ? `Pick ${v.l} from clause ${i + 1}. It has no edge to the ones already picked.`
+            : `One such set, found by trying combinations: pick ${v.l} from clause 1.`
         );
       });
       truth = {};
@@ -122,8 +124,9 @@ const Reduction = (VISUALIZATIONS.Reduction = (() => {
             .sort()
             .map(([x, t]) => `${x} is ${t}`),
           6
-        )}.${free.length ? ` ${Draw.and(free)} can be anything.` : ""} Every line is true.`
+        )}.${free.length ? ` ${Draw.and(free)} can be anything.` : ""} Every clause is true.`
       );
+      say("So anyone who can solve independent set quickly can solve 3SAT quickly too.");
       return steps;
     },
   };

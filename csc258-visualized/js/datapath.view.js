@@ -6,7 +6,9 @@
  *   boxes   [x, y, width, height]
  *   wires   corners, as "x,y x,y"
  *   values  [wire it belongs to, x, y, anchor]: the numbers written on wires
- *   picks   [x, y]: where a multiplexer shows its control signal
+ *   picks   [x, y, name x, name y, anchor]: where a multiplexer shows its
+ *           control signal, and where the name of that signal goes
+ *   and     [x, y]: the gate that decides whether to branch
  */
 Datapath.LAYOUTS = {
   wide: {
@@ -65,10 +67,15 @@ Datapath.LAYOUTS = {
       dest: ["dst-regs", 256, 326, "end"],
       zero: ["zero", 560, 146],
     },
-    picks: { RegDst: [234, 277], ALUSrc: [430, 285], MemtoReg: [716, 259] },
+    picks: {
+      RegDst: [234, 277, 234, 316, "middle"],
+      ALUSrc: [430, 285, 430, 330, "middle"],
+      MemtoReg: [716, 259, 716, 306, "middle"],
+    },
+    and: [621, 136],
   },
   tall: {
-    size: [340, 540],
+    size: [351, 540],
     boxes: {
       pc: [40, 8, 70, 34],
       pcmux: [236, 12, 84, 24],
@@ -123,13 +130,18 @@ Datapath.LAYOUTS = {
       dest: ["dst-regs", 134, 202, "start"],
       zero: ["zero", 262, 350],
     },
-    picks: { RegDst: [128, 180], ALUSrc: [158, 306], MemtoReg: [130, 504] },
+    picks: {
+      RegDst: [128, 180, 166, 180, "start"],
+      ALUSrc: [158, 306, 210, 306, "start"],
+      MemtoReg: [130, 504, 196, 504, "start"],
+    },
+    and: [332, 200],
   },
 };
 
 /** The processor in one layout. name keeps the keys of the two drawings apart. */
 Datapath.draw = (s, name) => {
-  const { size, boxes, wires, values, picks } = Datapath.LAYOUTS[name];
+  const { size, boxes, wires, values, picks, and } = Datapath.LAYOUTS[name];
   const v = s.v;
   const control = s.control || {};
   const isOn = (w) => s.wires.includes(w);
@@ -179,6 +191,30 @@ Datapath.draw = (s, name) => {
       Draw.text({ k: id(signal), x, y, t: control[signal], anchor: "middle", cls: "mono" })
     );
 
+  const signals = Object.entries(picks).map(([signal, [, , x, y, anchor]]) =>
+    Draw.text({ k: id("name" + signal), x, y, t: signal, anchor, cls: "small dim halo" })
+  );
+  // Branch AND zero: only then does the PC take the jump.
+  const branchGate =
+    Draw.cell({
+      k: id("and"),
+      x: and[0] - 17,
+      y: and[1] - 10,
+      w: 34,
+      h: 20,
+      t: "AND",
+      cls: "small",
+      tone: isOn("zero") ? "active" : "",
+    }) +
+    Draw.text({
+      k: id("branch"),
+      x: and[0] - (name === "tall" ? 0 : -24),
+      y: and[1] + (name === "tall" ? 20 : 0),
+      t: `Branch${isOn("zero") ? " = 1" : ""}`,
+      anchor: name === "tall" ? "end" : "start",
+      cls: "small dim halo",
+    });
+
   const shown = {
     ...v,
     stored: v.b,
@@ -200,7 +236,7 @@ Datapath.draw = (s, name) => {
       })
     );
 
-  const picture = [...lines, ...parts, ...chosen, ...numbers].join("");
+  const picture = [...lines, ...parts, branchGate, ...signals, ...chosen, ...numbers].join("");
   return Draw.svg(...size, picture, { label: "Single-cycle datapath" });
 };
 

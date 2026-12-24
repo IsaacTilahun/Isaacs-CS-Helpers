@@ -20,15 +20,18 @@
 <h1>Producer and consumer</h1>
 <p class="question">How does a thread wait without wasting time?</p>
 <p class="idea">A baker puts bread on a small shelf and a customer takes it off. When the shelf is full the baker has to wait, and when it is empty the customer has to. Neither should stand there checking all day.</p>
-<details class="words">
-<summary>New words on this page: buffer, semaphore, lock</summary>
+<div data-viz="BoundedBuffer">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>buffer</dt><dd>The shelf, with a fixed number of places.</dd>
-<dt>semaphore</dt><dd>A counter. If it is 0, you sleep until someone adds to it.</dd>
-<dt>lock</dt><dd>Makes sure only one of them touches the shelf at a time.</dd>
+<dt>semaphore</dt><dd>A counter that threads can wait on.</dd>
+<dt>wait</dt><dd>Take 1 from the counter. If it is 0, sleep until someone adds to it.</dd>
+<dt>post</dt><dd>Add 1 to the counter, and wake a sleeper.</dd>
+<dt>mutex</dt><dd>A semaphore used as a lock: only one of them touches the shelf at a time.</dd>
 </dl>
-</details>
-<div data-viz="BoundedBuffer"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=bounded-buffer">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -58,9 +61,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/bounded-buffer.steps.js"></script>
 <script src="js/bounded-buffer.view.js"></script>
 <script src="js/bounded-buffer.live.js"></script>
+<script src="js/bounded-buffer.guess.js"></script>
 </body>
 </html>

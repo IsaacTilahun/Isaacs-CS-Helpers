@@ -20,15 +20,16 @@
 <h1>Joins</h1>
 <p class="question">Which rows survive a join?</p>
 <p class="idea">You have a list of books and a list of authors. A join writes each book next to its author. The kinds of join differ in what they do with a book that has no author, or an author with no books.</p>
-<details class="words">
-<summary>New words on this page: key, NULL, outer join</summary>
+<div data-viz="Joins">
+<section class="words">
+<h2>New words</h2>
 <dl>
-<dt>key</dt><dd>The column that the two tables have in common.</dd>
+<dt>join column</dt><dd>The column that the two tables have in common. Here it is author_id.</dd>
 <dt>NULL</dt><dd>An empty value. It means unknown.</dd>
 <dt>outer join</dt><dd>A join that also keeps rows without a partner.</dd>
 </dl>
-</details>
-<div data-viz="Joins"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=joins">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -59,9 +60,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/joins.steps.js"></script>
 <script src="js/joins.view.js"></script>
 <script src="js/joins.live.js"></script>
+<script src="js/joins.guess.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* The stack of frames on the left, the call tree on the right. */
 Recursion.view = (s) => {
   const cut = (t, chars) => (t.length > chars ? t.slice(0, Math.max(1, chars - 1)) + "\u2026" : t);
-  const FW = 250;
+  const FW = 312;
   const FH = 52;
   let g = "";
   s.stack.forEach((f, i) => {
@@ -18,7 +18,7 @@ Recursion.view = (s) => {
       y: 4 + (s.tallest - 1 - i) * FH,
       w: FW,
       h: FH,
-      t: [cut(f.call, 26), cut(status, 27)],
+      t: [cut(f.call, 33), cut(status, 34)],
       align: "start",
       cls: "small",
       tone: Draw.tone({ done: f.value !== null, active: top }),
@@ -60,7 +60,7 @@ Recursion.view = (s) => {
       tree += Draw.edge({
         k: "e" + nd.id,
         x1: q.x,
-        y1: q.y + 16,
+        y1: q.y + (s.nodes[nd.parent].value === null ? 16 : 38), // start below the answer
         x2: p.x,
         y2: p.y - 16,
         tone: Draw.tone({ active: nd.status === "active", done: nd.status === "returned" }),

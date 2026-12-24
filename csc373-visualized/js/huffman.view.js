@@ -3,7 +3,7 @@ Huffman.view = (s) => {
   const N = s.nodes;
   const kids = (x) => (x === -1 ? s.forest : N[x].kids);
   const { pos, width, depth } = Draw.layoutTree(-1, kids);
-  const U = 68;
+  const U = 61;
   const R = 22;
   const W = Math.max(width, 6) * U;
   const leaves = N.filter((q) => q.c);

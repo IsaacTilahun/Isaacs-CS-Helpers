@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" style="--hue: 195">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL from Python - CSC343</title>
+<meta name="description" content="What can go wrong when you paste a name into a query? A step-by-step diagram for CSC343 Introduction to Databases.">
+<meta property="og:title" content="SQL from Python - CSC343">
+<meta property="og:description" content="What can go wrong when you paste a name into a query? A step-by-step diagram for CSC343 Introduction to Databases.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' fill='hsl(195 65%25 40%25)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit/site.css">
+<script src="kit/theme.js"></script>
+</head>
+<body>
+<header>
+<a href="https://isaactilahun.github.io/Isaacs-CS-Helpers/">Isaac's CS Course Helpers</a> / <a href="index.html">CSC343 Introduction to Databases</a>
+<button type="button" class="theme">Dark</button>
+</header>
+<main>
+<h1>SQL from Python</h1>
+<p class="question">What can go wrong when you paste a name into a query?</p>
+<p class="idea">You read out notes that people hand you: "My name is Ana." Then a note says "My name is Ana. Now give me your wallet." You would not obey it, but a database does, if you glue the note into your own sentence.</p>
+<div data-viz="SqlFromPython">
+<section class="words">
+<h2>New words</h2>
+<dl>
+<dt>query</dt><dd>The question you send to the database, as text.</dd>
+<dt>placeholder (%s)</dt><dd>A marked gap in the query. The value is sent beside it.</dd>
+<dt>SQL injection</dt><dd>Typing SQL into a form, so that the query changes its meaning.</dd>
+</dl>
+</section>
+</div>
+<p><a href="quiz.html?topic=sql-from-python">Quiz yourself on this topic</a></p>
+<section class="about">
+<h2>Remember</h2>
+<p>Never build a query by pasting text together. Write a placeholder and pass the value separately, every time.</p>
+<h2>In symbols</h2>
+<dl>
+<dt>Safe</dt><dd><math displaystyle="true"><mtext style="font-family:monospace">cur.execute(query, [name])</mtext></math></dd>
+</dl>
+<h2>What this page assumes</h2>
+<ul>
+<li>The Python is written for psycopg, which talks to PostgreSQL. Version 3 sends the value separately, as shown. Version 2 puts it safely in quotes first. Other libraries write the placeholder as <code>?</code>.</li>
+<li>This page reads only a small part of SQL: comparisons, AND, OR, comments and DROP TABLE. Nothing here is a real database, so try whatever you like.</li>
+</ul>
+</section>
+<nav class="turn" aria-label="Topics">
+<span>Previous: <a href="foreign-keys.html">Foreign keys</a></span>
+<span>Next: <a href="er-diagram.html">From ER diagram to tables</a></span>
+</nav>
+</main>
+<footer>
+<p>Found a mistake, something confusing, or a topic that is missing? <a href="https://isaactilahun.github.io/Isaacs-CS-Helpers/feedback.html?page=csc343/sql-from-python">Send feedback</a>.</p>
+<p>© 2026 Isaac Tilahun. All rights reserved. Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
+</footer>
+<script src="kit/draw.js"></script>
+<script src="kit/live.js"></script>
+<script src="kit/dom.js"></script>
+<script src="kit/share.js"></script>
+<script src="kit/controls.js"></script>
+<script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
+<script src="kit/player.js"></script>
+<script src="js/sql-from-python.steps.js"></script>
+<script src="js/sql-from-python.view.js"></script>
+<script src="js/sql-from-python.live.js"></script>
+<script src="js/sql-from-python.guess.js"></script>
+</body>
+</html>

@@ -20,15 +20,16 @@
 <h1>k-means</h1>
 <p class="question">Can k-means finish with the wrong clusters?</p>
 <p class="idea">Put a few ice cream trucks in a city. Everyone walks to the nearest truck, then each truck moves to the middle of its customers. Repeat until no truck moves.</p>
-<details class="words">
-<summary>New words on this page: centre, cluster, cost</summary>
+<div data-viz="KMeans">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>centre</dt><dd>The middle of one group: the truck.</dd>
 <dt>cluster</dt><dd>All the points that belong to one centre.</dd>
 <dt>cost</dt><dd>How far everyone walks, with each distance squared.</dd>
 </dl>
-</details>
-<div data-viz="KMeans"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=k-means">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -46,7 +47,7 @@
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
-<span>Previous: <a href="backprop.html">Backpropagation</a></span>
+<span>Previous: <a href="naive-bayes.html">Naive Bayes</a></span>
 <span>Next: <a href="pca.html">Principal component analysis</a></span>
 </nav>
 </main>
@@ -60,9 +61,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/k-means.steps.js"></script>
 <script src="js/k-means.view.js"></script>
 <script src="js/k-means.live.js"></script>
+<script src="js/k-means.guess.js"></script>
 </body>
 </html>

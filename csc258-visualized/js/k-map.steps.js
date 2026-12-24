@@ -150,6 +150,20 @@ const KMap = (VISUALIZATIONS.KMap = (() => {
       say(
         `Put the ${ones.length} ones in the map. Written out one by one, the formula would need ${literals} letters.`
       );
+      /** One remark per example about what looks odd in a group. */
+      const told = new Set();
+      const extra = (g) => {
+        const before = groups.slice(0, -1).flatMap((other) => other.cells);
+        const remark =
+          KMap.blocks(g.cells, n).length > 1
+            ? " The edges wrap around, so these cells touch."
+            : g.cells.some((cell) => before.includes(cell))
+            ? " Using a 1 twice is fine, and a bigger group means a shorter term."
+            : "";
+        if (told.has(remark)) return "";
+        told.add(remark);
+        return remark;
+      };
       const chosen = cover(ones, primes(ones, n));
       for (const g of chosen) {
         now = { ...g, term: term(g, n) };
@@ -161,8 +175,8 @@ const KMap = (VISUALIZATIONS.KMap = (() => {
             : free.length === n
             ? "Every cell is 1, so the answer is just 1."
             : `Circle ${g.cells.length} neighbours. ${list(free)} ${
-                free.length > 1 ? "change" : "changes"
-              } inside the group, so ${free.length > 1 ? "they drop" : "it drops"} out: ${now.term}.`
+                free.length > 1 ? "change, so they drop" : "changes, so it drops"
+              } out. What stays the same is the term: ${now.term}.${extra(g)}`
         );
       }
       now = null;

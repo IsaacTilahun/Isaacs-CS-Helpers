@@ -2,5 +2,5 @@
 Huffman.live = {
   types: [{ field: "text", size: 16 }],
   buttons: [{ t: "Build the tree", then: "start", do: (raw) => ({ ...raw }) }],
-  tip: "Type anything. Repeat a letter and its code gets shorter.",
+  tip: "Type anything. Repeat a letter and its code can get shorter.",
 };

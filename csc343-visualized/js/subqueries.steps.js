@@ -1,11 +1,11 @@
 /* Outer rows one at a time, with the inner query run beside each of them. */
 const Subqueries = (VISUALIZATIONS.Subqueries = (() => {
   const TOOK = [
-    ["Ana", "263", 85],
-    ["Bo", "263", 71],
-    ["Ana", "343", 62],
-    ["Bo", "343", 90],
-    ["Cy", "343", 70],
+    ["Ana", "263", 90],
+    ["Bo", "263", 82],
+    ["Ana", "343", 60],
+    ["Bo", "343", 70],
+    ["Cy", "343", 50],
   ];
   const STUDENTS = ["Ana", "Bo", "Cy", "Di"];
   const mean = (v) => Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 10) / 10;
@@ -126,7 +126,9 @@ const Subqueries = (VISUALIZATIONS.Subqueries = (() => {
           value = mean(used.map((k) => inner[k][2]));
           runs++;
           say(
-            `${r[0]} took ${r[1]}. Run the inner query again, with only the ${r[1]} rows. The average is ${value}.`
+            `${r[0]} took ${r[1]}. Run the inner query${j ? " again" : ""}, with only the ${
+              r[1]
+            } rows. The average is ${value}.`
           );
         } else if (query === "exists") {
           used = inner.map((q, k) => (q[0] === r[0] ? k : -1)).filter((k) => k >= 0);
@@ -159,8 +161,12 @@ const Subqueries = (VISUALIZATIONS.Subqueries = (() => {
       i = -1;
       used = [];
       verdict = null;
+      const overall = grades && mean(inner.map((r) => r[2]));
+      const hidden = query === "each" && outer.find((r, j) => done[j] === "in" && r[2] < overall);
       say(
-        query === "notin" && hole
+        hidden
+          ? `${hidden[0]}'s ${hidden[2]} is below the overall average, ${overall}, but above the ${hidden[1]} average. So this query keeps it, and the simple one does not.`
+          : query === "notin" && hole
           ? "The result is empty, although Di took nothing. One NULL in the list ruins NOT IN. NOT EXISTS does not have this problem."
           : `Done. The inner query ran ${runs === 1 ? "once" : `${runs} times`}, and ${out.length} row${
               out.length === 1 ? "" : "s"

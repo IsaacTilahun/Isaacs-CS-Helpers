@@ -20,32 +20,33 @@
 <h1>Inodes and file blocks</h1>
 <p class="question">How does a path turn into data on disk?</p>
 <p class="idea">A disk is a huge wall of numbered drawers. To find your file, a folder gives you the number of a card, and the card lists the drawers that hold your file.</p>
-<details class="words">
-<summary>New words on this page: block, inode, directory, indirect block</summary>
+<div data-viz="Inodes">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>block</dt><dd>One numbered drawer on the disk.</dd>
 <dt>inode</dt><dd>The card that lists a file's blocks.</dd>
 <dt>directory</dt><dd>A folder: a list of names and their inode numbers.</dd>
 <dt>indirect block</dt><dd>A drawer that holds more drawer numbers.</dd>
 </dl>
-</details>
-<div data-viz="Inodes"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=inodes">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
 <p>A directory maps names to inode numbers, and an inode points to blocks. The name of a file is not stored in its inode.</p>
 <h2>In symbols</h2>
 <dl>
-<dt>Largest file</dt><dd><math displaystyle="true"><mrow><mn>4</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>8</mn><mtext>&#160;blocks here</mtext></mrow></math></dd>
+<dt>Largest file</dt><dd><math displaystyle="true"><mrow><mn>4</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>12</mn><mtext>&#160;blocks here</mtext></mrow></math></dd>
 </dl>
 <h2>What this page assumes</h2>
 <ul>
-<li>Each inode has 4 direct pointers and 1 indirect block with room for more. Real ones have around 12 direct pointers, and 1024 in the indirect block.</li>
+<li>Each inode has 4 direct pointers and 1 indirect block with room for 8 more. Real ones have around 12 direct pointers, and 1024 in the indirect block.</li>
 <li>Nothing is cached, so every read goes to disk.</li>
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
-<span>Previous: <a href="deadlock.html">Deadlock</a></span>
+<span>Previous: <a href="page-replacement.html">Page replacement</a></span>
 <span>Next: <a href="journaling.html">Crashes and journaling</a></span>
 </nav>
 </main>
@@ -59,9 +60,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/inodes.steps.js"></script>
 <script src="js/inodes.view.js"></script>
 <script src="js/inodes.live.js"></script>
+<script src="js/inodes.guess.js"></script>
 </body>
 </html>

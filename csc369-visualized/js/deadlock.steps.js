@@ -2,7 +2,7 @@
 const Deadlock = (VISUALIZATIONS.Deadlock = (() => {
   const and = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
   return {
-    colours: { active: "Taking a lock now", done: "Held, or finished", error: "Stuck in a circle" },
+    colours: { active: "Acting now", done: "Held, or finished", error: "Stuck in a circle" },
     fields: [
       {
         name: "plan",
@@ -98,11 +98,11 @@ const Deadlock = (VISUALIZATIONS.Deadlock = (() => {
       now = lock = null;
       say(
         cycle
-          ? `Deadlock. Follow the arrows: ${Draw.some(
-              [...cycle, cycle[0]],
-              6,
-              " waits for "
-            )}. None of them can ever move.`
+          ? `Deadlock. ${
+              cycle.length > 3
+                ? Draw.some([...cycle, cycle[0]], 6, " waits for ")
+                : Draw.and(cycle.map((t, i) => `${t} waits for ${cycle[(i + 1) % cycle.length]}`))
+            }. None of them can ever move.`
           : "Everyone finished. The arrows never formed a cycle."
       );
       return steps;

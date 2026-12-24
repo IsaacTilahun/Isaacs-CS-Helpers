@@ -7,8 +7,8 @@ const FlipFlop = (VISUALIZATIONS.FlipFlop = (() => {
       { name: "d", label: "The input D over time", type: "text", hint: "Digits, each 0 or 1. At least 4." },
     ],
     presets: [
-      { label: "A slow input", raw: { d: "001111100000" } },
       { label: "A blip while the clock is high", raw: { d: "000100000000" } },
+      { label: "A slow input", raw: { d: "001111100000" } },
       { label: "A blip while the clock is low", raw: { d: "000010000100" } },
       { label: "A busy input", raw: { d: "010110100110" } },
     ],
@@ -26,7 +26,7 @@ const FlipFlop = (VISUALIZATIONS.FlipFlop = (() => {
       const v = { clock: 0, D: d[0], latch: 0, flop: 0 };
       let time = 0;
       let hot = [];
-      const { steps, say } = Track(() => ({ line, v, time, hot, length: LENGTH }));
+      const { steps, say } = Track(() => ({ line, v, time, hot, length: LENGTH, d, edges: EDGES }));
       say("Both circuits get the same clock and the same input D. Watch when each output changes.");
       const set = (name, x) => {
         if (v[name] !== x) {

@@ -1,6 +1,6 @@
 /* One bar per activity on a shared time line. */
 /** Pixels per unit of time. The live controls need it to turn a drag into a time. */
-IntervalScheduling.scale = (acts) => Math.max(12, Math.min(48, 680 / Math.max(...acts.map((a) => a.f))));
+IntervalScheduling.scale = (acts) => Math.max(12, Math.min(48, 396 / Math.max(...acts.map((a) => a.f))));
 IntervalScheduling.view = (s) => {
   const end = Math.max(...s.acts.map((a) => a.f));
   const U = IntervalScheduling.scale(s.acts);
@@ -34,7 +34,7 @@ IntervalScheduling.view = (s) => {
       w,
       h: 32,
       t: narrow ? "" : word,
-      cls: a.st === "out" ? "loose" : "",
+      cls: s.better?.includes(a.name) ? "here" : a.st === "out" ? "loose" : "",
       tone,
     });
   });

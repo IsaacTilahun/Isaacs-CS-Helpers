@@ -20,14 +20,15 @@
 <h1>Mergesort and quicksort</h1>
 <p class="question">Where does the sorting actually happen?</p>
 <p class="idea">Sorting a big pile of cards is hard, but sorting two small piles is easier. So split the pile, sort each part the same way, and put them back together.</p>
-<details class="words">
-<summary>New words on this page: merge, pivot</summary>
+<div data-viz="RecursiveSorting">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>merge</dt><dd>Join two sorted lists into one by always taking the smaller front item.</dd>
 <dt>pivot</dt><dd>The item that all the others are compared with when quicksort splits.</dd>
 </dl>
-</details>
-<div data-viz="RecursiveSorting"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=recursive-sorting">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -59,9 +60,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/recursive-sorting.steps.js"></script>
 <script src="js/recursive-sorting.view.js"></script>
 <script src="js/recursive-sorting.live.js"></script>
+<script src="js/recursive-sorting.guess.js"></script>
 </body>
 </html>

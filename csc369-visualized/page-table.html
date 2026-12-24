@@ -20,17 +20,19 @@
 <h1>Page table walk</h1>
 <p class="question">How does a virtual address become a physical one?</p>
 <p class="idea">A program says "page 5", but its page 5 may be stored anywhere. Like a coat check, a table says which hook holds which coat. The hardware looks it up every time.</p>
-<details class="words">
-<summary>New words on this page: virtual address, physical address, page, frame, TLB</summary>
+<div data-viz="PageTable">
+<section class="words">
+<h2>New words</h2>
 <dl>
 <dt>virtual address</dt><dd>The address the program uses.</dd>
 <dt>physical address</dt><dd>The real place in memory.</dd>
 <dt>page</dt><dd>A block of a program's memory. Every page has the same size.</dd>
 <dt>frame</dt><dd>A place in real memory where one page fits.</dd>
+<dt>directory</dt><dd>A table of page tables. Parts of memory nobody uses need no table at all.</dd>
 <dt>TLB</dt><dd>A tiny list of the latest answers, so the table can be skipped.</dd>
 </dl>
-</details>
-<div data-viz="PageTable"></div>
+</section>
+</div>
 <p><a href="quiz.html?topic=page-table">Quiz yourself on this topic</a></p>
 <section class="about">
 <h2>Remember</h2>
@@ -49,7 +51,7 @@
 </ul>
 </section>
 <nav class="turn" aria-label="Topics">
-<span>Previous: <a href="cpu-scheduling.html">CPU scheduling</a></span>
+<span>Previous: <a href="deadlock.html">Deadlock</a></span>
 <span>Next: <a href="page-replacement.html">Page replacement</a></span>
 </nav>
 </main>
@@ -63,9 +65,11 @@
 <script src="kit/share.js"></script>
 <script src="kit/controls.js"></script>
 <script src="kit/pointer.js"></script>
+<script src="kit/guess.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/page-table.steps.js"></script>
 <script src="js/page-table.view.js"></script>
 <script src="js/page-table.live.js"></script>
+<script src="js/page-table.guess.js"></script>
 </body>
 </html>

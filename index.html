@@ -20,134 +20,146 @@
 </header>
 <main>
 <p>Step through an algorithm, change its input, and see what it does. Then test yourself with a quiz. Pick a course.</p>
+<form class="search" hidden>
+<label for="find">Find a topic:</label>
+<input id="find" type="search" autocomplete="off" placeholder="deadlock, joins, recursion">
+<span role="status"></span>
+<ul></ul>
+</form>
+<p class="due" hidden></p>
 <ul class="boxes">
 <li class="box" style="--hue: 255">
 <a href="csc148-visualized/index.html"><b>CSC148</b> Introduction to Computer Science</a>
 <ul class="topics">
-<li><a href="csc148-visualized/memory-model.html">Variables and objects</a></li>
-<li><a href="csc148-visualized/stacks-queues.html">Stacks and queues</a></li>
-<li><a href="csc148-visualized/linked-list.html">Linked lists</a></li>
-<li><a href="csc148-visualized/recursion.html">Recursion</a></li>
-<li><a href="csc148-visualized/tree-traversal.html">Tree traversals</a></li>
-<li><a href="csc148-visualized/bst.html">Binary search trees</a></li>
-<li><a href="csc148-visualized/recursive-sorting.html">Mergesort and quicksort</a></li>
+<li><a href="csc148-visualized/memory-model.html" data-topic="csc148/memory-model" data-title="Variables and objects">Variables and objects</a></li>
+<li><a href="csc148-visualized/stacks-queues.html" data-topic="csc148/stacks-queues" data-title="Stacks and queues">Stacks and queues</a></li>
+<li><a href="csc148-visualized/linked-list.html" data-topic="csc148/linked-list" data-title="Linked lists">Linked lists</a></li>
+<li><a href="csc148-visualized/recursion.html" data-topic="csc148/recursion" data-title="Recursion">Recursion</a></li>
+<li><a href="csc148-visualized/tree-traversal.html" data-topic="csc148/tree-traversal" data-title="Tree traversals">Tree traversals</a></li>
+<li><a href="csc148-visualized/bst.html" data-topic="csc148/bst" data-title="Binary search trees">Binary search trees</a></li>
+<li><a href="csc148-visualized/recursive-sorting.html" data-topic="csc148/recursive-sorting" data-title="Mergesort and quicksort">Mergesort and quicksort</a></li>
 <li><a href="csc148-visualized/quiz.html">Quiz</a></li>
 </ul>
 </li>
 <li class="box" style="--hue: 305">
 <a href="csc207-visualized/index.html"><b>CSC207</b> Software Design</a>
 <ul class="topics">
-<li><a href="csc207-visualized/git-branches.html">Git branches and merging</a></li>
-<li><a href="csc207-visualized/dynamic-dispatch.html">Which method runs?</a></li>
-<li><a href="csc207-visualized/exceptions.html">Exceptions</a></li>
-<li><a href="csc207-visualized/observer.html">Observer pattern</a></li>
-<li><a href="csc207-visualized/decorator.html">Decorator pattern</a></li>
-<li><a href="csc207-visualized/clean-architecture.html">Clean Architecture</a></li>
-<li><a href="csc207-visualized/regex.html">Regular expressions</a></li>
+<li><a href="csc207-visualized/git-branches.html" data-topic="csc207/git-branches" data-title="Git branches and merging">Git branches and merging</a></li>
+<li><a href="csc207-visualized/dynamic-dispatch.html" data-topic="csc207/dynamic-dispatch" data-title="Which method runs?">Which method runs?</a></li>
+<li><a href="csc207-visualized/exceptions.html" data-topic="csc207/exceptions" data-title="Exceptions">Exceptions</a></li>
+<li><a href="csc207-visualized/observer.html" data-topic="csc207/observer" data-title="Observer pattern">Observer pattern</a></li>
+<li><a href="csc207-visualized/decorator.html" data-topic="csc207/decorator" data-title="Decorator pattern">Decorator pattern</a></li>
+<li><a href="csc207-visualized/clean-architecture.html" data-topic="csc207/clean-architecture" data-title="Clean Architecture">Clean Architecture</a></li>
+<li><a href="csc207-visualized/regex.html" data-topic="csc207/regex" data-title="Regular expressions">Regular expressions</a></li>
 <li><a href="csc207-visualized/quiz.html">Quiz</a></li>
 </ul>
 </li>
 <li class="box" style="--hue: 125">
 <a href="csc209-visualized/index.html"><b>CSC209</b> Software Tools and Systems Programming</a>
 <ul class="topics">
-<li><a href="csc209-visualized/pointers.html">Pointers and memory</a></li>
-<li><a href="csc209-visualized/c-strings.html">Strings in C</a></li>
-<li><a href="csc209-visualized/makefile.html">Make</a></li>
-<li><a href="csc209-visualized/wait-zombie.html">exit, wait and zombies</a></li>
-<li><a href="csc209-visualized/fork-pipe.html">fork and pipe</a></li>
-<li><a href="csc209-visualized/signals.html">Signals</a></li>
-<li><a href="csc209-visualized/select.html">select</a></li>
+<li><a href="csc209-visualized/pointers.html" data-topic="csc209/pointers" data-title="Pointers and memory">Pointers and memory</a></li>
+<li><a href="csc209-visualized/c-strings.html" data-topic="csc209/c-strings" data-title="Strings in C">Strings in C</a></li>
+<li><a href="csc209-visualized/makefile.html" data-topic="csc209/makefile" data-title="Make">Make</a></li>
+<li><a href="csc209-visualized/wait-zombie.html" data-topic="csc209/wait-zombie" data-title="exit, wait and zombies">exit, wait and zombies</a></li>
+<li><a href="csc209-visualized/fork-pipe.html" data-topic="csc209/fork-pipe" data-title="fork and pipe">fork and pipe</a></li>
+<li><a href="csc209-visualized/signals.html" data-topic="csc209/signals" data-title="Signals">Signals</a></li>
+<li><a href="csc209-visualized/select.html" data-topic="csc209/select" data-title="select">select</a></li>
 <li><a href="csc209-visualized/quiz.html">Quiz</a></li>
 </ul>
 </li>
 <li class="box" style="--hue: 345">
 <a href="csc236-visualized/index.html"><b>CSC236</b> Introduction to the Theory of Computation</a>
 <ul class="topics">
-<li><a href="csc236-visualized/induction.html">Induction</a></li>
-<li><a href="csc236-visualized/loop-invariant.html">Loop invariants</a></li>
-<li><a href="csc236-visualized/recursion-tree.html">Recursion trees</a></li>
-<li><a href="csc236-visualized/automata.html">Finite automata</a></li>
-<li><a href="csc236-visualized/subset-construction.html">From NFA to DFA</a></li>
-<li><a href="csc236-visualized/pumping-lemma.html">The pumping lemma</a></li>
+<li><a href="csc236-visualized/induction.html" data-topic="csc236/induction" data-title="Induction">Induction</a></li>
+<li><a href="csc236-visualized/loop-invariant.html" data-topic="csc236/loop-invariant" data-title="Loop invariants">Loop invariants</a></li>
+<li><a href="csc236-visualized/recursion-tree.html" data-topic="csc236/recursion-tree" data-title="Recursion trees">Recursion trees</a></li>
+<li><a href="csc236-visualized/automata.html" data-topic="csc236/automata" data-title="Finite automata">Finite automata</a></li>
+<li><a href="csc236-visualized/subset-construction.html" data-topic="csc236/subset-construction" data-title="From NFA to DFA">From NFA to DFA</a></li>
+<li><a href="csc236-visualized/pumping-lemma.html" data-topic="csc236/pumping-lemma" data-title="The pumping lemma">The pumping lemma</a></li>
 <li><a href="csc236-visualized/quiz.html">Quiz</a></li>
 </ul>
 </li>
 <li class="box" style="--hue: 50">
 <a href="csc258-visualized/index.html"><b>CSC258</b> Computer Organization</a>
 <ul class="topics">
-<li><a href="csc258-visualized/twos-complement.html">Two's complement</a></li>
-<li><a href="csc258-visualized/k-map.html">Karnaugh maps</a></li>
-<li><a href="csc258-visualized/adder.html">Gates to adder</a></li>
-<li><a href="csc258-visualized/flip-flop.html">Latches and flip-flops</a></li>
-<li><a href="csc258-visualized/fsm.html">Finite state machines</a></li>
-<li><a href="csc258-visualized/datapath.html">Single-cycle datapath</a></li>
-<li><a href="csc258-visualized/call-stack.html">Functions and the stack</a></li>
+<li><a href="csc258-visualized/twos-complement.html" data-topic="csc258/twos-complement" data-title="Two's complement">Two's complement</a></li>
+<li><a href="csc258-visualized/k-map.html" data-topic="csc258/k-map" data-title="Karnaugh maps">Karnaugh maps</a></li>
+<li><a href="csc258-visualized/adder.html" data-topic="csc258/adder" data-title="Gates to adder">Gates to adder</a></li>
+<li><a href="csc258-visualized/flip-flop.html" data-topic="csc258/flip-flop" data-title="Latches and flip-flops">Latches and flip-flops</a></li>
+<li><a href="csc258-visualized/fsm.html" data-topic="csc258/fsm" data-title="Finite state machines">Finite state machines</a></li>
+<li><a href="csc258-visualized/datapath.html" data-topic="csc258/datapath" data-title="Single-cycle datapath">Single-cycle datapath</a></li>
+<li><a href="csc258-visualized/call-stack.html" data-topic="csc258/call-stack" data-title="Functions and the stack">Functions and the stack</a></li>
 <li><a href="csc258-visualized/quiz.html">Quiz</a></li>
 </ul>
 </li>
 <li class="box" style="--hue: 155">
 <a href="csc263-visualized/index.html"><b>CSC263</b> Data Structures and Analysis</a>
 <ul class="topics">
-<li><a href="csc263-visualized/heap.html">Heaps</a></li>
-<li><a href="csc263-visualized/avl-tree.html">AVL trees</a></li>
-<li><a href="csc263-visualized/hash-table.html">Hash tables</a></li>
-<li><a href="csc263-visualized/dynamic-array.html">Growing an array</a></li>
-<li><a href="csc263-visualized/graph-search.html">BFS and DFS</a></li>
-<li><a href="csc263-visualized/union-find.html">Disjoint sets</a></li>
-<li><a href="csc263-visualized/mst.html">Minimum spanning trees</a></li>
+<li><a href="csc263-visualized/graph-search.html" data-topic="csc263/graph-search" data-title="BFS and DFS">BFS and DFS</a></li>
+<li><a href="csc263-visualized/shortest-paths.html" data-topic="csc263/shortest-paths" data-title="Shortest paths">Shortest paths</a></li>
+<li><a href="csc263-visualized/mst.html" data-topic="csc263/mst" data-title="Minimum spanning trees">Minimum spanning trees</a></li>
+<li><a href="csc263-visualized/union-find.html" data-topic="csc263/union-find" data-title="Disjoint sets">Disjoint sets</a></li>
+<li><a href="csc263-visualized/hash-table.html" data-topic="csc263/hash-table" data-title="Hash tables">Hash tables</a></li>
+<li><a href="csc263-visualized/avl-tree.html" data-topic="csc263/avl-tree" data-title="AVL trees">AVL trees</a></li>
+<li><a href="csc263-visualized/heap.html" data-topic="csc263/heap" data-title="Heaps">Heaps</a></li>
+<li><a href="csc263-visualized/dynamic-array.html" data-topic="csc263/dynamic-array" data-title="Growing an array">Growing an array</a></li>
 <li><a href="csc263-visualized/quiz.html">Quiz</a></li>
 </ul>
 </li>
 <li class="box" style="--hue: 280">
 <a href="csc311-visualized/index.html"><b>CSC311</b> Introduction to Machine Learning</a>
 <ul class="topics">
-<li><a href="csc311-visualized/knn.html">k-nearest neighbours</a></li>
-<li><a href="csc311-visualized/decision-tree.html">Decision trees</a></li>
-<li><a href="csc311-visualized/gradient-descent.html">Gradient descent</a></li>
-<li><a href="csc311-visualized/overfitting.html">Overfitting</a></li>
-<li><a href="csc311-visualized/backprop.html">Backpropagation</a></li>
-<li><a href="csc311-visualized/k-means.html">k-means</a></li>
-<li><a href="csc311-visualized/pca.html">Principal component analysis</a></li>
+<li><a href="csc311-visualized/knn.html" data-topic="csc311/knn" data-title="k-nearest neighbours">k-nearest neighbours</a></li>
+<li><a href="csc311-visualized/decision-tree.html" data-topic="csc311/decision-tree" data-title="Decision trees">Decision trees</a></li>
+<li><a href="csc311-visualized/gradient-descent.html" data-topic="csc311/gradient-descent" data-title="Gradient descent">Gradient descent</a></li>
+<li><a href="csc311-visualized/logistic-regression.html" data-topic="csc311/logistic-regression" data-title="Logistic regression">Logistic regression</a></li>
+<li><a href="csc311-visualized/overfitting.html" data-topic="csc311/overfitting" data-title="Overfitting">Overfitting</a></li>
+<li><a href="csc311-visualized/backprop.html" data-topic="csc311/backprop" data-title="Backpropagation">Backpropagation</a></li>
+<li><a href="csc311-visualized/naive-bayes.html" data-topic="csc311/naive-bayes" data-title="Naive Bayes">Naive Bayes</a></li>
+<li><a href="csc311-visualized/k-means.html" data-topic="csc311/k-means" data-title="k-means">k-means</a></li>
+<li><a href="csc311-visualized/pca.html" data-topic="csc311/pca" data-title="Principal component analysis">Principal component analysis</a></li>
 <li><a href="csc311-visualized/quiz.html">Quiz</a></li>
 </ul>
 </li>
 <li class="box" style="--hue: 195">
 <a href="csc343-visualized/index.html"><b>CSC343</b> Introduction to Databases</a>
 <ul class="topics">
-<li><a href="csc343-visualized/relational-algebra.html">Relational algebra</a></li>
-<li><a href="csc343-visualized/joins.html">Joins</a></li>
-<li><a href="csc343-visualized/group-by.html">GROUP BY and HAVING</a></li>
-<li><a href="csc343-visualized/subqueries.html">Subqueries</a></li>
-<li><a href="csc343-visualized/foreign-keys.html">Foreign keys</a></li>
-<li><a href="csc343-visualized/bcnf.html">BCNF decomposition</a></li>
+<li><a href="csc343-visualized/relational-algebra.html" data-topic="csc343/relational-algebra" data-title="Relational algebra">Relational algebra</a></li>
+<li><a href="csc343-visualized/joins.html" data-topic="csc343/joins" data-title="Joins">Joins</a></li>
+<li><a href="csc343-visualized/group-by.html" data-topic="csc343/group-by" data-title="GROUP BY and HAVING">GROUP BY and HAVING</a></li>
+<li><a href="csc343-visualized/subqueries.html" data-topic="csc343/subqueries" data-title="Subqueries">Subqueries</a></li>
+<li><a href="csc343-visualized/foreign-keys.html" data-topic="csc343/foreign-keys" data-title="Foreign keys">Foreign keys</a></li>
+<li><a href="csc343-visualized/sql-from-python.html" data-topic="csc343/sql-from-python" data-title="SQL from Python">SQL from Python</a></li>
+<li><a href="csc343-visualized/er-diagram.html" data-topic="csc343/er-diagram" data-title="From ER diagram to tables">From ER diagram to tables</a></li>
+<li><a href="csc343-visualized/bcnf.html" data-topic="csc343/bcnf" data-title="BCNF decomposition">BCNF decomposition</a></li>
 <li><a href="csc343-visualized/quiz.html">Quiz</a></li>
 </ul>
 </li>
 <li class="box" style="--hue: 230">
 <a href="csc369-visualized/index.html"><b>CSC369</b> Operating Systems</a>
 <ul class="topics">
-<li><a href="csc369-visualized/cpu-scheduling.html">CPU scheduling</a></li>
-<li><a href="csc369-visualized/page-table.html">Page table walk</a></li>
-<li><a href="csc369-visualized/page-replacement.html">Page replacement</a></li>
-<li><a href="csc369-visualized/race-condition.html">Race conditions and locks</a></li>
-<li><a href="csc369-visualized/bounded-buffer.html">Producer and consumer</a></li>
-<li><a href="csc369-visualized/deadlock.html">Deadlock</a></li>
-<li><a href="csc369-visualized/inodes.html">Inodes and file blocks</a></li>
-<li><a href="csc369-visualized/journaling.html">Crashes and journaling</a></li>
+<li><a href="csc369-visualized/cpu-scheduling.html" data-topic="csc369/cpu-scheduling" data-title="CPU scheduling">CPU scheduling</a></li>
+<li><a href="csc369-visualized/race-condition.html" data-topic="csc369/race-condition" data-title="Race conditions and locks">Race conditions and locks</a></li>
+<li><a href="csc369-visualized/bounded-buffer.html" data-topic="csc369/bounded-buffer" data-title="Producer and consumer">Producer and consumer</a></li>
+<li><a href="csc369-visualized/deadlock.html" data-topic="csc369/deadlock" data-title="Deadlock">Deadlock</a></li>
+<li><a href="csc369-visualized/page-table.html" data-topic="csc369/page-table" data-title="Page table walk">Page table walk</a></li>
+<li><a href="csc369-visualized/page-replacement.html" data-topic="csc369/page-replacement" data-title="Page replacement">Page replacement</a></li>
+<li><a href="csc369-visualized/inodes.html" data-topic="csc369/inodes" data-title="Inodes and file blocks">Inodes and file blocks</a></li>
+<li><a href="csc369-visualized/journaling.html" data-topic="csc369/journaling" data-title="Crashes and journaling">Crashes and journaling</a></li>
 <li><a href="csc369-visualized/quiz.html">Quiz</a></li>
 </ul>
 </li>
 <li class="box" style="--hue: 85">
 <a href="csc373-visualized/index.html"><b>CSC373</b> Algorithm Design, Analysis and Complexity</a>
 <ul class="topics">
-<li><a href="csc373-visualized/counting-inversions.html">Counting inversions</a></li>
-<li><a href="csc373-visualized/interval-scheduling.html">Interval scheduling</a></li>
-<li><a href="csc373-visualized/huffman.html">Huffman codes</a></li>
-<li><a href="csc373-visualized/dynamic-programming.html">Dynamic programming</a></li>
-<li><a href="csc373-visualized/max-flow.html">Max flow</a></li>
-<li><a href="csc373-visualized/linear-programming.html">Linear programming</a></li>
-<li><a href="csc373-visualized/reduction.html">Reductions</a></li>
-<li><a href="csc373-visualized/vertex-cover.html">Approximating vertex cover</a></li>
+<li><a href="csc373-visualized/counting-inversions.html" data-topic="csc373/counting-inversions" data-title="Counting inversions">Counting inversions</a></li>
+<li><a href="csc373-visualized/dynamic-programming.html" data-topic="csc373/dynamic-programming" data-title="Dynamic programming">Dynamic programming</a></li>
+<li><a href="csc373-visualized/interval-scheduling.html" data-topic="csc373/interval-scheduling" data-title="Interval scheduling">Interval scheduling</a></li>
+<li><a href="csc373-visualized/huffman.html" data-topic="csc373/huffman" data-title="Huffman codes">Huffman codes</a></li>
+<li><a href="csc373-visualized/max-flow.html" data-topic="csc373/max-flow" data-title="Max flow">Max flow</a></li>
+<li><a href="csc373-visualized/linear-programming.html" data-topic="csc373/linear-programming" data-title="Linear programming">Linear programming</a></li>
+<li><a href="csc373-visualized/reduction.html" data-topic="csc373/reduction" data-title="Reductions">Reductions</a></li>
+<li><a href="csc373-visualized/vertex-cover.html" data-topic="csc373/vertex-cover" data-title="Approximating vertex cover">Approximating vertex cover</a></li>
 <li><a href="csc373-visualized/quiz.html">Quiz</a></li>
 </ul>
 </li>
@@ -157,5 +169,8 @@
 <p>Found a mistake, something confusing, or a topic that is missing? <a href="feedback.html">Send feedback</a>.</p>
 <p>© 2026 Isaac Tilahun. All rights reserved. Student-made. Not affiliated with or endorsed by the University of Toronto.</p>
 </footer>
+<script src="topics.js"></script>
+<script src="search.js"></script>
+<script src="csc148-visualized/kit/review.js"></script>
 </body>
 </html>

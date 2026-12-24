@@ -33,7 +33,11 @@ const TreeTraversal = (VISUALIZATIONS.TreeTraversal = (() => {
     ],
   };
   return {
-    colours: { active: "Being visited, or still open", done: "Visited" },
+    colours: {
+      active: "Being visited",
+      done: "Visited",
+      ring: "Double circle: started, not finished",
+    },
     ORDERS,
     pseudocode: ({ order }) => CODE[order],
     fields: [
@@ -114,7 +118,6 @@ const TreeTraversal = (VISUALIZATIONS.TreeTraversal = (() => {
         }[order];
         say(`Visit each node ${rule}. The walk itself always goes left first.`, {}, 1);
         const whyNow = (left, right) => {
-          if (order === "pre") return "We see it first, so visit it now.";
           const isDone = order === "in" ? left === null : left === null && right === null;
           if (order === "in")
             return isDone
@@ -124,12 +127,23 @@ const TreeTraversal = (VISUALIZATIONS.TreeTraversal = (() => {
             ? "Nothing below it, so visit it now."
             : "Everything below it is finished, so visit it now.";
         };
+        /** Preorder visits on arrival, so say how the walk got here. */
+        const arrive = (i) => {
+          const last = out.at(-1);
+          const parent = (i - 1) >> 1;
+          if (last === undefined) return `Start at ${slots[i]} and visit it at once.`;
+          const side = i % 2 ? "left" : "right";
+          return last === parent
+            ? `Go ${side} to ${slots[i]} and visit it at once.`
+            : `Nothing is left below ${slots[last]}, so go back up to ${slots[parent]}, then ${side}. Visit ${slots[i]}.`;
+        };
         const visit = (i) => {
           visiting = true;
           now = i;
-          out.push(i);
           const [l, r] = kids(i);
-          say(`${slots[i]}: ${whyNow(l, r)}`, {}, { pre: 3, in: 4, post: 5 }[order]);
+          const why = order === "pre" ? arrive(i) : `${slots[i]}: ${whyNow(l, r)}`;
+          out.push(i);
+          say(why, {}, { pre: 3, in: 4, post: 5 }[order]);
           visiting = false;
         };
         const walk = (i) => {
