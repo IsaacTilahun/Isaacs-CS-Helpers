@@ -1,2 +1,2 @@
-/* CSC148's colour. White text on it must stay readable (4.5:1). */
-:root { --accent: #1d62a8; }
+/* CSC148's colour. kit/site.css derives every shade from this one hue. */
+:root { --hue: 255; }

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Variables and objects, CSC148</title>
 <meta name="description" content="Variables and objects: When does changing one list change another? A step-by-step diagram for CSC148.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231d62a8'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.55 0.18 255)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,17 +17,26 @@
 <body data-page="memory-model">
 <header class="masthead"></header>
 <main>
+<div class="title">
+<div>
 <h1>Variables and objects</h1>
 <p class="lead">When does changing one list change another?</p>
+</div>
+<dl class="formal">
+<div><dt>Aliasing</dt><dd><math displaystyle="true"><mrow><mtext class="tt">b = a</mtext><mo lspace="0.4em" rspace="0.4em">⟹</mo><mi mathvariant="normal">id</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">id</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></math></dd></div>
+</dl>
+</div>
 <div data-viz="MemoryModel"></div>
-<p class="remember"><b>Remember:</b> <code>b = a</code> never copies a list. It gives the same object a second name, so a change made through one name shows up through both.</p>
-<div class="extras">
-<details><summary>Assumptions</summary><ul class="notes">
+<div class="after">
+<p class="remember"><b>Remember.</b> <code>b = a</code> never copies a list. It gives the same object a second name, so a change made through one name shows up through both.</p>
+<section>
+<h2>Assumptions</h2>
+<ul class="notes">
 <li>Ids such as id1 are made up. Python's real ids are long numbers.</li>
 <li>Small whole numbers are drawn inside the list to keep the picture simple. Python really stores a reference to an int object.</li>
-</ul></details>
+</ul>
+</section>
 </div>
-<nav class="pager" aria-label="Topics"></nav>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>

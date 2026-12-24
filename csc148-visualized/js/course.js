@@ -2,6 +2,7 @@
 const COURSE = {
   "code": "csc148",
   "name": "Introduction to Computer Science",
+  "math": false,
   "visualizations": [
     {
       "slug": "memory-model",

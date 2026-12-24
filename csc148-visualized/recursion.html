@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recursion, CSC148</title>
 <meta name="description" content="Recursion: What happens to a function while it waits for its own answer? A step-by-step diagram for CSC148.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231d62a8'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.55 0.18 255)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,18 +17,27 @@
 <body data-page="recursion">
 <header class="masthead"></header>
 <main>
+<div class="title">
+<div>
 <h1>Recursion</h1>
 <p class="lead">What happens to a function while it waits for its own answer?</p>
+</div>
+<dl class="formal">
+<div><dt>Factorial</dt><dd><math displaystyle="true"><mrow><mi>n</mi><mo>!</mo><mo>=</mo><mi>n</mi><mo>·</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>!</mo><mo>,</mo><mspace width="1.4em"/><mn>0</mn><mo>!</mo><mo>=</mo><mn>1</mn></mrow></math></dd></div>
+</dl>
+</div>
 <div data-viz="Recursion"></div>
-<p class="remember"><b>Remember:</b> Calling a function again is not enough. You have to use what it returns, or the answer is thrown away.</p>
-<div class="extras">
-<details><summary>Assumptions</summary><ul class="notes">
+<div class="after">
+<p class="remember"><b>Remember.</b> Calling a function again is not enough. You have to use what it returns, or the answer is thrown away.</p>
+<section>
+<h2>Assumptions</h2>
+<ul class="notes">
 <li>The newest frame is drawn at the top of the stack. Python Tutor and some course notes draw it at the bottom.</li>
 <li>Fibonacci uses <code>fib(0) = 0</code> and <code>fib(1) = 1</code>.</li>
 <li>The tree shows calls in the order they are made, from left to right. Long lists are cut short to fit.</li>
-</ul></details>
+</ul>
+</section>
 </div>
-<nav class="pager" aria-label="Topics"></nav>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>
