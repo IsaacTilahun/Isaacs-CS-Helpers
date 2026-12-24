@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>k-means, CSC311</title>
 <meta name="description" content="k-means: Can k-means finish with the wrong clusters? A step-by-step diagram for CSC311.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%233f48a3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.55 0.18 280)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,19 +17,28 @@
 <body data-page="k-means">
 <header class="masthead"></header>
 <main>
+<div class="title">
+<div>
 <h1>k-means</h1>
 <p class="lead">Can k-means finish with the wrong clusters?</p>
+</div>
+<dl class="formal">
+<div><dt>Cost</dt><dd><math displaystyle="true"><mrow><mi>J</mi><mo>=</mo><munder><mo>∑</mo><mi>n</mi></munder><mspace width="0.17em"/><mo stretchy="false">‖</mo><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>c</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msub><msup><mo stretchy="false">‖</mo><mn>2</mn></msup></mrow></math></dd></div>
+</dl>
+</div>
 <div data-viz="KMeans"></div>
-<p class="remember"><b>Remember:</b> When the centres stop moving, the answer is only locally best. Run it from several starts and keep the lowest cost.</p>
-<div class="extras">
-<details><summary>Assumptions</summary><ul class="notes">
+<div class="after">
+<p class="remember"><b>Remember.</b> When the centres stop moving, the answer is only locally best. Run it from several starts and keep the lowest cost.</p>
+<section>
+<h2>Assumptions</h2>
+<ul class="notes">
 <li>Distance is ordinary straight-line distance. The cost adds up squared distances and is not divided by the number of points.</li>
 <li>A point that is equally close to two centres goes to the lower-numbered one.</li>
 <li>A centre with no points stays where it is. Libraries often move it somewhere random instead.</li>
 <li>The best known cost comes from trying every possible set of k points as the starting centres.</li>
-</ul></details>
+</ul>
+</section>
 </div>
-<nav class="pager" aria-label="Topics"></nav>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>

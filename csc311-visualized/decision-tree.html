@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Decision trees, CSC311</title>
 <meta name="description" content="Decision trees: Which question should the tree ask first? A step-by-step diagram for CSC311.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%233f48a3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.55 0.18 280)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,17 +17,26 @@
 <body data-page="decision-tree">
 <header class="masthead"></header>
 <main>
+<div class="title">
+<div>
 <h1>Decision trees</h1>
 <p class="lead">Which question should the tree ask first?</p>
+</div>
+<dl class="formal">
+<div><dt>Information gain</dt><dd><math displaystyle="true"><mrow><mi mathvariant="normal">IG</mi><mo>=</mo><mi>H</mi><mo stretchy="false">(</mo><mi>Y</mi><mo stretchy="false">)</mo><mo>−</mo><mi>H</mi><mo stretchy="false">(</mo><mi>Y</mi><mo stretchy="false" lspace="0.3em" rspace="0.3em">|</mo><mi>X</mi><mo stretchy="false">)</mo></mrow></math></dd></div>
+</dl>
+</div>
 <div data-viz="DecisionTree"></div>
-<p class="remember"><b>Remember:</b> Ask the question that leaves the least uncertainty behind. Greedy choices like this work well, but they do not promise the smallest tree.</p>
-<div class="extras">
-<details><summary>Assumptions</summary><ul class="notes">
+<div class="after">
+<p class="remember"><b>Remember.</b> Ask the question that leaves the least uncertainty behind. Greedy choices like this work well, but they do not promise the smallest tree.</p>
+<section>
+<h2>Assumptions</h2>
+<ul class="notes">
 <li>Uncertainty is measured in bits of entropy.</li>
 <li>Splits are halfway between neighbouring values, up or across only.</li>
-</ul></details>
+</ul>
+</section>
 </div>
-<nav class="pager" aria-label="Topics"></nav>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>

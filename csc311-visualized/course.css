@@ -1,2 +1,2 @@
-/* CSC311's colour. White text on it must stay readable (4.5:1). */
-:root { --accent: #3f48a3; }
+/* CSC311's colour. kit/site.css derives every shade from this one hue. */
+:root { --hue: 280; }

@@ -2,6 +2,7 @@
 const COURSE = {
   "code": "csc311",
   "name": "Introduction to Machine Learning",
+  "math": true,
   "visualizations": [
     {
       "slug": "knn",

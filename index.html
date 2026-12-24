@@ -5,34 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CS Visualized</title>
 <meta name="description" content="One small site per computer science course, made of step-by-step diagrams.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23444444'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.52 0.1 255)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
 <link rel="stylesheet" href="csc148-visualized/kit/site.css">
 <style>
-main { padding-top: 72px; }
-.list { list-style: none; display: grid; gap: 14px; margin-top: 40px; font-size: 1.375rem; }
-.list a { color: light-dark(var(--accent), oklch(from var(--accent) 0.78 c h)); font-weight: 700; display: inline-block; min-width: 5.2em; }
+:root { --hue: 255; }
+main { max-width: 1040px; margin-inline: auto; padding: 56px 24px 24px; }
+h1 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); }
+.list { list-style: none; margin-top: 32px; border-top: 1px solid var(--line); }
+.list li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4px 32px; padding: 14px 0; border-bottom: 1px solid light-dark(oklch(0.86 0.018 255), oklch(0.33 0.026 255)); }
+.list a { font: 600 1.25rem / 1.3 var(--maths); color: var(--ink); text-decoration: none; }
+.list a:hover { text-decoration: underline; }
+.list b { color: light-dark(oklch(0.47 0.16 var(--hue)), oklch(0.81 0.125 var(--hue))); margin-right: 0.3em; }
+.list p { color: light-dark(oklch(0.48 0.03 255), oklch(0.73 0.025 255)); }
+.foot { max-width: 1040px; margin-inline: auto; }
+@media (max-width: 640px) { main { padding: 32px 16px 16px; } .list li { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
 </head>
 <body>
 <main>
-<h1>Pick your course</h1>
+<h1>Computer science, step by step</h1>
 <ul class="list">
-<li style="--accent: #1d62a8"><a href="csc148-visualized/index.html">CSC148</a> Introduction to Computer Science</li>
-<li style="--accent: #74479b"><a href="csc207-visualized/index.html">CSC207</a> Software Design</li>
-<li style="--accent: #5a5f1f"><a href="csc209-visualized/index.html">CSC209</a> Software Tools and Systems Programming</li>
-<li style="--accent: #8d3463"><a href="csc236-visualized/index.html">CSC236</a> Introduction to the Theory of Computation</li>
-<li style="--accent: #9a4a1c"><a href="csc258-visualized/index.html">CSC258</a> Computer Organization</li>
-<li style="--accent: #1e6b52"><a href="csc263-visualized/index.html">CSC263</a> Data Structures and Analysis</li>
-<li style="--accent: #3f48a3"><a href="csc311-visualized/index.html">CSC311</a> Introduction to Machine Learning</li>
-<li style="--accent: #0f6b78"><a href="csc343-visualized/index.html">CSC343</a> Introduction to Databases</li>
-<li style="--accent: #274c77"><a href="csc369-visualized/index.html">CSC369</a> Operating Systems</li>
-<li style="--accent: #6b4a2b"><a href="csc373-visualized/index.html">CSC373</a> Algorithm Design, Analysis and Complexity</li>
+<li style="--hue: 255"><a href="csc148-visualized/index.html"><b>CSC148</b> <span>Introduction to Computer Science</span></a><p>Variables and objects, Stacks and queues, Linked lists, Recursion, Tree traversals, Binary search trees, Mergesort and quicksort</p></li>
+<li style="--hue: 305"><a href="csc207-visualized/index.html"><b>CSC207</b> <span>Software Design</span></a><p>Git branches and merging, Which method runs?, Exceptions, Observer pattern, Decorator pattern, Clean Architecture, Regular expressions</p></li>
+<li style="--hue: 125"><a href="csc209-visualized/index.html"><b>CSC209</b> <span>Software Tools and Systems Programming</span></a><p>Pointers and memory, Strings in C, Make, exit, wait and zombies, fork and pipe, Signals, select</p></li>
+<li style="--hue: 345"><a href="csc236-visualized/index.html"><b>CSC236</b> <span>Introduction to the Theory of Computation</span></a><p>Induction, Loop invariants, Recursion trees, Finite automata, From NFA to DFA, The pumping lemma</p></li>
+<li style="--hue: 50"><a href="csc258-visualized/index.html"><b>CSC258</b> <span>Computer Organization</span></a><p>Two's complement, Karnaugh maps, Gates to adder, Latches and flip-flops, Finite state machines, Single-cycle datapath, Functions and the stack</p></li>
+<li style="--hue: 155"><a href="csc263-visualized/index.html"><b>CSC263</b> <span>Data Structures and Analysis</span></a><p>Heaps, AVL trees, Hash tables, Growing an array, BFS and DFS, Disjoint sets, Minimum spanning trees</p></li>
+<li style="--hue: 280"><a href="csc311-visualized/index.html"><b>CSC311</b> <span>Introduction to Machine Learning</span></a><p>k-nearest neighbours, Decision trees, Gradient descent, Overfitting, Backpropagation, k-means, Principal component analysis</p></li>
+<li style="--hue: 195"><a href="csc343-visualized/index.html"><b>CSC343</b> <span>Introduction to Databases</span></a><p>Relational algebra, Joins, GROUP BY and HAVING, Subqueries, Foreign keys, BCNF decomposition</p></li>
+<li style="--hue: 230"><a href="csc369-visualized/index.html"><b>CSC369</b> <span>Operating Systems</span></a><p>CPU scheduling, Page table walk, Page replacement, Race conditions and locks, Producer and consumer, Deadlock, Inodes and file blocks, Crashes and journaling</p></li>
+<li style="--hue: 85"><a href="csc373-visualized/index.html"><b>CSC373</b> <span>Algorithm Design, Analysis and Complexity</span></a><p>Counting inversions, Interval scheduling, Huffman codes, Dynamic programming, Max flow, Linear programming, Reductions, Approximating vertex cover</p></li>
 </ul>
 </main>
-<footer class="foot"><div class="wrap"><p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p></div></footer>
+<footer class="foot"><p>Student-made. Not affiliated with or endorsed by the University of Toronto.</p></footer>
 </body>
 </html>
