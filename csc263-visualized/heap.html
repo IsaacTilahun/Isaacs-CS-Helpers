@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heaps, CSC263</title>
 <meta name="description" content="Heaps: How does a heap always know its largest item? A step-by-step diagram for CSC263.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231e6b52'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='oklch(0.55 0.18 155)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&amp;family=Fira+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&amp;display=swap">
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="course.css">
 <script src="js/course.js"></script>
@@ -17,16 +17,25 @@
 <body data-page="heap">
 <header class="masthead"></header>
 <main>
+<div class="title">
+<div>
 <h1>Heaps</h1>
 <p class="lead">How does a heap always know its largest item?</p>
-<div data-viz="Heap"></div>
-<p class="remember"><b>Remember:</b> The tree is only a picture. The heap is an array, and the children of position i are at 2i and 2i + 1.</p>
-<div class="extras">
-<details><summary>Assumptions</summary><ul class="notes">
-<li>This is a max-heap with positions starting at 1.</li>
-</ul></details>
 </div>
-<nav class="pager" aria-label="Topics"></nav>
+<dl class="formal">
+<div><dt>Heap property</dt><dd><math displaystyle="true"><mrow><mi>A</mi><mo stretchy="false">[</mo><mo stretchy="false">⌊</mo><mi>i</mi><mo>/</mo><mn>2</mn><mo stretchy="false">⌋</mo><mo stretchy="false">]</mo><mo>≥</mo><mi>A</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo><mtext>&#160;for&#160;</mtext><mi>i</mi><mo>&gt;</mo><mn>1</mn></mrow></math></dd></div>
+</dl>
+</div>
+<div data-viz="Heap"></div>
+<div class="after">
+<p class="remember"><b>Remember.</b> The tree is only a picture. The heap is an array, and the children of position i are at 2i and 2i + 1.</p>
+<section>
+<h2>Assumptions</h2>
+<ul class="notes">
+<li>This is a max-heap with positions starting at 1.</li>
+</ul>
+</section>
+</div>
 </main>
 <footer class="foot"></footer>
 <script src="kit/draw.js"></script>

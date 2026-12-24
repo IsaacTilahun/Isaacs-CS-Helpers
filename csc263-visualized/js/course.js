@@ -2,6 +2,7 @@
 const COURSE = {
   "code": "csc263",
   "name": "Data Structures and Analysis",
+  "math": true,
   "visualizations": [
     {
       "slug": "heap",
