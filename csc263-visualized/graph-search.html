@@ -1,49 +1,54 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="--hue: 155">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BFS and DFS, CSC263</title>
-<meta name="description" content="BFS and DFS: What changes when a queue becomes a stack? A step-by-step diagram for CSC263.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke-width='2' stroke='oklch(0.6 0.17 155)'%3E%3Cpath d='M10 7v3M4 13v-3h12v3M2 13h5v5H2zM13 13h5v5h-5z'/%3E%3Cpath fill='oklch(0.6 0.17 155)' d='M7 2h6v5H7z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital@1&amp;display=swap">
+<title>BFS and DFS - CSC263</title>
+<meta name="description" content="What changes when a queue becomes a stack? A step-by-step diagram for CSC263 Data Structures and Analysis.">
+<meta property="og:title" content="BFS and DFS - CSC263">
+<meta property="og:description" content="What changes when a queue becomes a stack? A step-by-step diagram for CSC263 Data Structures and Analysis.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' fill='hsl(155 65%25 40%25)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="kit/site.css">
-<link rel="stylesheet" href="course.css">
-<script src="js/course.js"></script>
-<script src="kit/site.js"></script>
+<script src="kit/theme.js"></script>
 </head>
-<body data-page="graph-search">
-<header class="masthead"></header>
+<body>
+<header>
+<a href="https://isaactilahun.github.io/cs-visualized/">Isaac's CS Course Helpers</a> / <a href="index.html">CSC263 Data Structures and Analysis</a>
+<button type="button" class="theme">Dark</button>
+</header>
 <main>
-<div class="title">
-<div>
 <h1>BFS and DFS</h1>
-<p class="lead">What changes when a queue becomes a stack?</p>
-</div>
-<dl class="formal">
-<div><dt>Cost</dt><dd><math displaystyle="true"><mrow><mi>T</mi><mo>=</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>V</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>+</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>E</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo stretchy="false">)</mo></mrow></math></dd></div>
-</dl>
-</div>
+<p class="question">What changes when a queue becomes a stack?</p>
+<p class="idea">Two ways to visit everything reachable from one vertex. Breadth-first goes out in rings. Depth-first follows one path as far as it can.</p>
 <div data-viz="GraphSearch"></div>
-<div class="after">
-<p class="remember"><b>Remember.</b> In breadth-first search, mark a vertex when it joins the queue, not when it leaves. Otherwise it can be added twice.</p>
-<section>
-<h2>Assumptions</h2>
-<ul class="notes">
+<section class="about">
+<h2>Remember</h2>
+<p>In breadth-first search, mark a vertex when it joins the queue, not when it leaves. Otherwise it can be added twice.</p>
+<h2>In symbols</h2>
+<dl>
+<dt>Cost</dt><dd><math displaystyle="true"><mrow><mi>T</mi><mo>=</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>V</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>+</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>E</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo stretchy="false">)</mo></mrow></math></dd>
+</dl>
+<h2>What this page assumes</h2>
+<ul>
 <li>The graph is undirected and neighbours are tried in alphabetical order. A different order gives a different, equally correct, tree.</li>
 <li>Breadth-first search starts once, so vertices it cannot reach keep the distance ∞.</li>
 <li>Depth-first search starts again from the next unfound vertex until every vertex is finished.</li>
 <li>Time goes up by 1 at each discovery and each finish, starting from 1.</li>
 </ul>
 </section>
-</div>
+<nav class="turn" aria-label="Topics">
+<span>Previous: <a href="dynamic-array.html">Growing an array</a></span>
+<span>Next: <a href="union-find.html">Disjoint sets</a></span>
+</nav>
 </main>
-<footer class="foot"></footer>
+<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
 <script src="kit/draw.js"></script>
 <script src="kit/live.js"></script>
 <script src="kit/binary-tree.js"></script>
+<script src="kit/dom.js"></script>
+<script src="kit/share.js"></script>
+<script src="kit/controls.js"></script>
+<script src="kit/pointer.js"></script>
 <script src="kit/player.js"></script>
 <script src="js/graph-search.steps.js"></script>
 <script src="js/graph-search.view.js"></script>

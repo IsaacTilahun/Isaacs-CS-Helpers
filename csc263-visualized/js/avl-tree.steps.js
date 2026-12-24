@@ -1,21 +1,22 @@
 /* AVL insertion with heights, balance factors and rotations. No DOM. */
 const AvlTree = (VISUALIZATIONS.AvlTree = (() => {
   const parseKeys = (text, what, limit) => {
-    const parts = String(text ?? "").split(/[\s,]+/).filter(Boolean);
+    const parts = String(text ?? "")
+      .split(/[\s,]+/)
+      .filter(Boolean);
     if (parts.length > limit) return { error: `${what} has ${parts.length} keys. The limit is ${limit}.` };
     for (const p of parts) {
-      if (!/^\d+$/.test(p)) return { error: `"${p}" is not a whole number.` };
-      if (+p > 99) return { error: `${p} is too big to fit in a node. Use 0 to 99.` };
+      if (!/^\d+$/.test(p)) return { error: `"${p.slice(0, 12)}" is not a whole number.` };
+      if (+p > 999) return { error: `${p.slice(0, 12)} is too big. Use 0 to 999.` };
     }
     return { keys: parts.map(Number) };
   };
   const parseInput = (raw) => {
-    const start = parseKeys(raw.start, "The starting tree", 13);
+    const start = parseKeys(raw.start, "The starting tree", 100);
     if (start.error) return { ok: false, error: start.error };
-    const insert = parseKeys(raw.insert, "The insertion list", 10);
+    const insert = parseKeys(raw.insert, "The insertion list", 100);
     if (insert.error) return { ok: false, error: insert.error };
     if (!insert.keys.length) return { ok: false, error: "Enter at least one key to insert, for example 5." };
-    if (start.keys.length + insert.keys.length > 14) return { ok: false, error: "That is more than 14 keys in total, which is too wide to draw." };
     return { ok: true, input: { start: start.keys, insert: insert.keys } };
   };
 
@@ -38,14 +39,30 @@ const AvlTree = (VISUALIZATIONS.AvlTree = (() => {
     update(y);
     return y;
   };
-  const clone = (t) => t && { id: t.id, key: t.key, height: t.height, left: clone(t.left), right: clone(t.right) };
+  const clone = (t) =>
+    t && { id: t.id, key: t.key, height: t.height, left: clone(t.left), right: clone(t.right) };
 
   const generateSteps = ({ start, insert }) => {
     const steps = [];
-    let root = null, quiet = true, key = null, done = [];
+    let root = null;
+    let quiet = true;
+    let key = null;
+    let done = [];
     const push = (phase, codeLine, caption, marks = {}) => {
       if (quiet) return;
-      steps.push({ caption, codeLine, state: { phase, key, tree: clone(root), done: done.slice(), pending: insert.slice(done.length + (key === null ? 0 : 1)), marks: { active: [], done: [], error: [], edges: [], ...marks }, kind: marks.kind || "" } });
+      steps.push({
+        caption,
+        codeLine,
+        state: {
+          phase,
+          key,
+          tree: clone(root),
+          done: done.slice(),
+          pending: insert.slice(done.length + (key === null ? 0 : 1)),
+          marks: { active: [], done: [], error: [], edges: [], ...marks },
+          kind: marks.kind || "",
+        },
+      });
     };
 
     const add = (k) => {
@@ -56,18 +73,33 @@ const AvlTree = (VISUALIZATIONS.AvlTree = (() => {
       while (at) {
         const nd = at;
         if (k === nd.key) {
-          push("compare", 1, `${k} is already in the tree, so nothing changes.`, { active: [nd.id], done: ids() });
+          push("compare", 1, `${k} is already in the tree, so nothing changes.`, {
+            active: [nd.id],
+            done: ids(),
+          });
           return;
         }
         const side = k < nd.key ? "left" : "right";
-        push("compare", 1, `${k} is ${side === "left" ? "less" : "greater"} than ${nd.key}, so go ${side}.`, { active: [nd.id], done: ids() });
+        push("compare", 1, `${k} is ${side === "left" ? "less" : "greater"} than ${nd.key}, so go ${side}.`, {
+          active: [nd.id],
+          done: ids(),
+        });
         path.push([nd, side]);
         at = nd[side];
       }
       const leaf = { id: k, key: k, height: 1, left: null, right: null };
       if (path.length) path[path.length - 1][0][path[path.length - 1][1]] = leaf;
       else root = leaf;
-      push("insert", 1, path.length ? `There is nothing here, so ${k} becomes the ${path[path.length - 1][1]} child of ${path[path.length - 1][0].key}.` : `The tree is empty, so ${k} becomes the root.`, { active: [k], done: ids() });
+      push(
+        "insert",
+        1,
+        path.length
+          ? `There is nothing here, so ${k} becomes the ${path[path.length - 1][1]} child of ${
+              path[path.length - 1][0].key
+            }.`
+          : `The tree is empty, so ${k} becomes the root.`,
+        { active: [k], done: ids() }
+      );
 
       for (let i = path.length - 1; i >= 0; i--) {
         const [z, side] = path[i];
@@ -80,27 +112,62 @@ const AvlTree = (VISUALIZATIONS.AvlTree = (() => {
         };
         if (Math.abs(b) <= 1) {
           const same = old === z.height;
-          push("walk", 3, `Back up at ${z.key}: its height is ${z.height} and its balance factor is ${b}, which is allowed.${same ? " Its height did not change, so nothing above it can change either." : ""}`, { active: [z.id] });
+          push(
+            "walk",
+            3,
+            `Back up at ${z.key}: its height is ${
+              z.height
+            } and its balance factor is ${b}, which is allowed.${
+              same ? " Its height did not change, so nothing above it can change either." : ""
+            }`,
+            { active: [z.id] }
+          );
           if (same) return;
           continue;
         }
-        const y = z[side], inner = path[i + 1][1], x = y[inner];
+        const y = z[side];
+        const inner = path[i + 1][1];
+        const x = y[inner];
         const kind = `${side}-${inner}`;
         const trio = { done: [y.id, x.id], error: [z.id], edges: [y.id, x.id], kind };
-        push("unbalanced", 4, `${z.key} has balance factor ${b}, so it leans too far. The path to ${k} goes ${side} then ${inner} from here: the ${kind} case.`, trio);
+        push(
+          "unbalanced",
+          4,
+          `${z.key} has balance factor ${b}, so it leans too far. The path to ${k} goes ${side} then ${inner} from here: the ${kind} case.`,
+          trio
+        );
         const turn = (nd, dir) => (dir === "right" ? rotateRight(nd) : rotateLeft(nd));
         const away = side === "left" ? "right" : "left";
         if (side !== inner) {
           const moved = side === "left" ? x.left : x.right;
           z[side] = turn(y, side);
           update(z);
-          push("rotate", 6, `First rotate ${y.key} ${side}, so ${x.key} moves above it.${moved ? ` ${moved.key}, which was between them, becomes a child of ${y.key}.` : ""} The path is straight now.`, { ...trio, active: [x.id, y.id], done: [], edges: [x.id, y.id] });
+          push(
+            "rotate",
+            6,
+            `First rotate ${y.key} ${side}, so ${x.key} moves above it.${
+              moved ? ` ${moved.key}, which was between them, becomes a child of ${y.key}.` : ""
+            } The path is straight now.`,
+            { ...trio, active: [x.id, y.id], done: [], edges: [x.id, y.id] }
+          );
         }
         const top = z[side];
         const moved = top[away];
         replace(turn(z, away));
-        push("rotate", side === inner ? 5 : 7, `Rotate ${z.key} ${away}: ${top.key} moves up and ${z.key} becomes its ${away} child.${moved ? ` ${moved.key} sits between them in order, so it moves across to ${z.key}.` : ""}`, { active: [top.id, z.id], done: [side === inner ? x.id : y.id], edges: [z.id], kind });
-        push("fixed", 8, `The subtree is balanced and back to height ${top.height}, the same as before the insertion. Nothing above it needs checking.`, { done: [top.id, x.id, y.id, z.id] });
+        push(
+          "rotate",
+          side === inner ? 5 : 7,
+          `Rotate ${z.key} ${away}: ${top.key} moves up and ${z.key} becomes its ${away} child.${
+            moved ? ` ${moved.key} sits between them in order, so it moves across to ${z.key}.` : ""
+          }`,
+          { active: [top.id, z.id], done: [side === inner ? x.id : y.id], edges: [z.id], kind }
+        );
+        push(
+          "fixed",
+          8,
+          `The subtree is balanced and back to height ${top.height}, the same as before the insertion. Nothing above it needs checking.`,
+          { done: [top.id, x.id, y.id, z.id] }
+        );
         return;
       }
     };
@@ -108,19 +175,34 @@ const AvlTree = (VISUALIZATIONS.AvlTree = (() => {
     start.forEach(add);
     quiet = false;
     key = null;
-    push("start", undefined, root ? `The tree starts out balanced. Next: insert ${insert.join(", ")}. The number above each node is its balance factor.` : `Start with an empty tree and insert ${insert.join(", ")}.`);
+    push(
+      "start",
+      undefined,
+      root
+        ? `The tree starts out balanced. Next: insert ${Draw.some(
+            insert
+          )}. The number above each node is its balance factor.`
+        : `Start with an empty tree and insert ${Draw.some(insert)}.`
+    );
     for (const k of insert) {
       add(k);
       key = null;
       done.push(k);
     }
-    push("end", undefined, `Done. Every balance factor is \u22121, 0 or 1, and the tree has height ${h(root)}.`);
+    push(
+      "end",
+      undefined,
+      `Done. Every balance factor is \u22121, 0 or 1, and the tree has height ${h(root)}.`
+    );
     return steps;
   };
 
   return {
-    id: "avl-tree",
-    legend: { active: "Being compared, updated or rotated", done: "On the path", error: "Balance factor out of range" },
+    colours: {
+      active: "Being compared, updated or rotated",
+      done: "On the path",
+      error: "Balance factor out of range",
+    },
     pseudocode: [
       "insert as in a plain BST",
       "for each ancestor z, from the bottom up:",
@@ -132,8 +214,13 @@ const AvlTree = (VISUALIZATIONS.AvlTree = (() => {
       "    stop: the old height is restored",
     ],
     fields: [
-      { name: "insert", label: "Insert, in this order", type: "text", hint: "Up to 10 whole numbers from 0 to 99." },
-      { name: "start", label: "Keys already in the tree", type: "text", hint: "Inserted first, without being shown. May be empty." },
+      { name: "insert", label: "Insert, in this order", type: "text", hint: "Whole numbers from 0 to 999." },
+      {
+        name: "start",
+        label: "Keys already in the tree",
+        type: "text",
+        hint: "Inserted first, without being shown. May be empty.",
+      },
     ],
     presets: [
       { label: "Left-left", raw: { start: "50 30 70 20 40", insert: "10" } },
