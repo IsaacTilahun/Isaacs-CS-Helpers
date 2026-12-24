@@ -25,9 +25,9 @@ const BoundedBuffer = (VISUALIZATIONS.BoundedBuffer = (() => {
       const order = String(raw.order ?? "").toUpperCase().replace(/[\s,]/g, "");
       if (!/^[PC]{1,40}$/.test(order)) return { ok: false, error: "Use 1 to 40 letters, each P or C." };
       const size = Parse.whole(raw.size, { name: "The buffer", lo: 1, hi: 4 });
-      return size.error ? { ok: false, error: size.error } : { ok: true, input: { order, size: size.value, swapped: raw.swap === "yes" } };
+      return size.error ? { ok: false, error: size.error } : { ok: true, input: { order, size: size.value, swapped: raw.swap === "yes", open: raw.open === "yes" } };
     },
-    generateSteps({ order, size, swapped }) {
+    generateSteps({ order, size, swapped, open }) {
       const code = { P: program("P", swapped), C: program("C", swapped) };
       const th = { P: { pc: 0, asleep: null }, C: { pc: 0, asleep: null } };
       const sem = { empty: size, mutex: 1, full: 0 };
@@ -68,6 +68,8 @@ const BoundedBuffer = (VISUALIZATIONS.BoundedBuffer = (() => {
           say(`${who} takes item ${taken}, the oldest one.`);
         }
       }
+      // An open run stops here and waits for the next choice.
+      if (open && !(th.P.asleep && th.C.asleep)) return steps;
       now = null;
       touched = null;
       const stuck = th.P.asleep && th.C.asleep;

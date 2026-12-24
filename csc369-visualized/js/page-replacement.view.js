@@ -2,7 +2,7 @@
    for requesting the next page. */
 PageReplacement.view = (s) => {
   const { cell, text, svg, panel } = Draw, end = s.phase === "end";
-  const seen = s.results.length, U = 40, X = 78, n = Math.max(s.refs.length, 1);
+  const seen = s.results.length, n = Math.max(s.refs.length, 1), U = Math.min(40, 660 / n), X = 78;
 
   /* One row per policy: a filled mark is a fault, a hollow one a hit. */
   const chart = () => {
@@ -11,7 +11,7 @@ PageReplacement.view = (s) => {
     s.refs.forEach((p, i) => (g += text({ k: "r" + i, x: X + i * U + U / 2 - 2, y: 14, t: p, anchor: "middle", cls: i > s.now ? "big dim" : "big" })));
     Object.entries(PageReplacement.POLICIES).forEach(([id, name], j) => {
       const y = 42 + j * 25, on = id === s.policy, W = X + s.refs.length * U + 50, marks = s.all[id].slice(0, seen);
-      g += `<g data-k="${id}" class="cell plain" data-set="policy=${id}" tabindex="0" role="button" aria-label="Switch to ${name}"><rect x="-3" y="${y - 12}" width="${W}" height="24"/>`;
+      g += `<g data-k="${id}" class="cell plain"><rect x="-3" y="${y - 12}" width="${W}" height="24"/>`;
       g += text({ x: 0, y, t: name, cls: on ? "big" : "dim", tone: on ? "active" : "" });
       marks.forEach((m, i) => {
         const cx = X + i * U + U / 2 - 2, c = on ? "var(--strong)" : "var(--ink-2)";
@@ -81,7 +81,7 @@ PageReplacement.view = (s) => {
       return { t1: "active", t2: "b", b1: "done", b2: "bsoft" }[l] || "";
     };
     let g = "";
-    for (let p = 0; p < 10; p++) g += cell({ k: "pad" + p, x: 2 + p * 42, y: 2, w: 36, h: 32, t: p, tone: where(p), cls: ["done", "bsoft"].includes(where(p)) ? "loose" : "" }).replace("<g ", `<g data-add="refs=${p}" tabindex="0" role="button" aria-label="Request page ${p}" `);
+    for (let p = 0; p < 10; p++) g += cell({ k: "pad" + p, x: 2 + p * 42, y: 2, w: 36, h: 32, t: p, tone: where(p), cls: ["done", "bsoft"].includes(where(p)) ? "loose" : "" });
     return panel("Request a page", svg(418, 36, g, { label: "Pages 0 to 9" }), { k: "pad", w: 2000, note: "filled: in memory" });
   };
   return chart() + memory + pad();

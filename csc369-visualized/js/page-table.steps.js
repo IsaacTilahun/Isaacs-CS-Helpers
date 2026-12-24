@@ -29,7 +29,7 @@ const PageTable = (VISUALIZATIONS.PageTable = (() => {
   const parseInput = (raw) => {
     const parts = String(raw.addresses || "").split(/[\s,]+/).filter(Boolean);
     if (!parts.length) return { ok: false, error: "Enter at least one address, for example 0x0A7." };
-    if (parts.length > 12) return { ok: false, error: `That is ${parts.length} addresses. The limit is 12.` };
+    if (parts.length > 12) return { ok: false, error: `That is ${parts.length} addresses. The limit is 12. Press Undo or pick an example.` };
     const addresses = [];
     for (const p of parts) {
       if (!/^(0x[0-9a-f]+|\d+)$/i.test(p)) return { ok: false, error: `"${p}" is not a number. Use hex like 0x0A7 or decimal like 167.` };

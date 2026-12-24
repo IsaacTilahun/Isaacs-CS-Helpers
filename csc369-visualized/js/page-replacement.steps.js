@@ -134,7 +134,7 @@ const PageReplacement = (VISUALIZATIONS.PageReplacement = (() => {
     id: "page-replacement",
     POLICIES,
     fields: [
-      { name: "refs", label: "Page requests", type: "text", hint: "Up to 16 page numbers from 0 to 9." },
+      { name: "refs", label: "Page requests", type: "text", hint: "Up to 24 page numbers from 0 to 9." },
       { name: "policy", label: "Policy", type: "select", options: Object.entries(POLICIES) },
       { name: "frames", label: "Frames, 2 to 5", type: "text", numeric: true },
     ],
@@ -145,7 +145,7 @@ const PageReplacement = (VISUALIZATIONS.PageReplacement = (() => {
       { label: "Blank", raw: { refs: "", frames: "3", policy: "lru" } },
     ],
     parseInput(raw) {
-      const refs = Parse.numbers(raw.refs, { name: "page numbers", min: 0, max: 16, hi: 9 });
+      const refs = Parse.numbers(raw.refs, { name: "page numbers", min: 0, max: 24, hi: 9 });
       if (refs.error) return { ok: false, error: refs.error };
       const size = Parse.whole(raw.frames, { name: "Frames", lo: 2, hi: 5 });
       if (size.error) return { ok: false, error: size.error };

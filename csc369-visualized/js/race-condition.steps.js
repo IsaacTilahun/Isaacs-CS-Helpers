@@ -15,10 +15,10 @@ const RaceCondition = (VISUALIZATIONS.RaceCondition = (() => {
     ],
     parseInput(raw) {
       const order = String(raw.order ?? "").toUpperCase().replace(/[\s,]/g, "");
-      if (!/^[AB]{1,12}$/.test(order)) return { ok: false, error: "Use 1 to 12 letters, each A or B." };
-      return { ok: true, input: { order, lock: raw.lock === "yes" } };
+      if (!/^[AB]{1,40}$/.test(order)) return { ok: false, error: "Use 1 to 40 letters, each A or B." };
+      return { ok: true, input: { order, lock: raw.lock === "yes", open: raw.open === "yes" } };
     },
-    generateSteps({ order, lock }) {
+    generateSteps({ order, lock, open }) {
       const code = lock ? ["lock", ...BODY, "unlock"] : BODY;
       const th = { A: { pc: 0, reg: null }, B: { pc: 0, reg: null } };
       let count = 0, holder = null, now = null, ran = null, waiting = null;
@@ -55,8 +55,9 @@ const RaceCondition = (VISUALIZATIONS.RaceCondition = (() => {
           say(lost ? `Thread ${me} stores ${count}, on top of thread ${other[me]}'s ${count}. That update is lost.` : `Thread ${me} stores ${count}.`, { lost });
         }
       };
-      // Letters first, then whoever still has work to do.
+      // Letters first, then whoever still has work to do. An open run waits for the next letter instead.
       [...order].forEach(turn);
+      if (open && (th.A.pc < code.length || th.B.pc < code.length)) return steps;
       for (let guard = 0; guard < 20 && (th.A.pc < code.length || th.B.pc < code.length); guard++) turn(th.A.pc < code.length && waiting !== "A" ? "A" : th.B.pc < code.length && !(waiting === "B" && holder) ? "B" : "A");
       now = null;
       say(count === 2 ? "Both updates counted. The result is 2." : "Two threads added 1, and the result is 1. Nothing crashed and nothing warned you.", { end: true });

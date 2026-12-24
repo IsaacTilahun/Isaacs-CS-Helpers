@@ -22,9 +22,10 @@ const Deadlock = (VISUALIZATIONS.Deadlock = (() => {
       }
       const count = new Set(threads.flatMap((t) => t.locks)).size;
       if (threads.length < 2 || threads.length > 5 || count > 5) return { ok: false, error: "Use 2 to 5 threads and at most 5 locks." };
-      return { ok: true, input: { threads } };
+      const order = String(raw.order ?? "").split(/\s+/).filter(Boolean);
+      return { ok: true, input: { threads, order: order.filter((n) => threads.some((t) => t.name === n)), open: raw.open === "yes" } };
     },
-    generateSteps({ threads }) {
+    generateSteps({ threads, order = [], open = false }) {
       const locks = [...new Set(threads.flatMap((t) => t.locks))];
       const got = Object.fromEntries(threads.map((t) => [t.name, 0]));
       const holder = Object.fromEntries(locks.map((l) => [l, null]));
@@ -41,17 +42,16 @@ const Deadlock = (VISUALIZATIONS.Deadlock = (() => {
         }
         return null;
       };
-      while (finished.length < threads.length && !cycle)
-        for (const t of threads) {
-          if (finished.includes(t.name) || cycle) continue;
+      const turn = (t) => {
+          if (finished.includes(t.name) || cycle) return;
           now = t.name;
           lock = t.locks[got[t.name]];
           if (holder[lock]) {
-            if (waits[t.name]) continue;
+            if (waits[t.name]) return;
             waits[t.name] = lock;
             cycle = findCycle(t.name);
             say(`${t.name} wants ${lock}, but ${holder[lock]} has it. ${t.name} waits.`, { cycle: null });
-            continue;
+            return;
           }
           delete waits[t.name];
           holder[lock] = t.name;
@@ -63,7 +63,11 @@ const Deadlock = (VISUALIZATIONS.Deadlock = (() => {
             lock = null;
             say(`${t.name} has everything it needs. It works, then releases ${and(t.locks)}.`);
           }
-        }
+      };
+      for (const n of order) turn(threads.find((t) => t.name === n));
+      // An open run stops here and waits for the next choice.
+      if (open && !cycle && finished.length < threads.length) return steps;
+      while (finished.length < threads.length && !cycle) threads.forEach(turn);
       now = lock = null;
       say(cycle ? `Deadlock. Follow the arrows: ${[...cycle, cycle[0]].join(" waits for ")}. None of them can ever move.` : "Everyone finished. The arrows never formed a cycle.");
       return steps;
