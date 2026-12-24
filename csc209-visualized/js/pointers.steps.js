@@ -170,15 +170,73 @@ const Pointers = (VISUALIZATIONS.Pointers = (() => {
     },
   };
 
-  const parseInput = (raw) => (PROGRAMS[raw.program] ? { ok: true, input: { program: raw.program } } : { ok: false, error: "Pick one of the programs." });
+  /* Your own moves on int a[4], written as "p++", "*p = 7", "p = &a[2]", "p = malloc" or "free". */
+  const LINE = { "p++": "p++;", "p--": "p--;", "p = malloc": "p = malloc(2 * sizeof(int));", free: "free(p);", "p = NULL": "p = NULL;" };
+  const own = (ops) => {
+    const m = machine(), code = ["int a[4] = {10, 20, 30, 40};", "int *p = a;"];
+    m.call("main");
+    const a = m.declareArray("a", [10, 20, 30, 40]);
+    m.step(1, "Four ints side by side. Each takes 4 bytes, so the addresses go up by 4.", { active: [a, a + 4, a + 8, a + 12] });
+    const p = m.declare("p", "ptr", a), at = () => m.byName("p").value;
+    m.step(2, `p holds the address of the first one, ${hex(a)}.`, { active: [p] });
+    let freed = null;
+    for (const op of ops) {
+      code.push(LINE[op] || op + ";");
+      const n = code.length, v = at(), inA = v >= a && v < a + 16, w = op.match(/^\*p = (\d+)$/), to = op.match(/^p = &a\[(\d)\]$/);
+      if (op === "p++" || op === "p--") {
+        const d = op === "p++" ? 4 : -4;
+        if (!m.find(v + d) || (inA && (v + d < a || v + d >= a + 16))) return { error: v ? "That would point outside the block, and using it there is undefined behaviour." : "p is NULL. Point it at something first." };
+        m.set("p", v + d);
+        m.step(n, `One int ${d > 0 ? "forward" : "back"} is 4 bytes, so the address goes from ${hex(v)} to ${hex(v + d)}.`, { active: [p] });
+      } else if (to) {
+        m.set("p", a + 4 * to[1]);
+        m.leakCheck();
+        m.step(n, `& gives an address. p now holds the address of a[${to[1]}], ${hex(a + 4 * to[1])}.`, { active: [p] });
+      } else if (w) {
+        if (!v) return { error: "p is NULL. Writing through it crashes the program." };
+        m.store(v, +w[1]);
+        const bad = v === freed || v === freed + 4;
+        m.step(n, bad ? "That block was freed. Writing there is undefined behaviour, and nothing stops you." : `Follow the address in p and write ${w[1]} there.${inA ? ` That cell is a[${(v - a) / 4}].` : ""}`, bad ? { bad: [p, v] } : { active: [v] });
+      } else if (op === "p = malloc") {
+        const b = m.malloc(2);
+        if (b === freed) freed = null;
+        m.set("p", b);
+        m.leakCheck();
+        m.step(n, `malloc reserves 8 bytes on the heap and returns the address, ${hex(b)}.`, { active: [p, b, b + 4] });
+      } else if (op === "free") {
+        if (!v || inA || v === freed) return { error: inA ? "a is on the stack. Only a pointer from malloc can be freed." : v ? "This block was already freed. Freeing it twice is a bug." : "p is NULL. free(NULL) does nothing." };
+        if (!m.steps.at(-1).state.heap.some((b) => b.addr === v)) return { error: "free needs the address malloc returned, the start of the block." };
+        m.free(v);
+        freed = v;
+        m.step(n, "The block is given back, but p still holds its address. p is dangling now.", { bad: [p] });
+      } else if (op === "p = NULL") {
+        m.set("p", 0);
+        m.leakCheck();
+        m.step(n, "p points at nothing now, so using it by accident crashes at once.", { active: [p] });
+      } else return { error: `Cannot read "${op.slice(0, 20)}". Try p++, *p = 7, p = &a[2], p = malloc or free.` };
+    }
+    return { steps: m.steps, code };
+  };
+  const opsOf = (t) => String(t ?? "").split("\n").map((l) => l.trim().replace(/;$/, "")).filter(Boolean);
+
+  const parseInput = (raw) => {
+    if (raw.program !== "own") return fixed(raw);
+    const ops = opsOf(raw.ops);
+    if (ops.length > 14) return { ok: false, error: "That is 14 lines. Pick an example or press Undo." };
+    const r = own(ops);
+    return r.error ? { ok: false, error: r.error } : { ok: true, input: { program: "own", ops } };
+  };
+  const fixed = (raw) => (PROGRAMS[raw.program] ? { ok: true, input: { program: raw.program } } : { ok: false, error: "Pick one of the programs." });
 
   return {
     id: "pointers",
     legend: { active: "Read or written by this line", done: "Reserved on the heap", error: "Leaked, or used after it was gone" },
-    pseudocode: ({ program }) => PROGRAMS[program].code,
+    nameAt: (s, addr) => s.frames.flatMap((f) => f.cells).find((c) => c.addr === addr)?.name || "",
+    pseudocode: ({ program, ops }) => (ops ? own(ops) : PROGRAMS[program]).code,
     codeTitle: "Program",
     fields: [],
     presets: [
+      { label: "Your own moves", raw: { program: "own", ops: "p++" } },
       { label: "Pointer arithmetic", raw: { program: "arithmetic" } },
       { label: "malloc and free", raw: { program: "malloc" } },
       { label: "Memory leak", raw: { program: "leak" } },
@@ -186,7 +244,8 @@ const Pointers = (VISUALIZATIONS.Pointers = (() => {
       { label: "Returning a local", raw: { program: "local" } },
     ],
     parseInput,
-    generateSteps: ({ program }) => {
+    generateSteps: ({ program, ops }) => {
+      if (ops) return own(ops).steps;
       const m = machine();
       PROGRAMS[program].run(m);
       return m.steps;

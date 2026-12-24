@@ -14,9 +14,9 @@ const WaitZombie = (VISUALIZATIONS.WaitZombie = (() => ({
   parseInput(raw) {
     const order = String(raw.order ?? "").toUpperCase().replace(/[\s,]/g, "");
     if (!/^P[PC]{0,11}$/.test(order)) return { ok: false, error: "Use up to 12 letters, P or C, starting with P for the fork." };
-    return { ok: true, input: { order, waits: raw.waits === "yes" } };
+    return { ok: true, input: { order, waits: raw.waits === "yes", open: raw.open === "yes" } };
   },
-  generateSteps({ order, waits }) {
+  generateSteps({ order, waits, open }) {
     const code = { P: ["fork()", "work", ...(waits ? ["wait(&status)"] : []), "exit(0)"], C: ["work", "exit(3)"] };
     const pc = { P: 0, C: 0 };
     const st = { P: "running", C: "not born" };
@@ -49,6 +49,8 @@ const WaitZombie = (VISUALIZATIONS.WaitZombie = (() => ({
       say("The parent exits.");
     };
     [...order].forEach(turn);
+    // An open run stops here and waits for the next choice.
+    if (open && (st.P !== "gone" || st.C !== "gone")) return steps;
     for (let i = 0; i < 12 && (st.P !== "gone" || st.C !== "gone"); i++) turn(st.C === "running" ? "C" : "P");
     now = null;
     say(got === 3 ? "Both are gone, and the parent knows how the child ended." : "Both are gone, but nobody ever read the child's result.");

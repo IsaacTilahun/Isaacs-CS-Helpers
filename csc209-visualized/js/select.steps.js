@@ -17,7 +17,7 @@ const Select = (VISUALIZATIONS.Select = (() => {
     ],
     parseInput(raw) {
       const lines = String(raw.events ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
-      if (!lines.length || lines.length > 8) return { ok: false, error: "Enter 1 to 8 lines." };
+      if (!lines.length || lines.length > 14) return { ok: false, error: "Use 1 to 14 lines. Press Undo or pick an example." };
       const here = new Set(), moments = [];
       for (const line of lines) {
         const now = [];
