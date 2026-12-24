@@ -1,64 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="--hue: 305">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CSC207 Software Design</title>
-<meta name="description" content="CSC207 in diagrams you can step through, one topic at a time.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke-width='2' stroke='oklch(0.6 0.17 305)'%3E%3Cpath d='M10 7v3M4 13v-3h12v3M2 13h5v5H2zM13 13h5v5h-5z'/%3E%3Cpath fill='oklch(0.6 0.17 305)' d='M7 2h6v5H7z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=STIX+Two+Math&amp;family=STIX+Two+Text:ital@1&amp;display=swap">
+<meta name="description" content="CSC207 Software Design in diagrams you can step through and change.">
+<meta property="og:title" content="CSC207 Software Design">
+<meta property="og:description" content="CSC207 Software Design in diagrams you can step through and change.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' fill='hsl(305 65%25 40%25)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="kit/site.css">
-<link rel="stylesheet" href="course.css">
-<script src="js/course.js"></script>
-<script src="kit/site.js"></script>
+<script src="kit/theme.js"></script>
 </head>
-<body data-page="index">
-<header class="masthead"></header>
+<body>
+<header>
+<a href="https://isaactilahun.github.io/cs-visualized/">Isaac's CS Course Helpers</a> / CSC207 Software Design
+<button type="button" class="theme">Dark</button>
+</header>
 <main>
-<div class="course">
-<h1><span>CSC207</span> Software Design</h1>
-<ol class="topics">
-<li class="on"><a href="git-branches.html">
-<i>1</i><h2>Git branches and merging</h2>
-<p>What does a merge actually do?</p>
-<div class="stage thumb" aria-hidden="true"><svg viewBox="0 0 480 228"><g class="edge  t-active"><path class="wire" d="M113 34Q88 34 72 34"/><path class="near" d="M113 34Q88 34 65 34"/><path class="head" d="M65 34L74 29.5L74 38.5Z"/></g><g class="edge "><path class="wire" d="M216.4 121.1Q184 86 157.7 57.51"/><path class="near" d="M216.4 121.1Q184 86 152.96 52.37"/><path class="head" d="M152.96 52.37L162.37 55.93L155.75 62.04Z"/></g><g class="edge "><path class="wire" d="M305 138Q280 138 264 138"/><path class="near" d="M305 138Q280 138 257 138"/><path class="head" d="M257 138L266 133.5L266 142.5Z"/></g><g class="node " style="transform:translate(40px,34px)"><circle r="23"/><text x="0" y="0" dy=".35em" text-anchor="middle">C1</text></g><g class="node  t-active" style="transform:translate(136px,34px)"><circle r="23"/><text x="0" y="0" dy=".35em" text-anchor="middle">C2</text></g><g class="node " style="transform:translate(232px,138px)"><circle r="23"/><text x="0" y="0" dy=".35em" text-anchor="middle">C3</text></g><g class="node " style="transform:translate(328px,138px)"><circle r="23"/><text x="0" y="0" dy=".35em" text-anchor="middle">C4</text></g><g class="cell round t-active" style="transform:translate(96px,65px)"><rect width="80" height="26"/><text x="40" y="13" dy=".35em" text-anchor="middle">main</text></g><g class="cell round t-done" style="transform:translate(288px,169px)"><rect width="80" height="26"/><text x="40" y="13" dy=".35em" text-anchor="middle">login</text></g></svg></div>
-</a></li>
-<li><a href="dynamic-dispatch.html">
-<i>2</i><h2>Which method runs?</h2>
-<p>Does the variable's type or the object's type decide?</p>
-<div class="stage thumb" aria-hidden="true"><svg viewBox="0 0 570 316"><g class="edge "><path class="wire" d="M305 120Q305 103 305 93"/><path class="near" d="M305 120Q305 103 305 86"/><path class="head" d="M305 86L309.5 95L300.5 95Z"/></g><g class="edge "><path class="wire" d="M305 232Q305 215 305 205"/><path class="near" d="M305 232Q305 215 305 198"/><path class="head" d="M305 198L309.5 207L300.5 207Z"/></g><g class="cell round t-done" style="transform:translate(190px,8px)"><rect width="230" height="76"/><text x="115" y="38" dy=".35em" text-anchor="middle"></text></g><text class="label big" x="305" y="28" dy=".35em" text-anchor="middle">Animal</text><text class="label mono small t-active" x="247.5" y="60" dy=".35em" text-anchor="middle">speak()</text><text class="label mono small" x="362.5" y="60" dy=".35em" text-anchor="middle">eat()</text><text class="label  t-active" x="156" y="46" dy=".35em" text-anchor="end">variable's type</text><g class="edge  t-active"><path class="wire" d="M160 46Q173.5 46 180 46"/><path class="near" d="M160 46Q173.5 46 187 46"/><path class="head" d="M187 46L178 50.5L178 41.5Z"/></g><g class="cell round" style="transform:translate(190px,120px)"><rect width="230" height="76"/><text x="115" y="38" dy=".35em" text-anchor="middle"></text></g><text class="label big" x="305" y="140" dy=".35em" text-anchor="middle">Dog</text><text class="label mono small t-active" x="247.5" y="172" dy=".35em" text-anchor="middle">speak()</text><text class="label mono small" x="362.5" y="172" dy=".35em" text-anchor="middle">fetch()</text><text class="label " x="454" y="158" dy=".35em" text-anchor="start">object's class</text><g class="edge "><path class="wire" d="M450 158Q436.5 158 430 158"/><path class="near" d="M450 158Q436.5 158 423 158"/><path class="head" d="M423 158L432 153.5L432 162.5Z"/></g><g class="cell round" style="transform:translate(190px,232px)"><rect width="230" height="76"/><text x="115" y="38" dy=".35em" text-anchor="middle"></text></g><text class="label big" x="305" y="252" dy=".35em" text-anchor="middle">Puppy</text><text class="label mono small" x="305" y="284" dy=".35em" text-anchor="middle">eat()</text></svg></div>
-</a></li>
-<li><a href="exceptions.html">
-<i>3</i><h2>Exceptions</h2>
-<p>Where does an exception go when nobody catches it?</p>
-<div class="stage thumb" aria-hidden="true"><svg viewBox="0 0 440 270"><g class="cell round loose t-mute" style="transform:translate(2px,6px)"><rect width="300" height="68"/><text x="150" y="25.5" dy=".35em" text-anchor="middle">parse()</text><text x="150" y="42.5" dy=".35em" text-anchor="middle">reads the file</text></g><g class="cell round t-error" style="transform:translate(2px,94px)"><rect width="300" height="68"/><text x="150" y="25.5" dy=".35em" text-anchor="middle">load()</text><text x="150" y="42.5" dy=".35em" text-anchor="middle">catches nothing</text></g><g class="cell " style="transform:translate(324px,108px)"><rect width="110" height="40"/><text x="55" y="20" dy=".35em" text-anchor="middle">finally</text></g><g class="cell round" style="transform:translate(2px,182px)"><rect width="300" height="68"/><text x="150" y="25.5" dy=".35em" text-anchor="middle">main()</text><text x="150" y="42.5" dy=".35em" text-anchor="middle">catches Exception</text></g></svg></div>
-</a></li>
-<li><a href="observer.html">
-<i>4</i><h2>Observer pattern</h2>
-<p>How can one object tell many others without knowing who they are?</p>
-<div class="stage thumb" aria-hidden="true"><svg viewBox="0 0 700 230"><g class="edge  t-done"><path class="wire" d="M200 115Q350 92.5 500 70"/><path class="near" d="M200 115Q350 92.5 500 70"/></g><g class="edge  t-active"><path class="wire" d="M200 115Q350 137.5 493.08 158.96"/><path class="near" d="M200 115Q350 137.5 500 160"/><path class="head" d="M500 160L490.43 163.12L491.77 154.21Z"/></g><g class="cell  t-active" style="transform:translate(264px,122.5px)"><rect width="172" height="30"/><text x="86" y="15" dy=".35em" text-anchor="middle">update(20)</text></g><g class="cell " style="transform:translate(16px,54px)"><rect width="184" height="122"/><text x="92" y="61" dy=".35em" text-anchor="middle"></text></g><text class="label big" x="30" y="78" dy=".35em" text-anchor="start">Auction</text><text class="label mono" x="30" y="108" dy=".35em" text-anchor="start">highest = 20</text><text class="label mono" x="30" y="132" dy=".35em" text-anchor="start">observers: 2</text><g class="cell  t-done" style="transform:translate(500px,38px)"><rect width="180" height="64"/><text x="90" y="32" dy=".35em" text-anchor="middle"></text></g><text class="label big" x="514" y="59" dy=".35em" text-anchor="start">Ana</text><text class="label mono" x="514" y="83" dy=".35em" text-anchor="start">last heard: 20</text><g class="cell  t-active" style="transform:translate(500px,128px)"><rect width="180" height="64"/><text x="90" y="32" dy=".35em" text-anchor="middle"></text></g><text class="label big lit" x="514" y="149" dy=".35em" text-anchor="start">Display</text><text class="label mono lit" x="514" y="173" dy=".35em" text-anchor="start">last heard: –</text></svg></div>
-</a></li>
-<li><a href="decorator.html">
-<i>5</i><h2>Decorator pattern</h2>
-<p>How do you add features without a class for every combination?</p>
-<div class="stage thumb" aria-hidden="true"><svg viewBox="0 0 572 340"><g class="cell round" style="transform:translate(70px,71px)"><rect width="286" height="198"/><text x="143" y="99" dy=".35em" text-anchor="middle"></text></g><text class="label big" x="213" y="88" dy=".35em" text-anchor="middle">Sugar</text><g class="cell round" style="transform:translate(104px,105px)"><rect width="218" height="130"/><text x="109" y="65" dy=".35em" text-anchor="middle"></text></g><text class="label big" x="213" y="122" dy=".35em" text-anchor="middle">Milk</text><g class="cell round t-active" style="transform:translate(138px,139px)"><rect width="150" height="62"/><text x="75" y="31" dy=".35em" text-anchor="middle"></text></g><text class="label big lit" x="213" y="170" dy=".35em" text-anchor="middle">Coffee</text><text class="label big t-active" x="374" y="170" dy=".35em" text-anchor="start">$2.00</text></svg></div>
-</a></li>
-<li><a href="clean-architecture.html">
-<i>6</i><h2>Clean Architecture</h2>
-<p>Why does a request travel out while the dependencies point in?</p>
-<div class="stage thumb" aria-hidden="true"><svg viewBox="0 0 706 306"><rect x="10" y="26" width="146" height="274" fill="none" stroke="var(--line)"/><text class="label small" x="83" y="13" dy=".35em" text-anchor="middle">Frameworks and drivers</text><rect x="190" y="26" width="146" height="274" fill="none" stroke="var(--line)"/><text class="label small" x="263" y="13" dy=".35em" text-anchor="middle">Interface adapters</text><rect x="370" y="26" width="146" height="274" fill="none" stroke="var(--line)"/><text class="label small" x="443" y="13" dy=".35em" text-anchor="middle">Use cases</text><rect x="550" y="26" width="146" height="274" fill="none" stroke="var(--line)"/><text class="label small" x="623" y="13" dy=".35em" text-anchor="middle">Entities</text><g class="edge  t-done"><path class="wire" d="M146 127L161 127L161 63L193 63"/><path class="head" d="M200 63L191 67.5L191 58.5Z"/></g><g class="edge  t-done"><path class="wire" d="M326 53L341 53L341 117L373 117"/><path class="head" d="M380 117L371 121.5L371 112.5Z"/></g><g class="edge  t-done"><path class="wire" d="M380 136L360 136L360 223L157 223L157 264L153 264"/><path class="head" d="M146 264L155 259.5L155 268.5Z"/></g><g class="edge  t-done dash"><path class="wire" d="M146 273L166 273L166 231L369 231L369 145L373 145"/><path class="head" d="M380 145L371 149.5L371 140.5Z"/></g><g class="edge  t-done"><path class="wire" d="M506 125L553 125"/><path class="head" d="M560 125L551 129.5L551 120.5Z"/></g><g class="edge  t-active dash"><path class="wire" d="M560 137L513 137"/><path class="head" d="M506 137L515 132.5L515 141.5Z"/></g><g class="cell small" style="transform:translate(20px,108px)"><rect width="126" height="46"/><text x="63" y="23" dy=".35em" text-anchor="middle">SignupView</text></g><g class="cell small" style="transform:translate(20px,236px)"><rect width="126" height="46"/><text x="63" y="14.5" dy=".35em" text-anchor="middle">FileUser</text><text x="63" y="31.5" dy=".35em" text-anchor="middle">DataAccess</text></g><g class="cell small" style="transform:translate(200px,44px)"><rect width="126" height="46"/><text x="63" y="14.5" dy=".35em" text-anchor="middle">Signup</text><text x="63" y="31.5" dy=".35em" text-anchor="middle">Controller</text></g><g class="cell small" style="transform:translate(200px,108px)"><rect width="126" height="46"/><text x="63" y="14.5" dy=".35em" text-anchor="middle">Signup</text><text x="63" y="31.5" dy=".35em" text-anchor="middle">ViewModel</text></g><g class="cell small" style="transform:translate(200px,172px)"><rect width="126" height="46"/><text x="63" y="14.5" dy=".35em" text-anchor="middle">Signup</text><text x="63" y="31.5" dy=".35em" text-anchor="middle">Presenter</text></g><g class="cell small iface t-mute" style="transform:translate(380px,44px)"><rect width="126" height="46"/><text x="63" y="14.5" dy=".35em" text-anchor="middle">SignupInput</text><text x="63" y="31.5" dy=".35em" text-anchor="middle">Boundary</text></g><g class="cell small t-active" style="transform:translate(380px,108px)"><rect width="126" height="46"/><text x="63" y="14.5" dy=".35em" text-anchor="middle">Signup</text><text x="63" y="31.5" dy=".35em" text-anchor="middle">Interactor</text></g><g class="cell small iface t-mute" style="transform:translate(380px,172px)"><rect width="126" height="46"/><text x="63" y="14.5" dy=".35em" text-anchor="middle">SignupOutput</text><text x="63" y="31.5" dy=".35em" text-anchor="middle">Boundary</text></g><g class="cell small iface t-mute" style="transform:translate(380px,236px)"><rect width="126" height="46"/><text x="63" y="14.5" dy=".35em" text-anchor="middle">UserData</text><text x="63" y="31.5" dy=".35em" text-anchor="middle">Access</text></g><g class="cell small" style="transform:translate(560px,108px)"><rect width="126" height="46"/><text x="63" y="23" dy=".35em" text-anchor="middle">User</text></g></svg></div>
-</a></li>
-<li><a href="regex.html">
-<i>7</i><h2>Regular expressions</h2>
-<p>How does a pattern search through text?</p>
-<div class="stage thumb" aria-hidden="true"><svg viewBox="0 0 420 210"><text class="label dim" x="2" y="10" dy=".35em" text-anchor="start">Pattern</text><g class="cell mono t-error" style="transform:translate(2px,26px)"><rect width="53" height="44"/><text x="26.5" y="22" dy=".35em" text-anchor="middle">\d+</text></g><text class="label dim" x="2" y="116" dy=".35em" text-anchor="start">Text</text><g class="cell mono huge t-mute" style="transform:translate(2px,132px)"><rect width="50" height="50"/><text x="25" y="25" dy=".35em" text-anchor="middle">r</text></g><g class="cell mono huge t-mute" style="transform:translate(52px,132px)"><rect width="50" height="50"/><text x="25" y="25" dy=".35em" text-anchor="middle">o</text></g><g class="cell mono huge t-mute" style="transform:translate(102px,132px)"><rect width="50" height="50"/><text x="25" y="25" dy=".35em" text-anchor="middle">o</text></g><g class="cell mono huge t-error" style="transform:translate(152px,132px)"><rect width="50" height="50"/><text x="25" y="25" dy=".35em" text-anchor="middle">m</text></g><g class="cell mono huge" style="transform:translate(202px,132px)"><rect width="50" height="50"/><text x="25" y="25" dy=".35em" text-anchor="middle">␣</text></g><g class="cell mono huge" style="transform:translate(252px,132px)"><rect width="50" height="50"/><text x="25" y="25" dy=".35em" text-anchor="middle">2</text></g><g class="cell mono huge" style="transform:translate(302px,132px)"><rect width="50" height="50"/><text x="25" y="25" dy=".35em" text-anchor="middle">6</text></g><g class="cell mono huge" style="transform:translate(352px,132px)"><rect width="50" height="50"/><text x="25" y="25" dy=".35em" text-anchor="middle">3</text></g><text class="label small dim" x="177" y="198" dy=".35em" text-anchor="middle">start</text></svg></div>
-</a></li>
-</ol>
-</div>
+<h1>CSC207 Software Design</h1>
+<ul class="boxes">
+<li class="box"><a href="git-branches.html"><b>Git branches and merging</b> What does a merge actually do?</a></li>
+<li class="box"><a href="dynamic-dispatch.html"><b>Which method runs?</b> Does the variable's type or the object's type decide?</a></li>
+<li class="box"><a href="exceptions.html"><b>Exceptions</b> Where does an exception go when nobody catches it?</a></li>
+<li class="box"><a href="observer.html"><b>Observer pattern</b> How can one object tell many others without knowing who they are?</a></li>
+<li class="box"><a href="decorator.html"><b>Decorator pattern</b> How do you add features without a class for every combination?</a></li>
+<li class="box"><a href="clean-architecture.html"><b>Clean Architecture</b> Why does a request travel out while the dependencies point in?</a></li>
+<li class="box"><a href="regex.html"><b>Regular expressions</b> How does a pattern search through text?</a></li>
+</ul>
 </main>
-<footer class="foot"></footer>
-
+<footer>Student-made. Not affiliated with or endorsed by the University of Toronto.</footer>
 </body>
 </html>

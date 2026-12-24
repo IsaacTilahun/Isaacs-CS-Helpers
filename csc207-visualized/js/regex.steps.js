@@ -1,12 +1,13 @@
 /* A backtracking matcher for simple patterns, showing what it tries. */
 const Regex = (VISUALIZATIONS.Regex = (() => {
-  const LIMIT = 220;
+  const LIMIT = 3000;
   /* Split a pattern into {src, test, min, max}. */
   const compile = (p) => {
     const out = [];
     let i = 0;
     while (i < p.length) {
-      let src = p[i], test;
+      let src = p[i];
+      let test;
       if (src === "\\") {
         src = p.slice(i, i + 2);
         const cls = { "\\d": /[0-9]/, "\\w": /[A-Za-z0-9_]/, "\\.": /\./ }[src];
@@ -15,21 +16,53 @@ const Regex = (VISUALIZATIONS.Regex = (() => {
       } else if (src === "[") {
         const end = p.indexOf("]", i);
         const body = end < 0 ? "" : p.slice(i + 1, end);
-        if (!/^(\^?)([A-Za-z0-9](-[A-Za-z0-9])?)+$/.test(body)) return { error: "Write a class like [abc] or [a-z]." };
+        if (!/^(\^?)([A-Za-z0-9](-[A-Za-z0-9])?)+$/.test(body))
+          return { error: "Write a class like [abc] or [a-z]." };
         src = p.slice(i, end + 1);
-        try { test = new RegExp(src); } catch { return { error: `The range in ${src} runs backwards.` }; }
+        try {
+          test = new RegExp(src);
+        } catch {
+          return { error: `The range in ${src} runs backwards.` };
+        }
       } else if (src === ".") test = /[^]/;
-      else if (/[A-Za-z0-9 @_-]/.test(src)) { const c = src; test = { test: (x) => x === c }; }
-      else return { error: /[*+?]/.test(src) ? `${src} needs something before it to repeat.` : `"${src}" is not supported here.` };
+      else if (/[A-Za-z0-9 @_-]/.test(src)) {
+        const c = src;
+        test = { test: (x) => x === c };
+      } else
+        return {
+          error: /[*+?]/.test(src)
+            ? `${src} needs something before it to repeat.`
+            : `"${src}" is not supported here.`,
+        };
       i += src.length;
       const q = /[*+?]/.test(p[i] || "") ? p[i++] : "";
-      out.push({ src: src + q, one: src, test, min: q === "+" || !q ? 1 : 0, max: q === "*" || q === "+" ? Infinity : 1 });
+      out.push({
+        src: src + q,
+        one: src,
+        test,
+        min: q === "+" || !q ? 1 : 0,
+        max: q === "*" || q === "+" ? Infinity : 1,
+      });
     }
     return { tokens: out };
   };
   const run = (tokens, text) => {
-    let from = 0, used = [], tok = null, pos = null, bad = false, result = null;
-    const { steps, say } = Track(() => ({ tokens: tokens.map((t) => t.src), text, from, used, tok, pos, bad, result }));
+    let from = 0;
+    let used = [];
+    let tok = null;
+    let pos = null;
+    let bad = false;
+    let result = null;
+    const { steps, say } = Track(() => ({
+      tokens: tokens.map((t) => t.src),
+      text,
+      from,
+      used,
+      tok,
+      pos,
+      bad,
+      result,
+    }));
     const LOOK = (i) => (i < text.length ? `"${text[i]}"` : "the end");
     say("Try to match the pattern starting at the first character. If that fails, start one further along.");
     const go = (k, i) => {
@@ -50,7 +83,13 @@ const Regex = (VISUALIZATIONS.Regex = (() => {
         bad = false;
         return false;
       }
-      say(plain ? `${t.one} fits "${text[i]}".` : n ? `${t.src} takes as much as it can: "${text.slice(i, i + n)}".` : `${t.src} is allowed to match nothing, and here it does.`);
+      say(
+        plain
+          ? `${t.one} fits "${text[i]}".`
+          : n
+          ? `${t.src} takes as much as it can: "${text.slice(i, i + n)}".`
+          : `${t.src} is allowed to match nothing, and here it does.`
+      );
       for (; ; n--) {
         if (go(k + 1, i + n)) return true;
         if (n - 1 < t.min || plain) break;
@@ -64,12 +103,20 @@ const Regex = (VISUALIZATIONS.Regex = (() => {
     };
     for (from = 0; from <= text.length; from++) {
       used = [];
-      if (from && from < text.length) { tok = null; pos = from; say(`No match from there. Start again at ${LOOK(from)}.`); }
+      if (from && from < text.length) {
+        tok = null;
+        pos = from;
+        say(`No match from there. Start again at ${LOOK(from)}.`);
+      }
       if (go(0, from)) {
         const len = used.reduce((a, b) => a + b, 0);
         result = [from, from + len];
         tok = pos = null;
-        say(len ? `Match: "${text.slice(from, from + len)}".` : "Match: the empty string. This pattern is happy with nothing at all.");
+        say(
+          len
+            ? `Match: "${text.slice(from, from + len)}".`
+            : "Match: the empty string. This pattern is happy with nothing at all."
+        );
         return steps;
       }
     }
@@ -81,11 +128,16 @@ const Regex = (VISUALIZATIONS.Regex = (() => {
     return steps;
   };
   return {
-    id: "regex",
+    colours: { active: "Being compared", done: "Matched", error: "Does not fit" },
     compile,
     fields: [
-      { name: "pattern", label: "Pattern", type: "text", hint: "Letters, digits, . \\d \\w [a-z], and * + ? after any of them." },
-      { name: "text", label: "Text", type: "text", hint: "Up to 14 characters." },
+      {
+        name: "pattern",
+        label: "Pattern",
+        type: "text",
+        hint: "Letters, digits, . \\d \\w [a-z], and * + ? after any of them.",
+      },
+      { name: "text", label: "Text", type: "text", hint: "Any text to search in." },
     ],
     presets: [
       { label: "Find a number", raw: { pattern: "\\d+", text: "room 263" } },
@@ -95,13 +147,21 @@ const Regex = (VISUALIZATIONS.Regex = (() => {
       { label: "Matches nothing", raw: { pattern: "x*", text: "abc" } },
     ],
     parseInput(raw) {
-      const p = String(raw.pattern ?? ""), text = String(raw.text ?? "");
+      const p = String(raw.pattern ?? "");
+      const text = String(raw.text ?? "");
       if (!p) return { ok: false, error: "Enter a pattern." };
       const c = compile(p);
       if (c.error) return { ok: false, error: c.error };
-      if (c.tokens.length > 8) return { ok: false, error: "Use at most 8 parts in the pattern." };
-      if (!text.length || text.length > 14) return { ok: false, error: "The text needs 1 to 14 characters." };
-      try { run(c.tokens, text); } catch { return { ok: false, error: "That takes hundreds of tries. Use a shorter text or fewer stars." }; }
+      if (!text.length) return { ok: false, error: "Enter some text to search in." };
+      const over =
+        Parse.over(c.tokens.length, 40, "parts in the pattern") ||
+        Parse.over(text.length, 100, "characters of text");
+      if (over) return { ok: false, error: over };
+      try {
+        run(c.tokens, text);
+      } catch {
+        return { ok: false, error: "That takes more than 3,000 steps. Use a shorter text or fewer stars." };
+      }
       return { ok: true, input: { pattern: p, text } };
     },
     generateSteps: ({ pattern, text }) => run(compile(pattern).tokens, text),
