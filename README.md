@@ -99,8 +99,4 @@ Every answer comes with the reason, and every miss links back to its topic.
 
 [Tell me here.](https://isaactilahun.github.io/Isaacs-CS-Helpers/feedback.html) If it helped you, a star helps other students find it.
 
-## Copyright
-
-© 2026 Isaac Tilahun. All rights reserved. You are welcome to study with the site and share the link. Please do not copy, change or republish the code, text, diagrams or questions without my written permission.
-
 <sub>Student-made. Not affiliated with or endorsed by the University of Toronto.</sub>
